@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="self" id="0" isTemp="false" />
+    <TemplateObject objectName="target" id="1" isTemp="false" />
+    <TemplateObject objectName="bullet" id="2" isTemp="true" />
+  </TemplateObjectList>
+  <RefParamList>
+    <Vector3i name="targetdir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+    <Vector3i name="_BulletPos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+  </RefParamList>
+  <Action tag="" length="1.100" loop="false">
+    <Track trackName="SetBehaviourModeTick4" eventType="SetBehaviourModeTick" guid="65cb4f9d-6384-4d54-9f86-ac6c35246c80" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetBehaviourModeTick" time="0.000" isDuration="false" guid="2ea015aa-8ca5-4f5e-8e5b-e41811d33fa4">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="stopMove" value="true" refParamName="" useRefParam="false" />
+        <bool name="clearMove" value="false" refParamName="" useRefParam="false" />
+        <bool name="stopCurSkill" value="false" refParamName="" useRefParam="false" />
+        <bool name="delayStopCurSkill" value="false" refParamName="" useRefParam="false" />
+        <bool name="deadControl" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetAttackDirDuration0" eventType="SetAttackDirDuration" guid="87841397-7889-4656-a4b6-c7c6d9f4b603" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetAttackDirDuration" time="0.000" length="0.050" isDuration="true" guid="1708aed6-4d72-4745-9eb1-de261cb18010">
+        <TemplateObject name="attackerId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillCDTriggerTick0" eventType="SkillCDTriggerTick" guid="551cc118-61fa-4ce5-9c46-243ed0b4821e" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillCDTriggerTick" time="1.000" isDuration="false" guid="5cdc116c-226a-48d3-a070-44d9af70ff56">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="useSlotType" value="false" refParamName="" useRefParam="false" />
+        <Enum name="slotType" value="0" refParamName="" useRefParam="false">
+          <uint name="普通" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="技能4" />
+          <uint name="技能5" />
+          <uint name="技能6" />
+          <uint name="技能7" />
+          <uint name="技能8" />
+          <uint name="技能9" />
+        </Enum>
+        <bool name="forbidTriggerRepeatedly" value="false" refParamName="" useRefParam="false" />
+        <int name="triggerRatio" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SpawnBulletTick0" eventType="SpawnBulletTick" guid="ca2463ef-9f5b-417b-9af3-aad18693abc6" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SpawnBulletTick" time="1.000" isDuration="false" guid="30401ee0-18db-44c7-9348-05d4297f87a4">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bUseRandomActionName" value="false" refParamName="" useRefParam="false" />
+        <bool name="bStrengthenBullet" value="false" refParamName="" useRefParam="false" />
+        <String name="ActionName" value="Prefab_Characters/Prefab_Monster/CM_95_BossSheXian/skill/S3B2" refParamName="" useRefParam="false" />
+        <String name="StrengthenActionName" value="" refParamName="" useRefParam="false" />
+        <Array name="randomActionNameArray" refParamName="" useRefParam="false" type="String" />
+        <Array name="randomActionProbabilityArray" refParamName="" useRefParam="false" type="int" />
+        <bool name="bUseRandomSpecialActionName" value="false" refParamName="" useRefParam="false" />
+        <String name="SpecialActionName" value="" refParamName="" useRefParam="false" />
+        <String name="StrengthenSpecialActionName" value="" refParamName="" useRefParam="false" />
+        <Array name="randomSpecialActionNameArray" refParamName="" useRefParam="false" type="String" />
+        <Array name="randomSpecialActionProbabilityArray" refParamName="" useRefParam="false" type="int" />
+        <int name="bulletCount" value="1" refParamName="" useRefParam="false" />
+        <Enum name="bulletTag" value="0" refParamName="" useRefParam="false">
+          <uint name="无tag" />
+          <uint name="占位" />
+          <uint name="普通火种" />
+          <uint name="一段火种" />
+          <uint name="二段火种" />
+          <uint name="风" />
+          <uint name="子弹移动路径" />
+          <uint name="飞机" />
+        </Enum>
+        <bool name="bControlRemove" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDeadRemove" value="true" refParamName="" useRefParam="false" />
+        <Enum name="exchangeHeroRmvType" value="0" refParamName="" useRefParam="false">
+          <uint name="同死亡清除方式" />
+          <uint name="交换后清除" />
+          <uint name="交换后保留" />
+        </Enum>
+        <bool name="bExitBattleRemove" value="false" refParamName="" useRefParam="false" />
+        <bool name="bAgeImmeExcute" value="false" refParamName="" useRefParam="false" />
+        <bool name="bAgeEternal" value="false" refParamName="" useRefParam="false" />
+        <Enum name="AgeLengthGrownByAttackerAtt" value="0" refParamName="" useRefParam="false">
+          <uint name="无" />
+          <uint name="物理攻击力" />
+          <uint name="法术攻击力" />
+          <uint name="物理防御力" />
+          <uint name="法术防御力" />
+          <uint name="最大生命" />
+          <uint name="暴击率" />
+          <uint name="物理护甲穿透" />
+          <uint name="法术护甲穿透" />
+          <uint name="物理吸血" />
+          <uint name="法术吸血" />
+          <uint name="抗暴率" />
+          <uint name="暴击效果" />
+          <uint name="真实伤害(装备)" />
+          <uint name="真实减伤(装备)" />
+          <uint name="移速" />
+          <uint name="生命回复" />
+          <uint name="韧性" />
+          <uint name="攻速加成" />
+          <uint name="冷却缩减" />
+          <uint name="视野" />
+          <uint name="命中率" />
+          <uint name="闪避率" />
+          <uint name="暴击等级" />
+          <uint name="抗暴等级" />
+          <uint name="物理吸血等级" />
+          <uint name="法术吸血等级" />
+          <uint name="攻速等级" />
+          <uint name="韧性等级" />
+          <uint name="伤害免疫率" />
+          <uint name="伤害输出率" />
+          <uint name="最大能量" />
+          <uint name="能量回复" />
+          <uint name="护甲穿透率" />
+          <uint name="法术穿透率" />
+          <uint name="额外增益恢复" />
+          <uint name="普攻强度" />
+        </Enum>
+        <int name="growRatio" value="0" refParamName="" useRefParam="false" />
+        <int name="bulletTypeId" value="0" refParamName="" useRefParam="false" />
+        <int name="bulletUpperLimit" value="0" refParamName="" useRefParam="false" />
+        <bool name="bReplaceBullet" value="true" refParamName="" useRefParam="false" />
+        <bool name="bSpawnBounceBullet" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDestroyedBySpecialBullet" value="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="referenceObjectId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="bulletUpperLimitActionName" value="" refParamName="" useRefParam="false" />
+        <int name="maxMoveDistance" value="0" refParamName="" useRefParam="false" />
+        <int name="reachMaxMoveDistanceSkillCombineId" value="0" refParamName="" useRefParam="false" />
+        <bool name="bRemoveWhenControlled" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRemoveWhenRepressed" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

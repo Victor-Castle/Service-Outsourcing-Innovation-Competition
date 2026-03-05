@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 有出装行为 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="有出装行为" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="42" />
+      <!-- 敌方出装 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="敌方出装" />
+        <attribute NAME="element" VALUE="event_camp" />
+        <attribute NAME="operator" VALUE="neq" />
+        <attribute NAME="compare_element" VALUE="hero_camp" />
+        <!-- 敌方英雄达到六神装 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方六神装" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="6" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方六神装难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方六神装" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方六神装/12345" />
+                <attribute NAME="match_uri" VALUE="6a88c1e6b07503fa467d4224f141b2d5"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="敌方$(event_hero_name)买出了最后一件装备，面对六神装的$(event_hero_name)小布居然有些紧张|对面的$(event_hero_name)已经掏出六神装了，主公多加留意。|敌方$(event_hero_name)已经六神装，有点肥，主公要小心。|敌方的$(event_hero_name)已经六神装了，主公在和他对拼时要多加小心。|对面的$(event_hero_name)已经六神装了，现在作战要多留一个心眼了。|敌方$(event_hero_name)已经出了六件装备了，所谓六六大顺，主公遇见它可要多加小心。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方掏出复活甲 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方掏出复活甲" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="贤者的" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方买了复活甲难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方买了复活甲" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方买了复活甲/12345" />
+                <attribute NAME="match_uri" VALUE="4f901c4ad0ce6c0d8ed83352c976c8d5"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="对面$(event_hero_name)逛完商店最终选择了复活甲，两条命的$(event_hero_name)变得不那么容易击杀|对面的$(event_hero_name)掏出了复活甲，主公要算准伤害，不要忘了它有两条命。|对面的$(event_hero_name)已经出了复活甲了，想要击杀他有点难度了。|对面的$(event_hero_name)现在身披复活甲，手握两条命，主公杀他要多费一些力气了。|对面的$(event_hero_name)已经复活甲在身，主公要找准时机再上，不要让他反杀了。|对面的$(event_hero_name)竟然掏出了复活甲，此刻它拥有贤者的庇护，主公要多加留意。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方掏出名刀 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方掏出名刀司命" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="名刀" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方买了名刀司命难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方买了名刀司命" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方买了名刀司命/12345" />
+                <attribute NAME="match_uri" VALUE="c4a9523a08a4362267f0a720b3f6f9cf"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="此时对面$(event_hero_name)果断装上了一把名刀司命，想一套带走他就不那么容易了|对面的$(event_hero_name)掏出了一把名刀司命，主公想要击杀他记得要算好伤害。|对面的$(event_hero_name)在纷飞战火中掏出了名刀司命，短暂无敌有点难搞。|此刻对面的$(event_hero_name)掏出了保命装备名刀司命，致命伤害可能一时间打不死他，主公要算好时机。|对面的$(event_hero_name)买了一把名刀司命，击杀他的难度增加了一点。|对面的$(event_hero_name)掏出一把名刀司命，这件保命装备可能会影响战局。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方掏出辉月-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方掏出辉月" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="辉月" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方买了辉月难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方买了辉月" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方买了辉月/12345" />
+                <attribute NAME="match_uri" VALUE="68156032a99abaeeec6776620af57770"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="对面$(event_hero_name)配备上了辉月，看来有秀一波操作的打算|对面的$(event_hero_name)配备上了辉月，他现在手持金身，主公要找准时机再上。|敌方的$(event_hero_name)现在买了辉月，一点五秒的无敌效果有点麻烦。|对面的$(event_hero_name)现在辉月在手，可以先把他辉月骗出来再对拼。|对面的$(event_hero_name)出了一件辉月，主公切记不要忘了他能短暂无敌。|对面的$(event_hero_name)现在辉月在手，主公不要让他秀起来了。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方掏出了制裁 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方掏出制裁" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="制裁" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方买了制裁难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方买了制裁" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方买了制裁/12345" />
+                <attribute NAME="match_uri" VALUE="28a25ae8fe6ce34c6b75635f4ddab1b4"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="$(event_hero_name)出了一把制裁之刃来限制我放的吸血和回复，真是聪明|对面的$(event_hero_name)买了一把制裁之刃，我方的回复能力可能会降低，要注意不要太刚了。|对面的$(event_hero_name)掏出了一把制裁之刃，想要限制我们的吸血和回复，主公用实力告诉他，没门。|对面的$(event_hero_name)选择了一把制裁之刃，想要限制我方的血量回复，有点味道。|对面的$(event_hero_name)此时购买了一把制裁之刃，想要限制我方的血量回复，有意思有意思。|对面的$(event_hero_name)此时选择了一把制裁之刃，可能是有点惧怕我方的回复能力了。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方掏出了制裁 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方掏出梦魇" />
+          <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_big_equip_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="梦魇" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方买了梦魇难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方买了梦魇" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-出装/敌方买了梦魇/12345" />
+                <attribute NAME="match_uri" VALUE="bbb86e9082a3c1c18d7eafad95dd8bcd"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="99999" />
+                <attribute NAME="match_str" VALUE="$(event_hero_name)出了梦魇之牙，以压制我方的回复能力|对面的$(event_hero_name)买了梦魇之牙，想限制我方回血还得主公先同意。|敌方的$(event_hero_name)此时选择了一件梦魇之牙，能不能限制我们的回复能力还得看他技术强不强。|对面的$(event_hero_name)此时拿出了梦魇之牙，这个操作有点皮。|对面的$(event_hero_name)选择了一件梦魇之牙，竟然和我方耍这点花招。|对面的$(event_hero_name)此刻选择出了一件梦魇之牙，就会耍这点小聪明。" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

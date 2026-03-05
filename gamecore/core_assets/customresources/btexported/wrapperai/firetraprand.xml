@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--EXPORTED BY TOOL, DON'T MODIFY IT!-->
+<!--Source File: WrapperAI\FireTrapRand.xml-->
+<behavior name="WrapperAI/FireTrapRand" agenttype="behaviac::ObjAgent" version="5">
+  <pars>
+    <par name="p_waitFrame" type="int" value="0" />
+  </pars>
+  <node class="DecoratorLoop" id="14">
+    <property Count="const int -1" />
+    <property DecorateWhenChildEnds="true" />
+    <property DoneWithinFrame="false" />
+    <node class="SelectorLoop" id="7">
+      <node class="WithPrecondition" id="11">
+        <node class="Or" id="1">
+          <node class="Condition" id="12">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode Attack_Move" />
+          </node>
+          <node class="Condition" id="2">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_Idle" />
+          </node>
+          <node class="Condition" id="3">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_AutoAI" />
+          </node>
+        </node>
+        <node class="Sequence" id="81">
+          <node class="Sequence" id="86">
+            <node class="Condition" id="30">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::IsSkillCDReady(SLOT_SKILL_0)" />
+              <property Opr="const bool true" />
+            </node>
+            <node class="Action" id="88">
+              <property Method="Self.behaviac::ObjAgent::SetSkillSpecial(SLOT_SKILL_0)" />
+              <property ResultOption="BT_SUCCESS" />
+            </node>
+            <node class="Action" id="91">
+              <property Method="Self.behaviac::ObjAgent::RealUseSkill(SLOT_SKILL_0)" />
+              <property ResultOption="BT_INVALID" />
+            </node>
+            <node class="DecoratorLoopUntil" id="92">
+              <property Count="const int -1" />
+              <property DecorateWhenChildEnds="true" />
+              <property Until="true" />
+              <node class="Condition" id="93">
+                <property Operator="Equal" />
+                <property Opl="Self.behaviac::ObjAgent::IsUseSkillCompleted()" />
+                <property Opr="const bool true" />
+              </node>
+            </node>
+          </node>
+          <node class="DecoratorLoopUntil" id="4">
+            <property Count="const int -1" />
+            <property DecorateWhenChildEnds="true" />
+            <property Until="true" />
+            <node class="Condition" id="6">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::IsSkillCDReady(SLOT_SKILL_0)" />
+              <property Opr="const bool true" />
+            </node>
+          </node>
+          <node class="Sequence" id="8">
+            <node class="Compute" id="0">
+              <property Operator="Add" />
+              <property Opl="int Self.behaviac::ObjAgent::p_waitFrame" />
+              <property Opr1="const int 5" />
+              <property Opr2="Self.behaviac::BaseAgent::GetRandomInt(20)" />
+            </node>
+            <node class="WaitFrames" id="5">
+              <property Frames="int Self.behaviac::ObjAgent::p_waitFrame" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</behavior>

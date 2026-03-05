@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--EXPORTED BY TOOL, DON'T MODIFY IT!-->
+<!--Source File: WrapperAI\Organ\OrganTurret.xml-->
+<behavior name="WrapperAI/Organ/OrganTurret" agenttype="behaviac::ObjAgent" version="5">
+  <node class="DecoratorLoop" id="14">
+    <property Count="const int -1" />
+    <property DecorateWhenChildEnds="true" />
+    <property DoneWithinFrame="false" />
+    <node class="SelectorLoop" id="1">
+      <node class="WithPrecondition" id="11">
+        <node class="Or" id="0">
+          <node class="Condition" id="12">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode Attack_Move" />
+          </node>
+          <node class="Condition" id="26">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_Idle" />
+          </node>
+          <node class="Condition" id="27">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_AutoAI" />
+          </node>
+        </node>
+        <node class="Sequence" id="86">
+          <node class="Action" id="140">
+            <property Method="Self.behaviac::ObjAgent::CanUseSkill(SLOT_SKILL_1)" />
+            <property ResultOption="BT_INVALID" />
+          </node>
+          <node class="Action" id="88">
+            <property Method="Self.behaviac::ObjAgent::SetSkillSpecial(SLOT_SKILL_1)" />
+            <property ResultOption="BT_SUCCESS" />
+          </node>
+          <node class="Action" id="91">
+            <property Method="Self.behaviac::ObjAgent::RealUseSkill(SLOT_SKILL_1)" />
+            <property ResultOption="BT_INVALID" />
+          </node>
+          <node class="DecoratorLoopUntil" id="92">
+            <property Count="const int -1" />
+            <property DecorateWhenChildEnds="true" />
+            <property Until="true" />
+            <node class="Condition" id="93">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::IsUseSkillCompleted()" />
+              <property Opr="const bool true" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <node class="WithPrecondition" id="5">
+        <node class="Condition" id="9">
+          <property Operator="Equal" />
+          <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+          <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+        </node>
+        <node class="Sequence" id="59">
+          <node class="Selector" id="487">
+            <node class="Action" id="488">
+              <property Method="Self.behaviac::ObjAgent::PlayDeadAgeAction()" />
+              <property ResultOption="BT_INVALID" />
+            </node>
+            <node class="Action" id="10">
+              <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Dead&quot;,0.15,0,false)" />
+              <property ResultOption="BT_SUCCESS" />
+            </node>
+          </node>
+          <node class="DecoratorLoop" id="65">
+            <property Count="const int -1" />
+            <property DecorateWhenChildEnds="true" />
+            <property DoneWithinFrame="false" />
+            <node class="Noop" id="66" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</behavior>

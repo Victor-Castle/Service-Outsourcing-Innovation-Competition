@@ -1,0 +1,1093 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="反红反蓝" />
+      <!-- 我方去反蓝 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我方去反蓝" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="21" />
+        <!-- 我在人群中 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="玩家在反蓝人群中" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <attribute NAME="sub_cond_mutex" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方存在强势防守英雄" />
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="鬼谷子|钟无艳|牛魔|太乙|王昭君|东皇太一" />
+            <attribute NAME="set_match_to_element" VALUE="match_value" />
+            <!-- 林  优化了话术 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/我方反蓝/我在反蓝人群中/敌方有强势防守英雄/通用/12345" />
+                <attribute NAME="match_uri" VALUE="4991a712726607b9b1864e0bbe7e4c8c"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="global@敌方有$(match_value)这样的前期强势英雄，反蓝要小心|敌方$(match_value)前期强势英雄，反蓝打不过就撤|$(match_value)属于王者里前期战斗力特别强的，尽量别团|对面有$(match_value)这样强势防守的英雄，反蓝的时候要见好就收，拿到的话就撤|反蓝时要小心，对面有防守强势的$(match_value)，打的过就反，打不过就跑|反蓝时注意对面$(match_value)，他一级很强势|反蓝的时候要小心对面$(match_value)，不要跟$(match_value)硬打，反到蓝就撤退|反蓝的时候，速战速决，避免和对面$(match_value)僵持太久，对面$(match_value)不是一个善茬" />
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-攻略/我方反蓝/我在反蓝人群中/敌方没有强势防守英雄/通用/12345" />
+              <attribute NAME="match_uri" VALUE="e060c53a364ceab122f6cab7bf46e923"/>
+              <attribute NAME="score" VALUE="10" />
+              <attribute NAME="interval" VALUE="180" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="global@一级反蓝拿到就赚，追人别越塔，不要恋战|反蓝拿到蓝buff是关键，别待会都去追人没人拿蓝|这波反蓝顺利的话，可以拖慢对方打野节奏让他很难受|这波可以去反蓝，对面没有什么强势英雄|可以考虑去反蓝，打乱对面打野节奏|跟队友一起去对面反蓝，反正对面没有强势英雄|可以去反一下对面蓝buff，对面没什么强势英雄|去对面反蓝，敌方没什么强势英雄" />
+            </node>
+          </node>
+        </node>
+        <!-- 我不在人群中 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="玩家不在反蓝人群中" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="not_include" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <!-- 我在下半区-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家位于我方下半区" />
+            <attribute NAME="element" VALUE="hero_in_our_down_area" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方存在强势防守英雄" />
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="鬼谷子|钟无艳|牛魔|太乙|王昭君" />
+              <attribute NAME="set_match_to_element" VALUE="match_value" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方有强势防守英雄难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/我方去反蓝/我不在人群/我在下半区/敌方有强势防守英雄/12345" />
+                  <attribute NAME="match_uri" VALUE="97a170427a60aa5c00bb4303c3b56675"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="100" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="队友想反蓝，跟上掩护|可以反蓝，但是要小心对面的$(match_value)|队友估计想反蓝，一级团拼的就是人数，但是要尤其小心对方$(match_value)这样一级强势的英雄|队友反蓝如果打起来了一定要支援，就算打不过也能掩护队友撤退|队友要去反蓝了，跟上随时支援|对面有强势防守英雄，我们队友反蓝可能会有风险，前去支援一波|队友应该想去反蓝，一定要往队友那边靠，打起来就支援|对面$(match_value)还是很强势的，跟上队友，支援他们|对面$(match_value)防守很强，队友去反蓝了，可以跟上一波，掩护一下，打不过就撤" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方不存在强势防守英雄" />
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name" />
+              <attribute NAME="operator" VALUE="not_include" />
+              <attribute NAME="value" VALUE="鬼谷子|钟无艳|牛魔|太乙|王昭君" />
+              <attribute NAME="set_match_to_element" VALUE="match_value" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方没有强势防守英雄难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/我方去反蓝/我不在人群/我在下半区/敌方没有强势防守英雄/12345" />
+                  <attribute NAME="match_uri" VALUE="36fc539552ab011ac0825a4ef24e79d2"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="队友想反蓝，过来支援配合他|可以去反个蓝|可以跟队友去蓝buff区入侵|对方一级阵容不算太强，可以跟队友去反蓝|主公快过去帮队友一起反蓝，对面没什么一级强势英雄|快过去敌方蓝区反蓝，队友都去了，就差你啦|过去帮队友一起反蓝吧，对面一级不强|去对面一起反蓝吧，对面没有强势防守英雄|去反蓝，队友都去了，对面一级也不强" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方来反蓝 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="敌人来反蓝，我方有人在蓝buff附近" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="20" />
+        <!-- 就一个人来-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方人数为1人" />
+          <attribute NAME="element" VALUE="opponent_team_fanlan_hero_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我不在蓝buff附近" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="operator" VALUE="not_include" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家位于我方上半区" />
+              <attribute NAME="element" VALUE="hero_in_our_up_area" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在buff区但在上半区难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/敌方来反蓝/就1个人来/我不在buff区但在上半区/12345" />
+                  <attribute NAME="match_uri" VALUE="f7f288a3b8e013125dd0a2f0ef17519a"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="150" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="帮$(event_hero_name)守蓝，对面来反蓝了|有套路，$(opponent_team_fanlan_hero_name)还会来反蓝|有人反野，快去支援|对面还会来反蓝，要小心多观察|有人反野，一个人就敢来，不能忍|蓝区支援，$(opponent_team_fanlan_hero_name)还有胆来反蓝|对面$(opponent_team_fanlan_hero_name)就一个也敢来动我家的蓝，快过去赶走他|对面$(opponent_team_fanlan_hero_name)来反我们蓝了，快过去支援|$(opponent_team_fanlan_hero_name)一个人就来我们家蓝区反野，过去把他击败|对面$(opponent_team_fanlan_hero_name)太嚣张了，一个人就敢来反蓝，他今天注定是走不出我们野区了|就一个人来反蓝，快过去将它击败，别让他跑了|帮$(event_hero_name)守一下蓝，对面就$(opponent_team_fanlan_hero_name)一个人，可以顺带配合队友把人头收了|对面$(opponent_team_fanlan_hero_name)一个人居然敢来反蓝，主公快过去防守，寻找机会留住他|对面的$(opponent_team_fanlan_hero_name)入侵我方蓝buff区了，主公快帮$(event_hero_name)守一下，别让他得逞|我方蓝buff区被对面$(opponent_team_fanlan_hero_name)入侵了，主公快过去支援，帮$(event_hero_name)守下这个蓝|对面$(opponent_team_fanlan_hero_name)真是好大的胆子，一个人居然敢来我方蓝buff区搞事，主公快过去教训他一顿|对面$(opponent_team_fanlan_hero_name)单枪匹马过来反蓝了，主公可配合队友包围他，帮$(event_hero_name)把蓝守住|对面$(opponent_team_fanlan_hero_name)真是勇者，一个人居然敢来反我方$(event_hero_name)的蓝buff，主公快过去支援，别让他跑了|敌方$(opponent_team_fanlan_hero_name)一个人出现在我方蓝buff区，看来是有想法啊，主公可绕后包夹他，配合队友击败他|对面的$(opponent_team_fanlan_hero_name)一个人过来反蓝了，真是羊入虎口，主公别错过这个击杀他的好机会|$(event_hero_name)的蓝要被对面$(opponent_team_fanlan_hero_name)反了，主公速速支援，让对面吃不了兜着走|对面有人来反蓝，去帮$(event_hero_name)守一守。|主公快去帮$(event_hero_name)防守蓝buff，对面的$(opponent_team_fanlan_hero_name)敢单独来反蓝，看来是皮痒了。|快去帮$(event_hero_name)守下蓝，对面的$(opponent_team_fanlan_hero_name)心很大呀，竟敢单独来反蓝，现在要把他送回泉水。|去帮$(event_hero_name)防守蓝区，对面的$(opponent_team_fanlan_hero_name)单独来反蓝有点嚣张。|对面的$(opponent_team_fanlan_hero_name)有一些些猖狂，还有一些些任性，竟敢独自来反蓝，去帮$(event_hero_name)防守一下。|对面的$(opponent_team_fanlan_hero_name)有点自大了，敢独自来反蓝，去和$(event_hero_name)一起给他点教训，打到他皮开肉绽。|对面的$(opponent_team_fanlan_hero_name)敢独自来反蓝，有点瞧不起人了，主公快去给他上一课。|对面的$(opponent_team_fanlan_hero_name)很嚣张，就在我方眼皮底下闹事，主公快去帮$(event_hero_name)守住蓝。|对面的$(opponent_team_fanlan_hero_name)单独来反蓝，这就有点膨胀了，主公速速前往蓝buff处支援一下。|对面的$(opponent_team_fanlan_hero_name)单独来反蓝，真是个狂妄自大的人，主公去帮帮$(event_hero_name)，给对面也亮亮我们的本事。|$(opponent_team_fanlan_hero_name)竟然敢一个人来反我方$(event_hero_name)的蓝，主公快去教训一下他|$(opponent_team_fanlan_hero_name)来反我们的蓝，赶紧去帮$(event_hero_name)守一下|迅速去我方蓝buff那里，不然$(event_hero_name)的蓝就要被$(opponent_team_fanlan_hero_name)反了|$(opponent_team_fanlan_hero_name)独自来反我方$(event_hero_name)的蓝，去包抄将他击败|是谁给$(opponent_team_fanlan_hero_name)的勇气来反蓝，现在就去击败他，帮助$(event_hero_name)守下来|这个$(opponent_team_fanlan_hero_name)真是个勇者，我们$(event_hero_name)的蓝他也敢来反，去击败他|$(opponent_team_fanlan_hero_name)太膨胀了，蓝他都敢来反，主公快去赶走他，免得我方的$(event_hero_name)拿不到蓝|$(opponent_team_fanlan_hero_name)来反蓝，最好绕后配合队友将它击败|$(opponent_team_fanlan_hero_name)想偷蓝，主公快去击败他|$(opponent_team_fanlan_hero_name)居然来反蓝，赶紧去控制他|对面$(opponent_team_fanlan_hero_name)只身一人就过来反蓝，主公快过去击败他|主公快点帮$(event_hero_name)守住蓝BUFF，对面只有$(opponent_team_fanlan_hero_name)一个人过来，快点尝试击败他|对面$(opponent_team_fanlan_hero_name)胆子有点大，居然敢过来反蓝，主公赶紧过去支援击败他|我方蓝区有情况，对面$(opponent_team_fanlan_hero_name)想偷我方$(event_hero_name)的蓝BUFF，真是有想法，主公快去控制住他|对面$(opponent_team_fanlan_hero_name)竟然敢独自一人过来反蓝，勇气可嘉，赶紧过去击败他|对面$(opponent_team_fanlan_hero_name)来反我们的蓝的，主公快去帮$(event_hero_name)守住蓝BUFF|对面的$(opponent_team_fanlan_hero_name)有点嚣张，居然想对我方蓝BUFF下手，主公快去击败他|我方野区有人入侵，一个$(opponent_team_fanlan_hero_name)过来偷蓝，主公赶紧去阻止他|$(opponent_team_fanlan_hero_name)独自一人就来偷我方$(event_hero_name)的蓝，实在是胆大，主公赶紧过去击败他|主公快点去帮$(event_hero_name)看住蓝，对面只有$(opponent_team_fanlan_hero_name)过来，不足为惧，控制住击败他|对面一个$(opponent_team_fanlan_hero_name)也敢来单独反蓝？主公去留住他，等队友过来|帮$(event_hero_name)守一下，对面$(opponent_team_fanlan_hero_name)一个人不足为惧|$(opponent_team_fanlan_hero_name)一个人来反蓝不能让他成功，主公快去蓝区守护一下|帮$(event_hero_name)守下蓝还是很重要的，主公快去帮忙守护|对面$(opponent_team_fanlan_hero_name)来反蓝，有主公在怎么能让他得逞，主公快守好蓝，尽量留住他，等队友过来支援|$(opponent_team_fanlan_hero_name)自己来反蓝，主公过去包住他，别让他轻易逃掉|前期打野$(event_hero_name)的蓝buff还是很重要的，主公快过去阻止$(opponent_team_fanlan_hero_name)反蓝|$(opponent_team_fanlan_hero_name)自己就来反蓝，那主公要留一下他了，要他知道我们蓝buff可不是好碰的|$(opponent_team_fanlan_hero_name)来反蓝，主公快去帮$(event_hero_name)，支援越快，胜算越大|$(event_hero_name)需要帮忙，对面的$(opponent_team_fanlan_hero_name)不知好歹，一个人过来反蓝，我们过去教训他一顿" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我在蓝buff附近" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我在蓝buff附近难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/敌方来反蓝/就1个人来/我在蓝buff附近/12345" />
+                <attribute NAME="match_uri" VALUE="63942e1cc331e54c352039afd370f256"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="150" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="主公小心，有人来干扰打蓝|小心，有敌人入侵，先赶走敌人|有人入侵，如果打不过及时撤回塔下|对面$(opponent_team_fanlan_hero_name)来反蓝，把他赶走|$(opponent_team_fanlan_hero_name)来反蓝了，呼叫队友支援，先和他周旋两下|对面$(opponent_team_fanlan_hero_name)来反蓝，不要鲁莽上去，等待队友支援过来|情况不妙，对面$(opponent_team_fanlan_hero_name)在反我们蓝，呼叫队友支援|对面$(opponent_team_fanlan_hero_name)在反我们的蓝，我们以干扰为辅，保命为主，去阻止对面反蓝" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方有2人来 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方人数为2人" />
+          <attribute NAME="element" VALUE="opponent_team_fanlan_hero_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="2" />
+          <attribute NAME="sub_cond_mutex" VALUE="1" />
+          <!-- 支援得到 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家位于我方上半区" />
+            <attribute NAME="element" VALUE="hero_in_our_up_area" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <!-- 敌方有强势英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方有前期强势英雄" />
+              <attribute NAME="element" VALUE="opponent_team_fanlan_hero_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="东皇太一|鬼谷子|牛魔|太乙真人|曹操|刘备|甄姬|王昭君|钟无艳" />
+              <attribute NAME="set_match_to_element" VALUE="match_value" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方有前期强势英雄难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/2人来反/我不在buff区但在上半区/敌方有前期强势英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="e437b9b1bc8e3be9a7e5c09e822289a6"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="150" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@敌方来反蓝了，支援$(event_hero_name)|$(match_value)来反蓝了，对方前期强势，去掩护队友撤退|敌人来反蓝了，有$(match_value)这样的前期强势英雄，掩护队友撤退，硬拼容易吃亏|对面两个人来反蓝，快过去支援队友，对面还是很强势的，把对面赶走就好了，不要硬钢|快过去支援，对面两人在反我们的蓝，赶走就好，毕竟对面$(match_value)还是很强势的|对面$(match_value)来反我们蓝了，过去支援队友，坚持赶走就好的原则，怂点，$(match_value)还是很强势的|敌方来反蓝了，过去支援，把蓝拉开，不要和对面打，$(match_value)还是很强势的|赶快过去支援，对面来反蓝了，但是还是要谨慎为妙，对面$(match_value)很强势" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方有前期强势英雄难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/2人来反/我在蓝buff附近/敌方有前期强势英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="4ff3447f838486107b943c6a530d886b"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="150" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@敌方反蓝，情况不对就果断撤退|2人来反蓝，有$(match_value),不行就撤|敌方来了两个来反蓝，还有$(match_value)，果断撤退吧|2人来反蓝，打不过就别上，等待队友支援|对面$(match_value)很强势，还是先怂一波，把buff拉出来，拖住对面，等待支援|对面2人来反蓝，不能硬上，干扰他们，$(match_value)还是很强势的|敌方前期强势英雄，来反蓝了，还是先忍一波，能干扰就干扰，不能就算了|对面两人来反，$(match_value)还是很强势的，情况不对，马上撤退" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方没有强势英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方没有前期强势英雄" />
+              <attribute NAME="element" VALUE="opponent_team_fanlan_hero_name" />
+              <attribute NAME="operator" VALUE="not_include" />
+              <attribute NAME="value" VALUE="东皇太一|鬼谷子|牛魔|太乙真人|曹操|刘备" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方没有前期强势英雄难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/2人来反/我不在蓝buff附近/敌方没有前期强势英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="4d4b79c69a8df21fd24c07059fcf7936"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="150" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@敌方来反蓝了，支援$(event_hero_name)|有2个人来反蓝，去支援$(event_hero_name)|2人来反蓝，和$(event_hero_name)一起可以打一波防守|对面来反蓝了，这波可以打，对面不是很强|对面过来反蓝，快去支援，不能让他们把蓝反了，阻止一波|对面2人来反蓝，赶过去配合队友把他们击败|敌方两人入侵我们的蓝区，过去支援队友，守一波蓝buff|2人来反我们的蓝，不能放过他们，过去支援" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方没有前期强势英雄难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/2人来反/我在蓝buff附近/敌方没有前期强势英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="1a55ce4ab64b84c155c4a11e4ba4470f"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="150" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@敌方反蓝，请求队友支援|2人来反蓝，需要队友支援|有人入侵，有两个人，喊队友支援|快喊队友支援，有两个人来反蓝了|对面两人来反蓝，先不要莽，等待队友再上|对面两人来反蓝，呼叫队友支援一波，先把buff拉出来|对面两人来反蓝，你需要队友支援，先和对面周旋一波，等待队友|对面两个人来反蓝了，呼叫队友|马上呼叫队友前来支援，对面两人来反蓝|这个蓝不能让，呼叫队友前来帮忙，把对面赶走" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 支援不到-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家不位于我方上半区" />
+            <attribute NAME="element" VALUE="hero_in_our_up_area" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我都不在上半区难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/敌方来反蓝/2人来反/我都不在上半区/12345" />
+                <attribute NAME="match_uri" VALUE="4026028e1bf2241a741f0922280c19c8"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="150" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="global@敌方入侵我方蓝，可以去打掉对面的蓝buff互换|敌方反蓝，去打对面的蓝buff|反蓝支援不到，快去把对面的蓝打了|对方反蓝，可以和队友一起入侵蓝区互换蓝buff|对面来反我们蓝了，你可以呼叫队友和你去打对面的蓝|对面反我们的蓝，已经支援不过去了，建议你还是去拿对面的蓝|你已经支援不到我方蓝区了，去对面蓝区看看吧|敌方2人来反我们蓝了，赶不过去了，我们也去把对面蓝反了|对面2人在反我家蓝，这种情况，赶快呼叫队友去对面拿他们的，这样才不亏" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方有3人以上来 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方人数大于等于3人" />
+          <attribute NAME="element" VALUE="opponent_team_fanlan_hero_count" />
+          <attribute NAME="operator" VALUE="gte" />
+          <attribute NAME="value" VALUE="3" />
+          <!-- 我是韩信 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是韩信" />
+            <attribute NAME="element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="韩信" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我是韩信难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/敌方来反蓝/3人以上来/我是韩信/12345" />
+                <attribute NAME="match_uri" VALUE="70e94fb8640b3ede4cac006c5c71b7da"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="150" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="global@去对面蓝区，韩信这么灵活，完全可以赶过去互换一蓝|韩信位移多，赶过去拿对面蓝还是有机会的|韩信的逃生技能多，没机会过去对面互换蓝的话，可以争取抢一下|对面人太多了，韩信前期太脆，守不了就去拿红吧|对面来了一大波人反蓝，应该是守不住了，韩信位移多，赶过去对面反蓝应该来得及|过去互换下蓝吧，韩信清野快，反蓝应该没什么问题" />
+              </node>
+            </node>
+          </node>
+          <!--林  增加我不是韩信的判断  不然玩家是韩信的话会触发两个话术 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我不是韩信" />
+            <attribute NAME="element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="not_include" />
+            <attribute NAME="value" VALUE="韩信" />
+            <!-- 我不在蓝区 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家不位于我方上半区" />
+              <attribute NAME="element" VALUE="hero_in_our_up_area" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在上半区难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/敌方来反蓝/3人以上来/我不在上半区/12345" />
+                  <attribute NAME="match_uri" VALUE="c928ddb115f0daeaec12f270bd9ba262"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="8" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="global@敌方入侵我方蓝，可以去打掉对面的蓝buff互换|对面都去反蓝了，敌方蓝buff没人打，可以去拿掉|对面这么多人来反蓝，自己的蓝肯定没人打，可以趁机去拿掉|对面集体入侵我方野区，可以趁这个机会去把对面蓝buff区清掉|对面多人来反蓝，赶紧过去敌人蓝区，互换下BUFF|敌方多人入侵我方蓝区了，过去跟他们换下蓝BUFF|敌人入侵我方野区，人数较多，现在他们蓝区应该没人，过去把野反掉|敌人集体来反蓝，赶过去应该来不及了，去对面把蓝区清掉|对面一群人来反蓝，应该是抢不到了，趁现在过去敌方蓝区，把资源拿掉" />
+                </node>
+              </node>
+            </node>
+            <!-- 我在蓝区 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家位于我方上半区" />
+              <attribute NAME="element" VALUE="hero_in_our_up_area" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我在上半区但不在蓝buff区难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/3人以上来/我在上半区但不在蓝buff区/12345" />
+                    <attribute NAME="match_uri" VALUE="1d96553c6327a582153944e9c49e1163"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="8" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="敌方反蓝人多，尽量保护队友撤退|来反蓝的有点多，可以干扰，避免硬碰|对面这是组团来反蓝了，掩护下队友吧|敌人多人来反蓝，人数有点多，蓝区应该不保了，先撤回来吧|敌人集体来反蓝了，赶紧叫队友撤退，避免硬刚|敌方人数有点多，直接过来方我方蓝区了，呼叫队友撤退|敌人组队过来我方蓝区搞事情了，守不了就放了吧|对面很多人过来反蓝，守不了就不要了，干扰就好，拖下对面节奏" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我在蓝buff附近" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我在蓝buff区难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/敌方来反蓝/3人以上来/我在蓝buff区/12345" />
+                    <attribute NAME="match_uri" VALUE="92b8f0403832ec874c42ef58087d6521"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="8" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="敌方反蓝的人有点多，不行就撤退去打红buff|好多来反蓝的，情况不妙就先撤|反蓝人有点多，打不过就躲|这么多人反蓝不好守，及时撤退吧|一大波敌人向我方蓝区进攻，有点不好守，没机会就撤退|对面组团来反蓝了，火力有点猛，势头不对就走吧|对面来反蓝的人有点多，寡不敌众，情况不对就先撤|敌方多人来反蓝了，守不住就果断撤退|敌人有点多，想过来反蓝，能打就打，打不过赶紧溜" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="反buff热点策略点" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="27" />
+        <!-- 反红 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方红buff区域" />
+          <attribute NAME="element" VALUE="team_strategy_pos_type" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="21" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="红buff血量50%以上" />
+            <attribute NAME="element" VALUE="opponent_red_buff_blood_percent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="50" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="指向敌方红buff区难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/反红/指向敌方红buff区/12345" />
+                <attribute NAME="match_uri" VALUE="e948f1310a2a84d8650487263ac81f1e"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="可以尝试去反红|去把对面红buff反了|把对面红buff拿掉|不如去把对面的红爸爸打掉|去对面反红吧，让对面尝尝没红的滋味|去反了对面红，这样对面打野就很难受了|打掉对面的红爸爸，让对面哭去吧|反红去，有红黏人能力就强多了|去把对面红反掉，让对面难受一波|可以去反一下对面的红buff，限制敌方发育|把对面的红buff拿了，他们会难受很多|往敌方红buff区靠近，别让他们轻易拿到|可以蹲一波对面的红buff，说不定会有大收获|把对面的红buff反了，他们的节奏会被限制很多|往对面红buff区靠近，找机会拿了他们家的红|对面的红buff刷新了，主公可以过去反一波|对面的红buff区很诱人，主公可以过去反一波野，骚扰一下他们的节奏|对面的红buff还没人拿，主公快过去收了，压制一下他们的野区|可以入侵对面的红buff区，拿了他们的红，不让对面发育得太舒服|现在可以去进攻敌方红buff区，把对面红给反了，很舒服。|去反掉对面的红buff，限制一下对面的输出能力。|反掉对面的红爸爸，现在是个难得的机会。|趁现在，把对面的红给反掉，有红黏人不要太舒服。|现在去把对面的红给反了，让对面尝尝没红buff的滋味。|现在是反红的好机会，让对面失去他们亲爱的红爸爸。|就是现在，进攻敌方红野区，将对面的红buff揣到兜里。|对面的红buff没人打，现在是去将对面红占为己有的好时机。|来都来了，就把对面的红也给反掉吧，不然就白走一趟了。|将对面的红给反了，留给对面一份绝望。|压制敌方的红buff，让他们难受去吧|抢掉对面的红，他们的战斗力会下降|把红buff反了，让他们感受一下没红的滋味|红buff在附近，顺手把它反掉|现在是反红的好机会呀|反红来一波，对面猝不及防|迅速把红夺下，抢发育|红buff近在眼前，还不快点去反掉|把红buff反下来，有红黏人，战斗力会得到提升|此时不反红更待何时，走起！|可以过去把对面红BUFF反了，限制一下敌人的发育|可以过去发一波红BUFF，让敌人难受一下|去敌方红区反一下红BUFF，不要让对面太舒服|去对面红区走走，把红BUFF反掉，干扰一下对面的节奏|过去入侵一下对面红区，把红BUFF抢下来，制造点压力给他们|往对面红区靠靠，找机会把红BUFF拿了|去把对面红BUFF反了，可以削减他们的战斗力|去对面红区看看，把红BUFF拿掉，提高自己的战斗力|进攻敌方红区，抢夺红BUFF，压制一下敌方野区|趁现在赶紧过去敌方红区，抢下红BUFF，加快发育|去敌方红buff区域，可以争一下对面的红|去对面红buff野区，那里的红buff等待着主公|去对面红buff野区瞧一瞧，有机会就把红抢了|去对面反个红，他们打野会很伤|主公去对面红区，红buff有机会拿一下|主公去反个红，对面打野节奏会大乱|可以去对面的红区反红，反到就赚大了|反红走一波，这是一笔不亏本的买卖|去对面红buff看一看，找机会反掉最好不过|对面的红buff有机会反一下，主公快去看看" />
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="红buff不存在" />
+            <attribute NAME="element" VALUE="opponent_red_buff_blood_percent" />
+            <attribute NAME="operator" VALUE="lte" />
+            <attribute NAME="value" VALUE="0" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="指向红buff但buff不存在难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-攻略/指向红buff但buff不存在/12345" />
+                <attribute NAME="match_uri" VALUE="2aea2e39fabfd7804e1e6c6462d6579e"/>
+                <attribute NAME="score" VALUE="10" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="global@敌方红buff蹲一下|去对面红那里蹲一下，说不定会有意外之喜|在对面红那蹲，等等看有没有有缘人|对面红那里蹲一下看看有没有机会|去对面红蹲一波，说不定就中奖了|去对面红那蹲一下，看有没有脆皮经过|现在可以去对面的红buff区草丛蹲一下，说不定会有大收获|寻找机会往对面红buff野区靠，压一压对面的节奏|对面红buff区的草丛很适合蹲人，主公大可一试|敌方红buff区域可以一蹲，说不定能遇上一个脆皮|对面红buff区经常有人路过，主公可到那里蹲一下，指不定有意外惊喜|主公这段时间可多往对面红buff靠近，那里的草丛很适合蹲人|对面红buff区的草丛很容易蹲人，主公可以过去蹲一波|对面的红buff区是个蹲人的好地方，主公大可一试，打对面一个措手不及|主公可带上队友侵占对面红buff区，给敌方一些压力|主公可多到对面敌方红buff区逛逛，有您入侵想必对面也不敢有大动作|现在去对面的红buff区的草丛蹲一波，看看有没有落单的小猎物。|可以去对面的红buff区蹲一波，说不定对面会给您惊喜。|可以去对面的红buff区蹲一蹲，说不定能蹲出一份惊喜。|可以去对面的红buff草丛里蹲一波，看看对面有没有人来送大礼。|敌方的红buff区是个蹲人的好地方，耐心等待，说不定会有惊喜。|现在可以去对面的红buff区蹲下人，说不定能打对面一个措手不及。|对面的红buff区值得一蹲，可以去那儿守株待兔一波。|主公可以去对面的红buff区蹲一下对面的人，说不定就有惊喜送上门。|去对面的红buff草丛蹲下人，说不定就能抓到对面走丢的娃儿。|去对面的红buff区蹲波人，运气好的话说不定能击败几个。|有机会可以在对面红buff那里蹲一波，打敌人个猝不及防|敌方野区红buff那里很好蹲人，尝试一下|去对面红buff那里蹲一下，说不定有惊喜哦|去敌方红buff那里蹲一下脆皮|敌方红buff那里值得一蹲，说不定能有收获|在对面红buff蹲一波，准备偷袭敌人|把敌方红buff那里的草丛占据下来，给对面一个惊喜|对面红buff那里是蹲人的好地方，不妨去感受一下|蹲在敌方红buff那里，可以占据野区视野，来个出其不意的反击。|在敌方红buff那里蹲一下，留意有没有脆皮经过，将他秒掉|可以去对面红BUFF区的草丛蹲一蹲，让敌人措手不及|敌方红BUFF草丛蹲一下，说不定会有所收获|现在可以往敌人红BUFF区蹲蹲，看有没有脆皮路过，送个彩蛋给他|有缘千里来相会，去对面敌方红BUFF草丛蹲一波，看看有没有脆皮路过|找机会过去敌方红BUFF处的草丛埋伏一下，偷袭下敌人|可以入侵敌方红区，在红BUFF处等待机会，抓敌人一波|去敌方红BUFF区逛逛，看看有没有残血敌人路过，坐收一波渔翁之利|去敌方红BUFF区域埋伏，让敌人措手不及|入侵敌方红BUFF区域，适当蹲一蹲|敌方红BUFF处的草丛是个埋伏的好地方，主公可以过去碰碰运气|可以去敌方红BUFF蹲一下敌人，说不定会有个意外惊喜呢。|现在去敌方红buff蹲一手，看能不能蹲到个小脆皮。|虽然敌方野区没红，但是也可以尝试蹲一下，可能蹲到个迷路的小朋友。|敌方即使没有红buff，也照样可以去蹲一下，等一个有缘人将它击败。|去敌方红BUFF野区蹲一蹲，看有没有机会碰到对面的脆皮。|可以去敌方红那里蹲一会儿，说不定可以打敌方一个出其不意。|去对面红的草丛里蹲一会，应该可以蹲到个小脆皮。|先去敌方红BUFF草丛那里猫着，蹲一下对面的小脆皮。|敌方野区红buff的草丛那里经常会有人经过，主公可以去那里蹲一下对面的C位。|去对面红buff的草丛里待着，看能不能蹲到敌方C位" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 反蓝 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方蓝buff区域" />
+          <attribute NAME="element" VALUE="team_strategy_pos_type" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="22" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面蓝血量50%以上" />
+            <attribute NAME="element" VALUE="opponent_blue_buff_blood_percent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="50" />
+            <!-- 新     增加附近无敌方英雄的限制 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="增加附近敌方最多一人的限制" />
+              <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/反蓝/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="81fb07b7a14384b1078025f847c116f3"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="global@可以去反个蓝|去把对面蓝buff反了|把对面蓝buff拿掉|去对面拿个蓝|可以尝试反一下对面的蓝|有机会，可以拿下对面蓝|趁现在，可以反一波对面蓝BUFF|过去敌方蓝区，反对面蓝BUFF|过去对面蓝区，抢夺对面蓝BUFF|入侵下敌方蓝区，把蓝偷掉|主公抓紧机会，去把对面蓝BUFF收下。|把对面野区的蓝收下，增进自己发育的同时还能限制敌方的发育。|敌方野区蓝还在，主公快去拿下，让对手无蓝可拿。|机不可失，主公趁此机会去把敌方蓝给拿了。|主公可以把敌方的蓝给反了，对敌人的节奏能起到一定的压制作用。|把这个蓝buff一反，接下来一打起团来，对手可能就会面临蓝不够用的情况。|敌方蓝buff很嚣张啊，主公快去把它拿下，看它以后还敢不敢嚣张。|反掉这个蓝buff，对面的节奏可能就会断档，有利于团队的推进。|这个蓝buff只要一反下来，对手必定会难受，我们就是要不让他们好过。|趁现在，主公把对面的蓝buff收入囊中，让对手尝尝蓝不够用的滋味。|就趁现在，将对面的蓝给反了，对面没蓝会很难受。|把对面的蓝给反了，既能拿一个buff，又能限制对面发育，一举两得简直太舒服。|现在是反对面蓝的好时机，主公，勇敢的去吧。|现在可以去把对面的蓝给反了，留几根野草给对面就可以了。|现在是反蓝的好时机，收掉对面蓝，让对面欲哭无泪。|要反蓝，就趁现在，机不可失失不再来。|趁现在将对面的蓝给反了，不给对面发育机会。|现在是入侵对面蓝野区的好机会，去把对面的蓝给反了。|现在是反掉对面蓝的好时机，就是要趁虚而入。|现在去收掉对面的蓝buff，对面没蓝会很压抑，就是要压抑一下他。|现在可以去反蓝，压制对面发育|把对面的蓝个给反掉，给他们一个下马威|抢下对面的蓝buff，不让他们平缓发育|可以去入侵对面的蓝野区，把蓝带走|有机会去把对面的蓝偷掉|把蓝反掉，美滋滋|赶紧把蓝夺下，别让对面拿到|迅速把蓝buff反掉，让他们难受|就是现在，把蓝buff反下来|现在是反蓝的好机会，不要犹豫|主公过去把蓝BUFF反了，这样对面会很难受|对面有蓝，主公快过去抢了，压制一下他们|主公赶紧抓住机会，把对面蓝BUFF抢了|现在是反蓝的好时机，主公赶紧过去|主公赶紧过去把对面蓝BUFF拿下，限制敌人发育|主公快点入侵敌方蓝BUFF，打乱对面的发育节奏|主公快过去把对面蓝BUFF抢下来，不要让对面太过舒服|趁现在过去把蓝反了，给敌人制造点压力|过去敌方蓝区，把蓝BUFF偷了，敌人会很难受|现在是反蓝的好时机，抢下蓝BUFF，压制下敌人|对面蓝buff，主公可以去反一反|对面的蓝buff才是最好用的蓝buff，主公快去反一波蓝|对面的蓝buff在召唤主公，快去拿走|这时候正是反蓝buff的好时机，主公可不能错过|对面蓝有机会反，主公不要仁慈，果断反掉|敌方蓝buff区转一转，反完蓝就走|主公去收了对面蓝buff，心情保证美美的|主公快去对面蓝buff区享受收成|新鲜的蓝buff等待主公光临|去反了对面的蓝buff，这样他们打野的节奏会降低很多" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我在下半区" />
+              <attribute NAME="element" VALUE="hero_in_our_down_area" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <!-- 策略附近没有敌方英雄 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="策略附近没有敌方英雄" />
+                <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="没敌方英雄在难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/反蓝/我在下半区/没敌方英雄在/12345" />
+                    <attribute NAME="match_uri" VALUE="6c3a148f4af7a27e9ae7a7cdead73e62"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@对面人不在，可以直接把蓝反了|对面敌人都不在，可以去入侵敌方蓝区|敌人都不在附近，过去抢夺敌方蓝区资源|敌人都不在这里，趁现在过去敌方野区把资源拿掉|没人来干扰，是进攻敌方蓝区的好机会|附近没有敌人，赶过去对面野区把蓝BUFF偷了" />
+                  </node>
+                </node>
+              </node>
+              <!-- 已经没有蓝buff了 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="比赛1分钟以上" />
+                <attribute NAME="element" VALUE="game_time" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="60" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="没蓝了蹲人" />
+                  <attribute NAME="element" VALUE="opponent_blue_buff_blood_percent" />
+                  <attribute NAME="operator" VALUE="lte" />
+                  <attribute NAME="value" VALUE="0" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="没蓝了蹲人难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/反蓝/没蓝了蹲人/12345" />
+                      <attribute NAME="match_uri" VALUE="58976f2045c148f92867c49c6d872849"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="global@在敌方蓝buff蹲一下人|蓝buff看能不能蹲到对面的法师或者打野|可以在敌方蓝区草丛埋伏下敌人|敌人等下应该会过来，先在敌方蓝区附近草丛蹲蹲|对面应该会有人过来，可以在蓝区等待一下|蓝BUFF蹲一蹲，说不定有惊喜|敌人应该会路过蓝BUFF，看能不能抓得到人" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 反红 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方红buff区域看时间" />
+          <attribute NAME="element" VALUE="team_strategy_pos_type" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="21" />
+          <!-- 时间1分钟以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="时间1分钟以上" />
+            <attribute NAME="element" VALUE="game_time" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="60" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="没红了蹲人" />
+              <attribute NAME="element" VALUE="opponent_red_buff_blood_percent" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="没红了蹲人难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/反红/没红了蹲人/12345" />
+                  <attribute NAME="match_uri" VALUE="a7c0f3e8f877c29eab8b42f3b07eb697"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="global@敌方红buff蹲一下|敌人红区蹲一蹲，埋伏一波|在敌方红BUFF附近草丛待一下，应该会有敌人路过|等下敌人应该会过去自家红BUFF开视野，可以蹲一下|敌方红BUFF草丛蹲会，等对面来人，反击他。|在敌方红区耐心等会，有敌人路过就锤扁他" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面红血量50%以上" />
+            <attribute NAME="element" VALUE="opponent_red_buff_blood_percent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="50" />
+            <!-- 新      增加周围敌方最多一人的限制 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="增加周围敌方最多一人的限制" />
+              <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/反红/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="fe59467a5b298ba3572c8d8161934330"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="可以尝试去反红|去把对面红buff反了|把对面红buff拿掉|顺手去反掉对面的红|不如现在去把对面的红爸爸打掉|能拿走的不要留，把对面红反掉|趁现在，过去对面野区把红BUFF拿掉|可以反一波对面的红BUFF|入侵下敌方野区，把红BUFF收掉|去敌方野区看看，有红可以拿掉" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我在上半区" />
+              <attribute NAME="element" VALUE="hero_in_our_up_area" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <!-- 策略附近没有敌方英雄 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="策略附近没有敌方英雄" />
+                <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="没敌方英雄难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/反红/我在上半区/没敌方英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="ade1a43757f1af21ca862ac06956d6cc"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="global@对面人不在，把红反掉|趁敌人不在，快过去反红|敌人不在附近，去把对面红偷了|可以过去把对面红拿了，敌人都不在这里|现在过去反红是比较安全的，周围都没敌人|快过去反红，对面人不在这里，暂时不会受到干扰" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="清兵热点策略点" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="27" />
+      <!-- 刷野 -->
+      <!-- 策略位置名字是 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是我方野区" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="我方上方野区|我方下方野区" />
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上还是下" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="上方野区|下方野区" />
+          <attribute NAME="set_match_to_element" VALUE="match_value" />
+          <!--我附近没有敌方英雄-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我附近没有敌方英雄" />
+            <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <!-- 策略附近没有敌方英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="策略附近没有敌方英雄" />
+              <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="0" />
+              <!-- 我的位置离策略距离远 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我的位置离策略距离远" />
+                <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="15000" />
+                <!-- 我是刺客射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是刺客射手" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="刺客|射手" />
+                  <!-- 我经济差 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我经济差" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="4" />
+                    <!-- 林 修改了下话术 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我经济差" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-攻略/清野/我是刺客射手/我经济差/12345" />
+                          <attribute NAME="match_uri" VALUE="648845e0c7df92b28d63a074522a66c3"/>
+                          <attribute NAME="score" VALUE="10" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.4" />
+                          <attribute NAME="match_str" VALUE="global@发育欠佳，去$(match_value)刷一刷|$(match_value)野怪快点刷，先补经济是最大。|主公现在发育欠佳，先去$(match_value)刷一刷经济。|主公现在经济落后，$(match_value)野怪快快刷，财神就会快快来。|经济状况不是很好，先去$(match_value)刷掉野怪，有钱才能任性。|主公现在经济有所落后，先把$(match_value)野怪刷掉，没有经济哪来的装备。|主公现在经济有所落后，先去$(match_value)刷刷钱，目前没有装备的话伤害不够。" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方人死多了 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人死多了" />
+                  <attribute NAME="element" VALUE="team_alive_hero_count" />
+                  <attribute NAME="operator" VALUE="lte" />
+                  <attribute NAME="value" VALUE="3" />
+                  <!-- 林 $(match_value)这个值是具体到我方上方野区或下方野区，所以将话术中的野区两个字都去掉了，避免重复 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我方死多了" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/清野/我方死多了/12345" />
+                        <attribute NAME="match_uri" VALUE="6e90729e756b5b921f661de21c024c8b"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.4" />
+                        <attribute NAME="match_str" VALUE="$(match_value)安心拿下，队友被击败很尴尬，刷野可以别打。|我方多次被击败，$(match_value)先刷了，猥琐发育，看情况再打。|$(match_value)安心刷，队友被击败很尴尬，刷刷野怪不要开团。|我方多次被击败，先把$(match_value)清了，现在不宜开团。|我方现在不适合打团，先刷刷$(match_value)，装备起来再来打。|队友被击败，现在不能浪，先把$(match_value)安心拿下。" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 红buff掌控率低 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="红buff掌控率低" />
+                  <attribute NAME="element" VALUE="team_red_buff_percent" />
+                  <attribute NAME="operator" VALUE="range" />
+                  <attribute NAME="value" VALUE="5:40" />
+                  <!-- 林  将具体是上修改成具体是下  红Buff在下半野区 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="具体是下" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="下" />
+                    <!-- 林  修改了话术 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="红buff区掌控低" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-攻略/清野/红buff区掌控低/12345" />
+                          <attribute NAME="match_uri" VALUE="5527e0c9459e2c82f4d06fa9ff06fd57"/>
+                          <attribute NAME="score" VALUE="10" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.4" />
+                          <attribute NAME="match_str" VALUE="global@下边野区快点刷，不然都被对面拿。这局目前红buff掌控率仅百分之$(team_red_buff_percent)|我方目前对红buff掌控率仅有百分之$(team_red_buff_percent)，注意对下边野区的掌控，不然经济会被拉开。|目前我方对红buff掌控率仅有百分之$(team_red_buff_percent)，下边野区快快刷，不要给对面拿光光。|我方目前对红buff掌控率有点低，先把下半野区刷了，将红buff掌控起来。|先把下边野区刷一刷，尽量将红buff区掌控起来，不然会很难发育。|这把目前的红buff掌控率不太理想，主公注意夺回红buff区控制权，另外刷野也要多加小心。" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 蓝buff掌控率低 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="蓝buff掌控率低" />
+                  <attribute NAME="element" VALUE="team_blue_buff_percent" />
+                  <attribute NAME="operator" VALUE="range" />
+                  <attribute NAME="value" VALUE="5:40" />
+                  <!-- 林  将具体是下修改成具体是上  蓝Buff在上半野区 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="具体是上" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="上" />
+                    <!-- 林  修改了话术 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="蓝buff区掌控低" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-攻略/清野/蓝buff区掌控低/12345" />
+                          <attribute NAME="match_uri" VALUE="0ad3cfd14e187e2d35f2e9a194129d3d"/>
+                          <attribute NAME="score" VALUE="10" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.4" />
+                          <attribute NAME="match_str" VALUE="global@上边野怪全收完，对面偷野抢资源，蓝buff掌控率本局仅为百分之$(team_blue_buff_percent)是忧患。|主公先把上面野区都清了，不要给对面偷野的机会。|目前为止我方没有掌控好蓝buff区，仅有百分之$(team_blue_buff_percent)是个大忧患，注意把上方野区清了。|我方对蓝buff区掌控不理想，要注意上方野怪的刷新，不然经济会被拉大的。|目前对蓝buff的掌控率仅有百分之$(team_blue_buff_percent)，状况不妙，要注意对野区的控制。|上边野怪能清就清，谨防对面偷野抢资源。" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 策略附近有我方英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="策略附近有我方非我英雄" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count_without_me" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="value" VALUE="0" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="有我方英雄" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/清野/有我方英雄/12345" />
+                        <attribute NAME="match_uri" VALUE="d6238f9f1daa69163493520c36da4b56"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.4" />
+                        <attribute NAME="match_str" VALUE="global@进野区跟$(team_strategy_pos_nearby_hero_name_without_me)一起吃经验，多人分经验总体收益更高|主公可以进野区跟$(team_strategy_pos_nearby_hero_name_without_me)一起吃经验拿经济，多人分享总体收益会更高。|$(match_value)野区刷新了，主公可以跟$(team_strategy_pos_nearby_hero_name_without_me)一起把野怪刷了，这样发育更快。|主公现在可以跟$(team_strategy_pos_nearby_hero_name_without_me)去把$(match_value)边野区刷了，一堆金币即将收入囊中。|主公现在可以进$(match_value)边野区和$(team_strategy_pos_nearby_hero_name_without_me)把野怪刷了，有钱的生活才会美滋滋。|主公可以跟$(team_strategy_pos_nearby_hero_name_without_me)一起把$(match_value)野区刷了，多人富足，全队更牛。" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 策略附近没有我方英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="策略附近没有我方非我英雄" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count_without_me" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <!-- 林 $(match_value)这个值是具体到我方上方野区或下方野区，所以将话术中的野区两个字都去掉了，避免重复 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="没有我方英雄" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/清野/没有我方英雄/12345" />
+                        <attribute NAME="match_uri" VALUE="1d64ece4444d4e4f5947c4950ee64310"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.4" />
+                        <attribute NAME="match_str" VALUE="快速把野拿下，别让野区资源浪费|$(match_value)的野怪先清完|主公可以先把$(match_value)给清了，有钱不刷很吃亏。|主公可以快速把野给刷了，别让野区资源放着浪费。|主公现在可以把$(match_value)的野怪清了，发育起来妥妥的。|$(match_value)的野怪在等着您了，快快把它刷了吃点经济。|主公可以去刷掉$(match_value)了，有钱咱才能任性。|$(match_value)刷新了，主公快去把野怪收了，多赚点经济总是好的。|$(match_value)里面的野怪刷新了，主公不刷就浪费了，不刷白不刷。|主公抓点紧，把$(match_value)里的野怪拿下，只赚不赔。|现在没人，正是发育的好时候，主公快去$(match_value)刷刷经济。|单人刷野得到的经济更多，主公速速去$(match_value)把野怪收了吧。|趁着这会儿没人，主公去$(match_value)刷刷野怪，有钱更能横着走。|$(match_value)里的野怪可是一笔丰富的资源，主公不收下实在是太说不过去了。|主公一人进$(match_value)收野怪要小心，毕竟周边一个人都没，还是要小心谨慎点为好。|$(match_value)的野怪怕是有点寂寞了，需要主公去把它们给收了，主公顺便给自己加点经济也不错。|现在先把$(match_value)给拿下，赚钱买装备才是硬道理。|$(match_value)刷新了，放在那不刷白不刷。|$(match_value)野区有钱刷，赶紧去收一波野怪。|$(match_value)有野怪可刷，清掉它钱包就能鼓鼓的。|$(match_value)的野怪没人管，快去把这片野区清理干净。|先去$(match_value)清掉野怪，有钱有装备才能谈得上胜利。|$(match_value)的野怪恭候您良久了，就等您去把它们给收了。|$(match_value)的野怪待在那儿也没用，主公快去收掉，赚一波经济吧。|$(match_value)现在有一波经济可以刷，赶紧去那发育一下吧。|$(match_value)有一波资源，快去收掉它们吧，资源不拿白不拿。|$(match_value)刷新了没人打，去清一下，资源很宝贵的|$(match_value)已经刷新了，队友不在，可以清掉以免浪费|去收一下$(match_value)的资源，增加自身的经济，反正没人打也是浪费|$(match_value)现在没人吃，可以过去拿下，别浪费|没有人打野怪，场上的资源很宝贵，去把$(match_value)拿下吧|资源很重要的，$(match_value)有野怪，您就不要客气了，拿了可以加强竞争力|队友不在，您快去把$(match_value)及时清掉，充分利用资源打出优势|现在没人打$(match_value)的野怪，可以清一波|$(match_value)不打就浪费了，主公赶紧去收掉|迅速去把$(match_value)清掉，可以提升自身经济，防止被对面压制|$(match_value)不要留太久，现在没人，主公可以去吃掉野怪|主公快把$(match_value)野清了，赶紧发育起来|$(match_value)野怪都还在，主公快前去收割掉|$(match_value)资源充足，赶紧拿下，经济起来才有优势|$(match_value)资源丰盛，正在等待主公的光临呢|主公快去$(match_value)，快快刷掉让自己富有起来|主公可以去把$(match_value)野刷了，不要浪费野区资源|$(match_value)没人打，主公可以过去吃掉，快速发育起来|$(match_value)资源很宝贵，主公不要错过，赶紧收入囊中|$(match_value)无人清，主公可以去把野怪收割掉，经济起来才不虚|主公快去把$(match_value)野吃了，把经济刷起来|主公可以去$(match_value)刷波经济|$(match_value)的野怪可以拿下|去把$(match_value)野怪收了，美滋滋|$(match_value)的野怪等待主公的收割，快去|$(match_value)都是钱啊，那些野怪价值不菲，快清了|主公可以去$(match_value)进行清野行动|$(match_value)资源肥美，主公可不能留着，快去清理一番|$(match_value)的野怪在等待主公的到来|清掉$(match_value)的野怪，瞬间变富有|$(match_value)的野怪在等主公去收割啦" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!--反野-->
+      <!-- 策略位置名字是 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是敌方野区" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="敌方上方野区|敌方下方野区" />
+        <!-- 人头大幅领先 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="人头大幅领先" />
+          <attribute NAME="element" VALUE="team_kill" />
+          <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="5" />
+          <!-- 我的位置离策略距离远 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我的位置离策略距离远" />
+            <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="15000" />
+            <!-- 策略附近没有敌方英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="策略附近没有敌方英雄" />
+              <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="没敌方英雄" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/反野/没敌方英雄/12345" />
+                    <attribute NAME="match_uri" VALUE="f863839e4f2ff0db012d22648c5ebede"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="global@趁着现在局势领先，可以入侵对面野区继续扩大优势|目前我方比分大幅领先，主公可以趁现在入侵对面野区，将现有优势发挥到极致。|我方现在比分优势很大，主公可以去入侵对面野区继续扩大优势，不留给对面丝毫喘息机会。|目前我方比分领先较多，主公可以入侵对面野区，压制对方经济|趁着现在局势领先，主公可以考虑入侵对面野区，乘胜追击以求扩大战果。|目前我方有较大优势，主公可以入侵对面野区，让对面变得一贫如洗。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 上方野区 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="上方野区" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="敌方上方野区" />
+          <!-- 上塔刚被推 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="上塔刚被推" />
+            <attribute NAME="element" VALUE="song_just_destroy_up1_tower_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="上塔拿了入侵上野区" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/反野/上塔拿了入侵上野区/12345" />
+                  <attribute NAME="match_uri" VALUE="0248b83da71965338d603ee712f52cac"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="global@入野区，进一步压制，上塔拿掉，入侵上半野区会安全一些。|拔了对面的上塔，对面的上半野区已经大门敞开，主公可以考虑去入侵上半野区了。|对面的上路一塔已掉，主公可以去入侵上半野区掠夺资源了。|主公现在可以入野区，作进一步压制，上塔拿掉，入侵上半野区会安全一些。|敌方上路失守，主公可以入侵敌方上野区，送对面一条穷途末路。|对面上路一塔告破，主公可以入侵敌方上野区，没有防御塔他们不太敢防守的。" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 中塔刚被推 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="中塔刚被推" />
+            <attribute NAME="element" VALUE="song_just_destroy_up1_tower_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="中塔拿了入侵上野区" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/反野/中塔拿了入侵上野区/12345" />
+                  <attribute NAME="match_uri" VALUE="5847f7b0b2c4a23df3ab7a471f93bd3d"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="深入敌方野区，中塔拿掉，敌方的安全辐射范围就变小了。|对面中路已经失守，野区大门敞开，主公现在可以考虑入侵上野区，拉开经济差距，告诉对面绝望是什么。|敌方中路一塔告破，安全辐射范围大大缩小，现在可以入侵敌方上半野区。|敌方中路敞开，主公可以入侵上野区，抑制对面发育。|敌方中路一塔告破，野区资源难保，主公现在可以趁虚而入抢占他们上野区。|敌方中路被推掉，主公可以深入敌方上半野区，抢占对面资源。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 策略位置名字是 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="敌方蓝区" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="敌方下方野区" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="有野怪可以打" />
+          <attribute NAME="element" VALUE="team_strategy_pos_has_monster" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我周围没敌人" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="没敌人在" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/刷野/敌方蓝区/没敌人在/12345" />
+                  <attribute NAME="match_uri" VALUE="f9cf9106c5981812070ecfed8735d88a"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="global@对面的蓝buff区的野怪可以去收一遍|去敌方蓝区入侵|压制敌方蓝buff野区|对面蓝buff区的野怪现在可以去拿下，主公注意安全。|现在可以去压制敌方蓝buff野区，限制对面的发育。|对面蓝buff野区刷新了，主公可以去抢一波发育。|现在主公相对安全，可以去对面蓝buff区收一波野怪资源。|对面这是把蓝野区拱手送给您，主公可以去敌方蓝区收下这份大礼。|对面已经放弃对蓝野区的掌控了，主公可以去敌方蓝区发育一波。" />
+                </node>
+              </node>
+            </node>
+            <!-- 敌人死光了 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌人死很多" />
+              <attribute NAME="element" VALUE="opponent_team_alive_hero_count" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="2" />
+              <!-- 林 修改了话术 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌人死很多" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/刷野/敌方蓝区/敌人死很多/12345" />
+                    <attribute NAME="match_uri" VALUE="070f60215a12661890bbf5a88789ded4"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="蓝buff区尽量拿下，击败敌人后可以在敌人野区抢资源|多个敌人被击败，敌方无暇顾及蓝buff区，主公可以去那儿抢占资源了。|将蓝buff区拿下，击败敌方后就适合在敌人野区开荒。|主公快入侵敌方蓝buff区，对面减员的机会要抓紧。|敌方多人被击杀，现在是入侵对面蓝buff区的绝佳时机。|敌人纷纷倒下，主公可以去蓝buff区抢对面的资源了。|入侵蓝buff区，对面减员的机会要抓紧。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="没敌人在" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/刷野/敌方蓝区/没敌人在/345" />
+                  <attribute NAME="match_uri" VALUE="022c13f553ddc0f46580de7349f3a2ac"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="global@蓝buff野区入侵，把野都给他刷光|进对面蓝buff野区找机会|现在可以进蓝buff野区入侵，把野都给他刷光。|主公可以进对面蓝buff野区找机会，不给对面留下一丝发育空间。|敌方蓝buff区有资源，现在可以去抢一些发育。|敌方蓝buff野区有野怪，现在是拿下的好时机。|敌方蓝buff区资源没人刷，主公可以去把它占为己有" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 林 将下面的Value的值为我方上方野区改成敌方上方野区 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="敌方红区" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="敌方上方野区" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="有野怪可以打" />
+          <attribute NAME="element" VALUE="team_strategy_pos_has_monster" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我周围没敌人" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <!-- 敌人死光了 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌人死很多" />
+              <attribute NAME="element" VALUE="opponent_team_alive_hero_count" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="2" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌人死很多" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/刷野/敌方红区/敌人死很多/12345" />
+                    <attribute NAME="match_uri" VALUE="3f0841e4a5e1cfc28709851b5621505c"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="将红buff区拿下，击杀敌方后就适合在敌人野区开荒|红buff区入侵，对面减员的机会要抓紧。|将红buff区拿下，击杀敌方后就适合在敌人野区开荒|对面红buff区可以入侵，对面减员的机会要抓紧。|敌人多人被击杀，主公可以去入侵敌方红buff区，我们就是要趁虚而入。|敌方现在多人被击杀，可以考虑趁火打劫，将对面红区资源拿下。|敌方现在多人被击杀，红区资源难保，主公可以去将他们的红区资源一举拿下。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="没敌人在" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/刷野/敌方红区/没敌人在/12345" />
+                  <attribute NAME="match_uri" VALUE="a75fca0d2305c647a2f561ad9c6e272d"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="global@红buff野区入侵，把野都给他刷光|现在进行红buff野区入侵，把野都给他刷光。|敌方红buff区有资源，快快把它拿下。|敌方红buff野区资源丰富，主公去把他占为己有吧。|敌方红buff野区没人去刷，主公可以去抢占他们的资源。|敌方红buff野区在等着主公去占领，速速去拿下吧。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

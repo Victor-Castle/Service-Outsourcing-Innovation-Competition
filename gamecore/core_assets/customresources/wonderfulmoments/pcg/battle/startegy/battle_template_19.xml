@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 红蓝被反 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="红蓝被反" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="39" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="时间5分钟后" />
+        <attribute NAME="element" VALUE="game_time" />
+        <attribute NAME="operator" VALUE="gt" />
+        <attribute NAME="value" VALUE="300" />
+        <!-- 红buff控制率低，比蓝buff还低 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="红buff控制率比蓝buff低" />
+          <attribute NAME="element" VALUE="team_red_buff_percent" />
+          <attribute NAME="operator" VALUE="lt" />
+          <attribute NAME="compare_element" VALUE="team_blue_buff_percent" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="红buff控制率低于15%" />
+            <attribute NAME="element" VALUE="team_red_buff_percent" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="value" VALUE="15" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="红比蓝还低难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="红比蓝还低"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-总结/buff控制率低/红比蓝还低/12345" />
+                  <attribute NAME="match_uri" VALUE="21f1468dd71a1fae917002d4505d6609"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="600" />
+                  <attribute NAME="match_str" VALUE="敌方打野积极，真的好没脾气，目前我方全场红buff控制率仅为百分之$(team_red_buff_percent)，我们要支援打野，阻止更坏的情况发生。|我方打野被压制了，红buff控制率只有百分之$(team_red_buff_percent)，快去帮他|红buff只有看着敌人用的份，我们这边的红buff控制率才百分之$(team_red_buff_percent)，我们要蹲一波敌方的打野|我方的红buff控制率只有百分之$(team_red_buff_percent)，感觉我们的红buff是对面寄养的，我们去帮一下打野|敌方打野把我方的红buff控制率压到百分之$(team_red_buff_percent)，我们打野很憋屈，需要帮他蹲一波敌方打野|我方红buff的控制率只有百分之$(team_red_buff_percent)，我方打野全场都被对面的打野制裁，需要我们支援" />
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 蓝buff控制率低，比红buff还低 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="蓝buff控制率比红buff低" />
+          <attribute NAME="element" VALUE="team_blue_buff_percent" />
+          <attribute NAME="operator" VALUE="lt" />
+          <attribute NAME="compare_element" VALUE="team_red_buff_percent" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="蓝buff控制率低于15%" />
+            <attribute NAME="element" VALUE="team_blue_buff_percent" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="value" VALUE="15" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="蓝比红还低难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="蓝比红还低"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-总结/buff控制率低/蓝比红还低/12345" />
+                  <attribute NAME="match_uri" VALUE="a6f8720156b7760e966690026f8c0ed5"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="600" />
+                  <attribute NAME="match_str" VALUE="没蓝buff的法师是折翼的天使，百分之$(team_blue_buff_percent)的蓝buff控制率看出了主公阵营在野区防守上的疏忽|蓝buff的控制率只有百分之$(team_blue_buff_percent)，我们的法师有苦说不出，我们是时候出手拯救打野了|我们野区被养猪，蓝buff控制率仅百分之$(team_blue_buff_percent)，该带着打野还以颜色了|我们的野区已经成了对面温馨的家，蓝buff控制率才百分之$(team_blue_buff_percent)，这种事情怎么能忍，去帮打野反蹲|野区的蓝buff基本都给对面了，控制率只有百分之$(team_blue_buff_percent)，我们要加强野区支援啊|打野很伤，蓝buff的控制率只有百分之$(team_blue_buff_percent)，我们下波要及时支援打野" />
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 红buff控制率高 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="红buff控制率高" />
+          <attribute NAME="element" VALUE="team_red_buff_percent" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="80" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="红buff控制率高难度12345"/>
+            <attribute NAME="element" VALUE="user_diffcult_level"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="红buff控制率高"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-总结/红buff控制率高/12345" />
+                <attribute NAME="match_uri" VALUE="41b2107540f3ecc2c3ac61b8d73cf9fe"/>
+                <attribute NAME="score" VALUE="30" />
+                <attribute NAME="interval" VALUE="600" />
+                <attribute NAME="match_str" VALUE="野区制霸，拿红积极，这局我方红buff控制率达到百分之$(team_red_buff_percent)，饿瘦了对面的打野和射手|对面野区是我家，红buff的掌控率高达百分之$(team_red_buff_percent)|红buff的控制率有百分之$(team_red_buff_percent)，这局的红buff是我们的私有宠物|我们的红buff控制率有百分之$(team_red_buff_percent)，仿佛看到了对面打野和射手对红buff渴望的眼神|我方的红buff控制率有百分之$(team_red_buff_percent)，对面的人想拿红都是一种奢望|对方的红区是我们的后花园，红buff随手可得，这局的红buff控制率有百分之$(team_red_buff_percent)" />
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 蓝buff控制率高 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="蓝buff控制率高" />
+          <attribute NAME="element" VALUE="team_blue_buff_percent" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="80" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="蓝buff控制率高难度12345"/>
+            <attribute NAME="element" VALUE="user_diffcult_level"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="蓝buff控制率高"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-总结/蓝buff控制率高/12345" />
+                <attribute NAME="match_uri" VALUE="2120e324b76c3e18abd0d9f4ed41e0e3"/>
+                <attribute NAME="score" VALUE="30" />
+                <attribute NAME="interval" VALUE="600" />
+                <attribute NAME="match_str" VALUE="看我方百分之$(team_blue_buff_percent)的蓝buff控制率，为对面的法师发出一声叹息|这局我方的蓝buff控制率有百分之$(team_blue_buff_percent)，我们的法师很滋润啊|我们的蓝buff控制率百分之$(team_blue_buff_percent)，我们的法师笑开了花|我方的蓝buff控制率百分之$(team_blue_buff_percent)，对面的法师满脸无奈|我们蓝buff控制率百分之$(team_blue_buff_percent)，对面的打野被压制的无野可刷|我方的蓝buff的控制率有百分之$(team_blue_buff_percent)，对面的打野只能看着蓝buff被拿走" />
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- zhiqiang击杀龙 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="击杀龙"/>
+      <attribute NAME="element" VALUE="event"/>
+      <attribute NAME="operator" VALUE="eq"/>
+      <attribute NAME="value" VALUE="4"/>
+      <!-- 我拿龙 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我拿龙"/>
+        <attribute NAME="element" VALUE="event_kill_hero_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="compare_element" VALUE="hero_name"/>
+        <!-- 击杀暴君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀暴君"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="小龙"/>
+          <!-- 搭档在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀暴君/我击杀/搭档在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="43c7ad85e81a953e722cf482b96a2370"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "30"/>
+                <attribute NAME="match_str" VALUE="有$(app_partner_nick_name)在，拿下暴君，轻轻松松。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 击杀黑暗暴君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀黑暗暴君"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="暴君"/>
+          <!-- 搭档在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀黑暗暴君/我击杀/搭档在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="ebbc5972f2b674f63bfc31344f4b322d"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "30"/>
+                <attribute NAME="match_str" VALUE="有$(app_partner_nick_name)在守护，主公拿下这条黑暗暴君，团队的发育更好了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 击杀主宰 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀主宰"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="主宰"/>
+          <!-- 搭档在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀主宰/我击杀/搭档在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="7016db0f26cfab603a03b01f3a560cda"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "360"/>
+                <attribute NAME="match_str" VALUE="有$(app_partner_nick_name)在附近，主公轻松击杀主宰，这下对面要头疼了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 搭档拿龙 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="搭档拿龙"/>
+        <attribute NAME="element" VALUE="event_kill_hero_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+        <!-- 击杀暴君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀暴君"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="小龙"/>
+          <!-- 我在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀暴君/搭档击杀/我在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="0f152f6b2f99ff96faa94aaa40704dc7"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "360"/>
+                <attribute NAME="match_str" VALUE="有主公在，$(app_partner_nick_name)大胆地拿下了暴君，团队的收益又增加了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 击杀黑暗暴君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀黑暗暴君"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="暴君"/>
+          <!-- 搭档在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀黑暗暴君/搭档击杀/我在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="d3841f154c70c0a5c8b2645b05eeb9ac"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "360"/>
+                <attribute NAME="match_str" VALUE="$(app_partner_nick_name)为主公拿下了黑暗暴君，团队伤害整体提升了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 击杀主宰 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="击杀主宰"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="主宰"/>
+          <!-- 搭档在附近 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我在附近"/>
+            <attribute NAME="element" VALUE="hero_nearby_partner_names"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀主宰/搭档击杀/我在附近/12345"/>
+                <attribute NAME="match_uri" VALUE="3b20e89839484bb4019fd9be1d7ae584"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "360"/>
+                <attribute NAME="match_str" VALUE="$(app_partner_nick_name)为主公拿下主宰，对面的兵线压力大增，主公和搭档的配合真是完美。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 队友拿龙，我和搭档的助攻 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="队友拿龙，我和搭档的助攻"/>
+        <attribute NAME="element" VALUE="event_camp"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="compare_element" VALUE="hero_camp"/>
+        <!-- 我有助攻 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我有助攻"/>
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_assist"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="value" VALUE="1"/>
+          <!-- 搭档有助攻 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档有助攻"/>
+            <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_assist"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-我方击杀主宰/搭档助攻/我也助攻/12345"/>
+                <attribute NAME="match_uri" VALUE="6d6bd6a3eedd344aca33f100e16ef153"/>
+                <attribute NAME="score" VALUE="99"/>
+                <attribute NAME="interval" VALUE = "100"/>
+                <attribute NAME="match_str" VALUE="这条龙主公和你的$(app_partner_nick_name)拿的漂亮"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- texing红蓝buff刷新 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="红蓝buff刷新"/>
+      <attribute NAME="element" VALUE="game_time"/>
+      <attribute NAME="operator" VALUE="gt"/>
+      <attribute NAME="value" VALUE="31"/>
+      <!-- 我方红buff在视野内被击杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我方红buff在视野内被击杀"/>
+        <!-- 刷新时间10s -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="刷新时间10s"/>
+          <attribute NAME="element" VALUE="team_red_buff_refresh_time"/>
+          <attribute NAME="operator" VALUE="range"/>
+          <attribute NAME="value" VALUE="10:15"/>
+          <!-- 我是战士射手刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是战士射手刺客"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="战士|射手|刺客"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-红蓝buff刷新/我方红buff在视野内被击杀/10s后红刷新/12345"/>
+                <attribute NAME="match_uri" VALUE="f485391bde411b431f1a79245efa6224"/>
+                <attribute NAME="score" VALUE="60"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="我方红buff还有10秒刷新，主公请注意。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="yzq音频难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-红蓝buff刷新/我方红buff在视野内被击杀/10s后红刷新音频/12345"/>
+                <attribute NAME="match_uri" VALUE="3c60ca6497843d04d4872c8fe2fba4be"/>
+                <attribute NAME="score" VALUE="91"/>
+                <attribute NAME="interval" VALUE = "9999"/>
+                <attribute NAME="match_str" VALUE=""/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方红buff在视野内被击杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我方红buff在视野内被击杀"/>
+        <!-- 刷新时间10s -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="刷新时间10s"/>
+          <attribute NAME="element" VALUE="opponent_team_red_buff_refresh_time"/>
+          <attribute NAME="operator" VALUE="range"/>
+          <attribute NAME="value" VALUE="10:15"/>
+          <!-- 我是战士射手刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是战士射手刺客"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="战士|射手|刺客"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-红蓝buff刷新/敌方红buff在视野内被击杀/10s后红刷新/12345"/>
+                <attribute NAME="match_uri" VALUE="2b5325b179c6e24ef23bddde848a7de7"/>
+                <attribute NAME="score" VALUE="60"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="敌方红buff还有10秒刷新，主公可以看看能不能反下来。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我方蓝buff在视野内被击杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我方蓝buff在视野内被击杀"/>
+        <!-- 刷新时间10s -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="刷新时间10s"/>
+          <attribute NAME="element" VALUE="team_blue_buff_refresh_time"/>
+          <attribute NAME="operator" VALUE="range"/>
+          <attribute NAME="value" VALUE="10:15"/>
+          <!-- 我是法师刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是法师刺客"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="法师|刺客"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-红蓝buff刷新/我方蓝buff在视野内被击杀/我是法师刺客/10s后蓝刷新/12345"/>
+                <attribute NAME="match_uri" VALUE="955074f74f34c246f78e2ef6d15bb0d8"/>
+                <attribute NAME="score" VALUE="60"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="我方蓝buff还有10秒刷新，主公如果需要可以考虑一下。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方蓝buff在视野内被击杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="敌方蓝buff在视野内被击杀"/>
+        <!-- 刷新时间10s -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="刷新时间10s"/>
+          <attribute NAME="element" VALUE="opponent_team_blue_buff_refresh_time"/>
+          <attribute NAME="operator" VALUE="range"/>
+          <attribute NAME="value" VALUE="10:15"/>
+          <!-- 我是法师刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是法师刺客"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="法师|刺客"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-红蓝buff刷新/敌方蓝buff在视野内被击杀/我是法师刺客/10s后蓝刷新/12345"/>
+                <attribute NAME="match_uri" VALUE="bc7eb705d7b6ee526a9d25b59a8627cf"/>
+                <attribute NAME="score" VALUE="60"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="敌方蓝buff还有10秒刷新，主公多加留意。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

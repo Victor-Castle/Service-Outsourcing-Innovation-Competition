@@ -1,0 +1,710 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="兵线策略" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="热点策略点" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="27" />
+        <!--参数定义-->
+        <!-- 推塔强势英雄:伽罗|铠|达摩|吕布|裴擒虎|刘备|孙悟空|橘右京|花木兰|韩信|老夫子|娜可露露|兰陵王|李白|阿珂|公孙离|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香|百里守约 -->
+        <!-- 守塔强势英雄:甄姬|嬴政|姜子牙|张良|东皇太一|刘邦|关羽|项羽|达摩|夏侯惇|白起|墨子|钟馗|钟无艳|貂蝉|米莱狄|女娲|干将莫邪|王昭君|安琪拉|武则天|小乔|大乔 -->
+        <!--cyril_team_strategy_pos_name：热点在我方塔下=1，敌方塔下=2-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="热点位置判断参数" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="热点位置" />
+            <attribute NAME="set_element" VALUE="cyril_team_strategy_pos_name" />
+            <attribute NAME="set_value" VALUE="0" />
+          </node>
+          <!--热点在我方塔下-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="靠近我方" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="我方" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="靠近塔" />
+              <attribute NAME="element" VALUE="team_strategy_pos_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="塔" />
+              <attribute NAME="set_element" VALUE="cyril_team_strategy_pos_name" />
+              <attribute NAME="set_value" VALUE="1" />
+            </node>
+          </node>
+          <!--热点在敌方塔下-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="靠近敌方" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="敌方" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="靠近塔" />
+              <attribute NAME="element" VALUE="team_strategy_pos_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="塔" />
+              <attribute NAME="set_element" VALUE="cyril_team_strategy_pos_name" />
+              <attribute NAME="set_value" VALUE="2" />
+            </node>
+          </node>
+        </node>
+        <!--chaolin_difang_all_hero_role:定义敌方英雄类型-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方英雄类型" />
+          <!--初始化合并类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方类型合并初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_all_hero_role" />
+            <attribute NAME="set_value" VALUE="空空空空空空" />
+          </node>
+          <!--初始化射手类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方射手类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_sheshou_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化法师类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方法师类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_fashi_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化刺客类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方刺客类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_cike_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化坦克类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方坦克类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_tanke_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化辅助类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方辅助类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_fuzhu_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化战士类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方战士类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_zhanshi_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--chaolin_difang_sheshou_hero_role：敌方是射手-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是射手" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后裔|狄仁杰|马可波罗|鲁班七号|孙尚香" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_sheshou_hero_role" />
+            <attribute NAME="set_value" VALUE="射手" />
+          </node>
+          <!--chaolin_difang_fashi_hero_role：敌方是法师-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是法师" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="司马懿|米莱狄|弈星|杨玉环|女娲|梦奇|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|露娜|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|孙膑|高渐离|嬴政|妲己|墨子|小乔" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_fashi_hero_role" />
+            <attribute NAME="set_value" VALUE="法师" />
+          </node>
+          <!--chaolin_difang_cike_hero_role：敌方是刺客-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是刺客" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|百里守约|孙悟空|橘右京|娜可露露|不知火舞|花木兰|兰陵王|韩信|李白|阿轲|赵云" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_cike_hero_role" />
+            <attribute NAME="set_value" VALUE="刺客" />
+          </node>
+          <!--chaolin_difang_tanke_hero_role：敌方是坦克-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是坦克" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="孙策|梦奇|苏烈|铠|东皇太一|太乙真人|张飞|牛魔|刘邦|程咬金|关羽|项羽|达摩|夏侯惇|吕布|芈月|白起|钟无艳|刘禅|庄周|墨子|廉颇" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_tanke_hero_role" />
+            <attribute NAME="set_value" VALUE="坦克" />
+          </node>
+          <!--chaolin_difang_fuzhu_hero_role：敌方是辅助-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是辅助" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="盾山|杨玉环|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|张飞|牛魔|刘邦|姜子牙|扁鹊|孙膑|庄周" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_fuzhu_hero_role" />
+            <attribute NAME="set_value" VALUE="辅助" />
+          </node>
+          <!--chaolin_difang_zhanshi_hero_role：敌方是战士-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是战士" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="孙策|狂铁|裴擒虎|苏烈|铠|哪吒|雅典娜|杨戬|钟馗|刘备|孙悟空|亚瑟|橘右京|花木兰|韩信|露娜|程咬金|关羽|老夫子|达摩|李白|宫本武藏|典韦|曹操|夏侯惇|吕布|钟无艳|赵云" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_zhanshi_hero_role" />
+            <attribute NAME="set_value" VALUE="战士" />
+          </node>
+          <!--chaolin_difang_all_hero_role：敌方英雄类型合并-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="英雄类型合并" />
+            <attribute NAME="set_element" VALUE="chaolin_difang_all_hero_role" />
+            <attribute NAME="set_element_expression" VALUE="join[chaolin_difang_sheshou_hero_role,chaolin_difang_fashi_hero_role,chaolin_difang_cike_hero_role,chaolin_difang_tanke_hero_role,chaolin_difang_fuzhu_hero_role,chaolin_difang_zhanshi_hero_role]" />
+          </node>
+        </node>
+        <!--chaolin_wofang_all_hero_role:定义我方英雄类型-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方英雄类型" />
+          <!--初始化合并类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方类型合并初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_all_hero_role" />
+            <attribute NAME="set_value" VALUE="空空空空空空" />
+          </node>
+          <!--初始化射手类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方射手类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_sheshou_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化法师类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方法师类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_fashi_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化刺客类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方刺客类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_cike_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化坦克类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方坦克类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_tanke_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化辅助类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方辅助类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_fuzhu_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--初始化战士类型-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方战士类型初始为空" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_zhanshi_hero_role" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--chaolin_wofang_sheshou_hero_role：我方是射手-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是射手" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后裔|狄仁杰|马可波罗|鲁班七号|孙尚香" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_sheshou_hero_role" />
+            <attribute NAME="set_value" VALUE="射手" />
+          </node>
+          <!--chaolin_wofang_fashi_hero_role：我方是法师-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是法师" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="司马懿|米莱狄|弈星|杨玉环|女娲|梦奇|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|露娜|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|孙膑|高渐离|嬴政|妲己|墨子|小乔" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_fashi_hero_role" />
+            <attribute NAME="set_value" VALUE="法师" />
+          </node>
+          <!--chaolin_wofang_cike_hero_role：我方是刺客-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是刺客" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|百里守约|孙悟空|橘右京|娜可露露|不知火舞|花木兰|兰陵王|韩信|李白|阿轲|赵云" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_cike_hero_role" />
+            <attribute NAME="set_value" VALUE="刺客" />
+          </node>
+          <!--chaolin_wofang_tanke_hero_role：我方是坦克-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是坦克" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="孙策|梦奇|苏烈|铠|东皇太一|太乙真人|张飞|牛魔|刘邦|程咬金|关羽|项羽|达摩|夏侯惇|吕布|芈月|白起|钟无艳|刘禅|庄周|墨子|廉颇" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_tanke_hero_role" />
+            <attribute NAME="set_value" VALUE="坦克" />
+          </node>
+          <!--chaolin_wofang_fuzhu_hero_role：我方是辅助-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是辅助" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="盾山|杨玉环|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|张飞|牛魔|刘邦|姜子牙|扁鹊|孙膑|庄周" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_fuzhu_hero_role" />
+            <attribute NAME="set_value" VALUE="辅助" />
+          </node>
+          <!--chaolin_wofang_zhanshi_hero_role：我方是战士-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="判断是战士" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_name_without_me" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="孙策|狂铁|裴擒虎|苏烈|铠|哪吒|雅典娜|杨戬|钟馗|刘备|孙悟空|亚瑟|橘右京|花木兰|韩信|露娜|程咬金|关羽|老夫子|达摩|李白|宫本武藏|典韦|曹操|夏侯惇|吕布|钟无艳|赵云" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_zhanshi_hero_role" />
+            <attribute NAME="set_value" VALUE="战士" />
+          </node>
+          <!--chaolin_wofang_all_hero_role：我方英雄类型合并-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="英雄类型合并" />
+            <attribute NAME="set_element" VALUE="chaolin_wofang_all_hero_role" />
+            <attribute NAME="set_element_expression" VALUE="join[chaolin_wofang_sheshou_hero_role,chaolin_wofang_fashi_hero_role,chaolin_wofang_cike_hero_role,chaolin_wofang_tanke_hero_role,chaolin_wofang_fuzhu_hero_role,chaolin_wofang_zhanshi_hero_role]" />
+          </node>
+        </node>
+        <!--热点在我方塔下-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="靠近我方" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="我方" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="靠近塔" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="塔" />
+            <attribute NAME="set_element" VALUE="cyril_team_strategy_pos_name" />
+            <attribute NAME="set_value" VALUE="1" />
+          </node>
+        </node>
+        <!--热点在敌方塔下-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="靠近敌方" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="敌方" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="靠近塔" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="塔" />
+            <attribute NAME="set_element" VALUE="cyril_team_strategy_pos_name" />
+            <attribute NAME="set_value" VALUE="2" />
+          </node>
+        </node>
+        <!--chaolin_shuangfang_hero_role_count:定义双方人数差距-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="双方人数差距" />
+          <!--初始化双方人数差距-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="双方人数差距初始化" />
+            <attribute NAME="set_element" VALUE="chaolin_shuangfang_hero_role_count" />
+            <attribute NAME="set_value" VALUE="空" />
+          </node>
+          <!--chaolin_shuangfang_hero_role_count：双方人数相等-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="双方人数相等" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+            <attribute NAME="set_element" VALUE="chaolin_shuangfang_hero_role_count" />
+            <attribute NAME="set_value" VALUE="相等" />
+          </node>
+          <!--chaolin_shuangfang_hero_role_count：我方少-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方少" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="compare_element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+            <attribute NAME="set_element" VALUE="chaolin_shuangfang_hero_role_count" />
+            <attribute NAME="set_value" VALUE="我方少" />
+          </node>
+          <!--chaolin_shuangfang_hero_role_count：我方多-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方多" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="compare_element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+            <attribute NAME="set_element" VALUE="chaolin_shuangfang_hero_role_count" />
+            <attribute NAME="set_value" VALUE="我方多" />
+          </node>
+        </node>
+        <!-- 判断热点所在位置有塔进入详细策略 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="判断热点所在位置有塔" />
+          <attribute NAME="element" VALUE="team_strategy_pos_has_tower_nearby" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <!-- 我方塔下 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方塔下" />
+            <attribute NAME="element" VALUE="cyril_team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <!--高段位，只push远距离的情况-->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="30000距离以上" />
+              <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="30000" />
+              <!--开局之后-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="3分钟之后" />
+                <attribute NAME="element" VALUE="game_time" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="180" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="热点大致位置" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="上路|中路|下路" />
+                  <attribute NAME="set_match_to_element" VALUE="match_value" />
+                  <!-- 敌方没人 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方无人" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="0" />
+                    <!-- 策略点附近不可见视野内没敌人 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                      <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <!-- 有敌方小兵 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="有敌方小兵" />
+                        <attribute NAME="element" VALUE="team_strategy_pos_has_opponent_soldier" />
+                        <attribute NAME="operator" VALUE="eq" />
+                        <attribute NAME="value" VALUE="1" />
+                        <!-- 建议 -->
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="难度12345" />
+                          <attribute NAME="element" VALUE="user_diffcult_level" />
+                          <attribute NAME="operator" VALUE="include" />
+                          <attribute NAME="value" VALUE="3|4|5" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-攻略/有塔/我方塔下/距离远/没敌人/有敌方小兵/345" />
+                            <attribute NAME="match_uri" VALUE="fd40cde7a785d88f97de524b31f35aad"/>
+                            <attribute NAME="score" VALUE="10" />
+                            <attribute NAME="interval" VALUE="45" />
+                            <attribute NAME="match_str" VALUE="global@有兵线才好推塔，清理好兵线是阻止敌方推进的好办法|主公注意清理各条分路的兵线，可对敌人起到牵制作用，同时避免我方塔被小兵耗血。|无论什么时候，都要注意清兵哦|听说打得好的玩家，都很注重清理兵线|这个时候，找兵线发育，也许是个好选择|小布觉得此时，清理兵线或许是个好选择|这个游戏，及时清理兵线总是没错的|及时清理兵线，是克敌制胜的不二法宝|多清兵带线，做一个勤恳发育的劳模也不错|多关注经济，清理兵线赚波钱，听起来不错|小布觉得，懂得清兵带线的玩家，最帅气了|清兵带线，是对经济很有帮助的一件事|送上门的经济可不能飞了，多清兵带线|发家致富的本钱，就靠清兵带线了|运营兵线是很重要的事，防御塔同时也是很重要的军事堡垒。|每一座防御塔都是很重要的，要保护到位才行。|防御塔不仅可以提供视野，还是野区的天然屏障，要时刻留心防御塔的情况。|时刻注意各路兵线情况，保护好我方的防御塔。|主公要注意好兵线的情况，不能让兵线成为我方的隐患。|兵线问题要重视，处理好兵线很重要。|兵线问题要时刻关注，要从根本上解决兵线带来的隐患。|防御塔也是我方输出重要的一部分，需要保护到位才行。" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="yzq音频难度12345" />
+                          <attribute NAME="element" VALUE="user_diffcult_level" />
+                          <attribute NAME="operator" VALUE="include" />
+                          <attribute NAME="value" VALUE="3|4|5" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-攻略/有塔/我方塔下/距离远/没敌人/有敌方小兵音频/345" />
+                            <attribute NAME="match_uri" VALUE="6b235846296b5bdbe5972e835651a17a"/>
+                            <attribute NAME="score" VALUE="91" />
+                            <attribute NAME="interval" VALUE="9999" />
+                            <attribute NAME="match_str" VALUE="" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 敌方1人 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方1人" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="1" />
+                    <!-- 策略点附近不可见视野内没敌人 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                      <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <!-- 建议 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-攻略/有塔/我方塔下/距离远/1敌人/有敌方小兵/345" />
+                          <attribute NAME="match_uri" VALUE="d95feca7b4580cd1e20ed6e4689f6fc1"/>
+                          <attribute NAME="score" VALUE="10" />
+                          <attribute NAME="interval" VALUE="45" />
+                          <attribute NAME="match_str" VALUE="防御塔对我方很重要，一定要守护好|不要忽视在我方塔附近单带的敌人，可去支援清兵守塔，并把兵线尽可能推上去。" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 敌方2人或以上 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方2人或以上" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="2" />
+                    <!-- 建议 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/有塔/我方塔下/距离远/多敌人/有敌方小兵/345" />
+                        <attribute NAME="match_uri" VALUE="7cdaf6d5ae4dfe3f166f8d50f90a92d9"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="45" />
+                        <attribute NAME="match_str" VALUE="global@时刻注意小地图，观察敌方动向，尤其是抱团的敌人|小地图可以获取敌人位置，主公可要好好利用|敌人的位置很重要，可以帮助我们判断敌人团队动向|注意好敌人抱团动向，对全场局势有很大帮助|主公要审时度势，根据实际情况再来选择是否可以守塔。|防御塔固然很重要，但是也要根据实际情况再来判断是否能够守塔。|防御塔可以打出成吨的物理伤害，但是也不是无敌的，主公要判断好局势。|防御塔一旦丢失，会导致视野丢失，野区失去屏障，主公可要注意。|守塔也要根据战局来判断可行性，切不可因小失大。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 敌方塔下 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方塔下" />
+            <attribute NAME="element" VALUE="cyril_team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="2" />
+            <!--高段位，只push远距离的情况-->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="30000距离以上" />
+              <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="30000" />
+              <!--开局之后-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="3分钟之后" />
+                <attribute NAME="element" VALUE="game_time" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="180" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="热点大致位置" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="上路|中路|下路" />
+                  <attribute NAME="set_match_to_element" VALUE="match_value" />
+                  <!-- 敌方没人 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方无人" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="0" />
+                    <!-- 策略点附近不可见视野内没敌人 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                      <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <!-- 有敌方小兵 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="有敌方小兵" />
+                        <attribute NAME="element" VALUE="team_strategy_pos_has_opponent_soldier" />
+                        <attribute NAME="operator" VALUE="eq" />
+                        <attribute NAME="value" VALUE="1" />
+                        <!-- 建议 -->
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="难度12345" />
+                          <attribute NAME="element" VALUE="user_diffcult_level" />
+                          <attribute NAME="operator" VALUE="include" />
+                          <attribute NAME="value" VALUE="3|4|5" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-攻略/有塔/敌方塔下/距离远/没敌人/有敌方小兵/345" />
+                            <attribute NAME="match_uri" VALUE="d39bdb5b62f4226108bf88468d4a2471"/>
+                            <attribute NAME="score" VALUE="10" />
+                            <attribute NAME="interval" VALUE="45" />
+                            <attribute NAME="match_str" VALUE="global@当防御塔没人防守的时候，是推进的好时机|敌方塔下没人，有兵线的情况下，我们要抓住机会，尽可能去消耗防御塔。|推塔时要小心敌方英雄，不能捡了芝麻丢了西瓜。|推塔时也要打起十二分精神，稍不留神对面可能就会反扑。|推塔时不能太过沉浸其中，要留心敌人的动态。|推塔时也要注意敌人的走向，不能因小失大。|推塔时也要观察敌人的走向，不能给对面找到空挡。|推塔很重要，但是也要注意敌人的走位。|推塔时也要关注敌人的动态，不要因为一座防御塔而交掉自己的性命。|推塔节奏要掌控好，敌人方位要时刻关注。|推塔时可不能放松警惕，敌人的心思不好琢磨。" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 敌方1人 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方1人" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="1" />
+                    <!-- 策略点附近不可见视野内没敌人 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                      <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <!-- 建议 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-攻略/有塔/敌方塔下/距离远/1敌人/有敌方小兵/345" />
+                          <attribute NAME="match_uri" VALUE="e5a693ef00a2a41273cfff7307cadc46"/>
+                          <attribute NAME="score" VALUE="10" />
+                          <attribute NAME="interval" VALUE="45" />
+                          <attribute NAME="match_str" VALUE="在保证自身安全情况下，塔下有人也可以试着磨下塔的血量。|在保证自身安全情况下，敌方塔下即使有人，也可选择强势消耗防御塔，拆掉一座防御塔要抓住每次这样的机会。" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 敌方2人或以上 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方2人或以上" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="2" />
+                    <!-- 建议 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/有塔/敌方塔下/距离远/多敌人/有敌方小兵/345" />
+                        <attribute NAME="match_uri" VALUE="ad4e369128a8cc506784291c90559d6d"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="45" />
+                        <attribute NAME="match_str" VALUE="当有多人守防御塔时，没有十足的把握还是回撤吧|对面多人在防御塔下的时候，除非十足的把握，否则不要轻易越塔强杀。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 判断热点所在位置没塔进入详细策略 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="判断热点所在位置没塔" />
+          <attribute NAME="element" VALUE="team_strategy_pos_has_tower_nearby" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="0" />
+          <!--距离偏远 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="30000距离以上" />
+            <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="30000" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="热点大致位置" />
+              <attribute NAME="element" VALUE="team_strategy_pos_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="上路|中路|下路" />
+              <attribute NAME="set_match_to_element" VALUE="match_value" />
+              <!-- 敌方没人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方无人" />
+                <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <!-- 策略点附近不可见视野内没敌人 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <!-- 有敌方小兵 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="有敌方小兵" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_has_opponent_soldier" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="1" />
+                    <!-- 建议 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/没塔/距离远/没敌人/有敌方小兵/12345" />
+                        <attribute NAME="match_uri" VALUE="d655bb917bdec0b64e65f40820285bd0"/>
+                        <attribute NAME="score" VALUE="10" />
+                        <attribute NAME="interval" VALUE="45" />
+                        <attribute NAME="match_str" VALUE="global@处理好兵线，能够持续给对面施加压力。|有机会就要推进兵线，既可以保持经济增长，又是对敌方英雄起到很好的牵制效果。|兵线可是很重要的资源，主公就不要客气了。|小兵是这峡谷中的推塔神器，主公要利用好兵线。|兵线运营很重要，主公要牢记。|主公要时刻留心兵线情况，将兵线运营做到位。|运营兵线是这个游戏的精髓之一，运营好兵线才能够限制敌方的战术配合。|运营好兵线很重要，如果能给对面制造兵线压力就再好不过了。|主公要注意兵线的情况，不能让兵线成为隐患|留意兵线状况，将兵线控制在利于我方的位置。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="yzq音频难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/没塔/距离远/没敌人/有敌方小兵音频/12345" />
+                        <attribute NAME="match_uri" VALUE="04c1ab1b2543440a02f47534ef104ab0"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方1人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方1人" />
+                <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="1" />
+                <!-- 策略点附近不可见视野内没敌人 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="策略点附近不可见视野内没敌人" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_unvisible_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <!-- 建议 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/没塔/距离远/1个敌人/12345" />
+                      <attribute NAME="match_uri" VALUE="4150d91c50d5220dafea5b5b8c918e55"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="45" />
+                      <attribute NAME="match_str" VALUE="global@节奏是靠抓人抓起来的|与队友不断抓对方落单的英雄，可以压制他的经济，又牵制了他的队友精力，还能推进兵线推塔，节奏就是这样起来的。|以多打少是一种重要的战术，主公要多与队友进行配合。|留意兵线情况，不给敌人有机可乘。|关注好兵线情况，不能给敌人找到漏洞。|兵线可是十分重要的，敌人的方位更要细心留意。|主公要时刻留心兵线情况，不要给敌人找到把柄。|敌人单排的时候要留心，不能敌人在兵线上构成威胁。|敌人单带的时候，可以多与队友配合将其击倒，挫伤对手士气。" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方2人或以上 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方2人或以上" />
+                <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="2" />
+                <!-- 建议 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/没塔/距离远/敌人2个以上/12345" />
+                    <attribute NAME="match_uri" VALUE="2a51d3cb571acbbd96820a9b1cb60a87"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="45" />
+                    <attribute NAME="match_str" VALUE="global@注意观察小地图，随时掌握敌人动态|敌方的位置很重要，一定要时刻观察|掌握敌人动态很重要，知己知彼方能百战不殆|小地图可以帮我们观察敌方动态，主公要好好利用|注意观察视野，随时了解敌人动态。|时刻留意小地图中敌人的动态，这样才能更好地做出应对措施。" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--EXPORTED BY TOOL, DON'T MODIFY IT!-->
+<!--Source File: WrapperAI\Monster\BTMonsterBaoxiang.xml-->
+<behavior name="WrapperAI/Monster/BTMonsterBaoxiang" agenttype="behaviac::ObjAgent" version="5">
+  <node class="DecoratorLoop" id="14">
+    <property Count="const int -1" />
+    <property DecorateWhenChildEnds="true" />
+    <property DoneWithinFrame="false" />
+    <node class="Sequence" id="22">
+      <node class="Condition" id="3">
+        <property Operator="Equal" />
+        <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+        <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+      </node>
+      <node class="Action" id="4">
+        <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Dead&quot;,0.05,0,false)" />
+        <property ResultOption="BT_SUCCESS" />
+      </node>
+      <node class="Wait" id="1">
+        <property Time="const int 200" />
+      </node>
+      <node class="Action" id="0">
+        <property Method="Self.behaviac::ObjAgent::DropShenfu()" />
+        <property ResultOption="BT_SUCCESS" />
+      </node>
+      <node class="DecoratorLoop" id="23">
+        <property Count="const int -1" />
+        <property DecorateWhenChildEnds="true" />
+        <property DoneWithinFrame="false" />
+        <node class="Noop" id="458" />
+      </node>
+    </node>
+  </node>
+</behavior>

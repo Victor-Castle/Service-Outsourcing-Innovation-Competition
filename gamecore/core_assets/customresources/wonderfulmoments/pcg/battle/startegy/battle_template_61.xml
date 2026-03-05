@@ -1,0 +1,2567 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 冷场60s -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="冷场60s"/>
+      <attribute NAME="element" VALUE="event"/>
+      <attribute NAME="operator" VALUE="eq"/>
+      <attribute NAME="value" VALUE="50"/>
+      <!-- yzq后期 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="后期"/>
+        <attribute NAME="element" VALUE="game_time"/>
+        <attribute NAME="operator" VALUE="gt"/>
+        <attribute NAME="value" VALUE="300"/>
+        <!-- 数据 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="数据"/>
+          <!-- 我方团队经济高 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方团队经济高"/>
+            <attribute NAME="element" VALUE="team_economic"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="compare_element" VALUE="opponent_team_economic"/>
+            <!-- 高2000以上 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="高2000以上"/>
+              <attribute NAME="element" VALUE="diff_economic"/>
+              <attribute NAME="operator" VALUE="gt"/>
+              <attribute NAME="value" VALUE="2000"/>
+              <!-- 兜底 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/兜底/12345"/>
+                  <attribute NAME="match_uri" VALUE="5b502a51fd4b39e2eaa1985cf46fa7a4"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="我方经济暂时领先对面，抱团推塔也许会是一个不错的选择。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+              <!-- 我方经济最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方经济最高"/>
+                <!-- 我方经济最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方经济最高是射手"/>
+                  <attribute NAME="element" VALUE="team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是射手/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="23facaf85f7616506146bd6989cdc169"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的射手还真是厉害啊，不仅个人经济最高，而且在您的带领下，队伍的经济也领先敌方2000以上，您果然是峡谷最闪亮的一颗星。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是射手/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="3ca3a83c5a9d58aae1b37fa772d70550"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的射手还是挺不错的，个人经济已经达到了最高峰，还能带着队伍领先敌方经济2000以上，看来主公这局可以看他表演了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方经济最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方经济最高是法师"/>
+                  <attribute NAME="element" VALUE="team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是法师/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="5212242b42254d5e30319a2660179e7c"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公不愧是峡谷中的法王，经济达到了全队的最高值，队伍也在您的带领下，经济领先敌方2000以上，真是可喜可贺啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是法师/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="9a2bc07554e897fc1f422769375b1c61"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="看来队友的法师是想统领全场了，他的经济已经达到了最高值，还带领着队伍领先了敌方经济2000以上，主公这把算是遇上好队友了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方经济最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方经济最高是刺客"/>
+                  <attribute NAME="element" VALUE="team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是刺客/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="dfceee699ac38e54b0d7947a49f76496"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的刺客还真是神出鬼没，不知不觉之间，您的经济已经是最高的了，还带着队友领先敌方经济2000以上，您真是一个小机灵鬼。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方经济最高是刺客/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="551c46469ddf2036d0e675d17d4af05d"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的刺客还是有点东西的，偷偷摸摸地在发育，竟拿到了全队最高的经济，还带领着队伍领先敌方经济2000以上，这把主公不用担心队友坑您了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方输出最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方输出最高"/>
+                <!-- 我方输出最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方输出最高是射手"/>
+                  <attribute NAME="element" VALUE="team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是射手/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="388fc924161b17320cf0f1c3c4cc55b7"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的射手也太强了吧，输出已经是全队最高了，而且队友也在您的带领下，经济领先了敌方2000以上，您不愧是团队的领袖啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是射手/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="207718cb0bed49da0d18fc9a6622abf0"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的射手还真是不赖啊，输出已经达到了极致，队伍的经济也领先对方2000以上，看来主公这局是可以放心了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方输出最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方输出最高是法师"/>
+                  <attribute NAME="element" VALUE="team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是法师/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="c7c10700d3d94275cca3e023c84b78e2"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的法师真是太帅了吧，果然是峡谷中的法王，输出已经达到了巅峰，队伍也在您的带领下，经济领先敌方2000以上，您的操作真是令人惊叹。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是法师/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="0cd73b4e16bb40320cd2cc2ad482b45e"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的法师还真有主公几分风采，已经打出了全队最高的输出，队伍经济还领先敌方2000以上，主公这把不必担心队友了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方输出最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方输出最高是刺客"/>
+                  <attribute NAME="element" VALUE="team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是刺客/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="674eee55a7c7850ddc012150c095030b"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的操作真是出神入化，打出了全队的最高伤害，还带领着我们的队友，领先对方经济2000以上，您的刺客可以说是峡谷中鬼魅般的存在。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是刺客/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="3cb14518bfe20180af8605015fad95cd"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的刺客还是有点操作的，输出已经是达到了全队的最高峰，而且队伍的经济也领先了敌方2000以上，看来这把可以好好看看队友的操作了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方输出最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方输出最高是战士"/>
+                  <attribute NAME="element" VALUE="team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是战士/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="8ed40d19735b90a100994964f83caca8"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的战士宛如一个死神一般，将输出打到了极致，队友也在您的带领下，经济领先了敌方2000以上，您的战士还真是猛啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方输出最高是战士/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="f0e64a38fa21eaf675facf0b8144b614"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的战士还是挺靠谱的，输出已经是达到了最大化，队伍也领先了敌方经济2000以上，感觉这局已经是稳操胜券了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方承伤最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方承伤最高"/>
+                <!-- 我方承伤最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方承伤最高是坦克"/>
+                  <attribute NAME="element" VALUE="team_high_be_hurted_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方承伤最高是坦克/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="3e718e92bf2d4fd253abf710bd98f2c7"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的坦克承受伤害已经是最高了，敌方怎么也打不动您，队伍的经济还高出了敌方2000以上，敌方现在是不敢打您了，就像打在龟壳上一样。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方承伤最高是坦克/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="f1f31c776f483411ff605447aa9f0bb3"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的坦克已经是我方承伤最高的，像一块石头那么硬，真是抗揍啊，队伍的经济也领先了敌方2000以上，这局已经是胜券在握了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方承伤最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方承伤最高是辅助"/>
+                  <attribute NAME="element" VALUE="team_high_be_hurted_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方承伤最高是辅助/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="a21d1ed6f36c25e2957009f3fc00123b"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的辅助承受伤害已经达到最高了，作为一名辅助，您已经是全额完成任务了，值得表扬，而且队伍的经济也是领先敌方2000以上，看来这把是稳了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方承伤最高是辅助/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="b573fbe461acc4f855e1fdedd75fccf2"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的辅助还挺不错的，承受伤害已经是全队最高了，看来队友的表现还是不错的，值得嘉奖一下，队伍的经济也领先了敌方2000以上，这局队友的发挥还是挺稳定的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方人头数最多 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方人头数最多"/>
+                <!-- 我方人头数最多是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头数最多是射手"/>
+                  <attribute NAME="element" VALUE="team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是射手/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="61fd0dd621cfc588bfcf5597df2161cc"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的射手还真是打得准啊，一个普攻一个人头，已经是击杀数最高了，队伍也因您的带领，经济领先敌方2000以上，队友这把只要保护好您，就很难输了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是射手/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="a32fca6fae35f08497f35dbe212bc630"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的射手还真是挺会抢人头的，击杀数已经是我方最多的，队伍的经济也领先了敌方2000以上，看来这把多多保护一下这个射手，拿下比赛根本不是什么难事。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方人头数最多是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头数最多是法师"/>
+                  <attribute NAME="element" VALUE="team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是法师/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="b72b9fc663ea63b35de5adf136ff3930"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的法师技能丢得真准，一个技能就是一个人头，已经拿到了全队最高击杀数，队伍的经济也领先了敌方2000以上，只要您保持发挥，这局想不赢都难啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是法师/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="8e7f9e2050db911dbc80ebc48e57feb4"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的法师还是挺厉害的，技能命中了敌方数人，人头已经是他最多了，队伍的经济也是高出了敌方2000以上，这把您就当个吃瓜群众，看队友表演就好了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方人头数最多是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头数最多是刺客"/>
+                  <attribute NAME="element" VALUE="team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是刺客/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="1b06c5768c6e0a93347d8db4343f8cee"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的刺客还真是秀啊，取下敌方首级就像杀死一个小兵那么简单，人头已经是您最多了，队伍的经济也是领先敌方2000以上，您这局的发挥真是太精彩了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是刺客/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="37d62b6b693136588208174979e0a1df"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的刺客抢人头还是蛮厉害的，已经拿到了最高击杀数，队伍的经济也已经领先了敌方2000以上，看来队友这把是想carry比赛，那就静静看他发挥吧。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方人头数最多是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头数最多是战士"/>
+                  <attribute NAME="element" VALUE="team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是战士/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="df5efda6f4db509ff030690411ed9605"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的战士真是犹如战神般的存在，直接拿到了全队最多的人头，队伍的经济也是领先敌方2000以上，敌方现在已经是恐惧您了，看到您就会四处乱窜。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方人头数最多是战士/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="5910eb18ff578ac000df39d69d5a04dd"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的战士抢人头还挺厉害，一刀一个小朋友，击杀数已经是全队最高了，队伍的经济也是领先了敌方2000以上，这局队友的表现还是不错的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方参团率最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方参团率最高"/>
+                <!-- 我方参团率最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是射手"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是射手/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="876596824e3d4c176b27c44264014b20"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的射手还真是敬业啊，队友需要您的地方，您总是恰到好处地出现，队伍也因为有您的带领，经济领先敌方2000以上，真是值得庆祝。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是射手/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="783a379eec6b6cbd1a1aa32d7fef08c7"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的射手还不错啊，总是能在队友需要他的时候出现，有他的带领，队伍的经济也领先敌方2000以上，这局队友还是值得信赖的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方参团率最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是法师"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是法师/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="61433b3be656756725bba6c45178292d"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公不愧是一代法王，参团率如此之高，就连队伍的经济也领先了敌方2000以上，看来队伍还是很需要您这样优秀的领导者啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是法师/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="d9d14f0997ed7f7abfc24a7970e2d7a6"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的法师意识还是不错的，有这么高的参团率，队伍经济还领先敌方2000以上，看来他深知这是一个团队游戏，主公可以稍微放心了，队友还是挺靠谱的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方参团率最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是刺客"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是刺客/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="0f47222c38af8c856be9aa470be8b6b7"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的刺客真是值得信赖啊，有打架的地方就有您的存在，在您的带领下，队伍的经济已经领先敌方2000以上，队伍有您这样优秀的人，队友应该感到骄傲啊。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是刺客/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="b481b14bc4b6a375527a3415b86191ee"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的刺客有主公几分操作，参团率是全队最高的，且队伍经济也是领先敌方2000以上，您这把可以好好休息一下 ，看队友表演就好了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方参团率最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是战士"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是战士/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="48a674aedbd6adcaba70aa80609399a9"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的战士支援真是到位，已经是参团率最高了，队友的经济也领先了敌方2000以上，敌方现在已经是惊弓之鸟，害怕和我们接团了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是战士/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="a00b376305ab6a43e653bd4f18053177"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的战士还挺不错的，支援十分到位，参团率已经是最高，队伍的经济也是领先了敌方2000以上，看来这把队友的意识还是很强的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方参团率最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是坦克"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是坦克/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="2f4d0c021da434eab3df256d6de99205"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的坦克也太贴心了吧，每次都能支援到队友，参团率已是最高，队友也在您的带领下，经济领先了敌方2000以上，这局只要有您在，胜利还不是易如反掌。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是坦克/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="e1f9c45d06841564bac00146a9813508"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的坦克意识挺到位的，支援总是能及时赶到，队伍的经济也是领先了敌方2000以上，看来这局的队友还是值得信赖啊 ，主公可以放心了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方参团率最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方参团率最高是辅助"/>
+                  <attribute NAME="element" VALUE="team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是辅助/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="2d8aeb920a71b4bfebc49699ecd6636e"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的辅助真是支援小能手，总是能在队友需要您的时候出现，队伍也在您的带领下，经济领先了敌方2000以上，有您在的队伍，总是能让人放心。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方参团率最高是辅助/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="78b60bd4aef0bbb41c04a62c93b860b0"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队伍的辅助还是挺会支援的，有打架的敌方，就有他的存在，队伍的经济也是领先了敌方2000以上，看来主公可以好好休息一下，让队友去带节奏了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方K+A最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方K+A最高"/>
+                <!-- 我方K+A最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是射手"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是射手/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="72e7225c171dd98142a51be3ff406297"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的射手战绩这么好，我方经济又领先，真是太让我崇拜了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是射手/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="be6e3686db9089e747da280f6d02f194"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="现在我方经济领先，队友的射手战绩也不错，看来是胜利在望了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方K+A最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是法师"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是法师/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="f5a38b81c45412921cf6deb5a6c5b073"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的法师玩得也太好了吧，战绩那么秀，队伍经济又领先，这盘看来是主公carry了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是法师/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="1c6cac7614795c1fac83b6e601874e76"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的法师玩得挺好，战绩还是很不错的，现在队伍经济领先，看来是应该夸一夸他的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方K+A最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是刺客"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是刺客/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="18c38db9b4cefb20f44f7df0b91a3ad5"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的刺客战绩那么好，依我看，我们的队伍现在能够经济领先，全是靠您带的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是刺客/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="ab4139524b42e786af9d78153f776936"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的刺客玩得挺好，带领队伍领先不少经济有他的一份功劳，给他点个赞。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方K+A最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是战士"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是战士/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="c791999412080d3a02eb4bdb90660a1c"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的战士真的是天神下凡，这个战绩那么好，带领队伍领先了那么多经济，我愿一直陪伴你驰骋峡谷，百战不回。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是战士/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="6757608a264416ace285a8db891f7c81"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的战士打得挺好，我方能在经济上领先对面，得算他一份功劳，他这个战绩还真是挺不错的了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方K+A最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是坦克"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是坦克/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="f6df84db16cfab1d180add820d749899"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公的坦克也太强了吧，一夫当关，万夫莫开，就算只是个肉，依旧拿下了队伍最好的战绩，现在经济又领先，看来厉害的人，玩什么都能carry。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是坦克/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="65a646260721b2f4eb98dc233054124e"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的坦克虽然只是个肉，但是他这个战绩可不简单啊，有点厉害，拿下经济领先肯定是他奉献了不少。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方K+A最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方K+A最高是辅助"/>
+                  <attribute NAME="element" VALUE="team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <!-- 是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是辅助/是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="c75064b1134deeb741831deee93caa4b"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="主公就连玩辅助，战绩也能到全队第一，看来团队拿下经济优势全是靠主公带动的，真不愧是您。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 不是我 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="不是我"/>
+                    <attribute NAME="element" VALUE="match_value"/>
+                    <attribute NAME="operator" VALUE="not_include"/>
+                    <attribute NAME="compare_element" VALUE="hero_name"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方K+A最高是辅助/不是我/12345"/>
+                        <attribute NAME="match_uri" VALUE="4e8b9ec54cbb892a7fde90d392553a25"/>
+                        <attribute NAME="score" VALUE="30"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="match_str" VALUE="队友的辅助战绩是全队最好的，有点厉害，现在经济领先，有他在还真是挺让人安心的。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方兵线掌控率最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方兵线掌控率最高"/>
+                <!-- 我方兵线掌控率最高的是上路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是上路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方兵线掌控率最高的是上路/12345"/>
+                      <attribute NAME="match_uri" VALUE="d19e9170ed697023dbd08570f22e889a"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="我方经济有优势，上路的兵线也控制得不错，我觉得上路会是个很不错的突破点，不知道主人觉得有没有道理。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方兵线掌控率最高的是中路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是中路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="中"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方兵线掌控率最高的是中路/12345"/>
+                      <attribute NAME="match_uri" VALUE="c8024167afd4f1ee530f92fc2b27d8e0"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="中路的兵线控制得最好，那可是兵家要地，而且我方经济还领先，我都替对面感到慌张，主人和队友真是太有气势了。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方兵线掌控率最高的是下路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是下路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="下"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/我方团队经济高/高2000以上/我方兵线掌控率最高的是下路/12345"/>
+                      <attribute NAME="match_uri" VALUE="33e17bb0c1664a0cf45e6fa3617ee1cb"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="现在经济很好，下路兵线的处理也很到位，我想了想，我觉得这是胜利女神在向我们微笑。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 敌方团队经济高 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方团队经济高"/>
+            <attribute NAME="element" VALUE="opponent_team_economic"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="compare_element" VALUE="team_economic"/>
+            <!-- 高2000以上 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="高2000以上"/>
+              <attribute NAME="element" VALUE="diff_economic"/>
+              <attribute NAME="operator" VALUE="gt"/>
+              <attribute NAME="value" VALUE="2000"/>
+              <!-- 兜底 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/兜底/12345"/>
+                  <attribute NAME="match_uri" VALUE="9cf6f9099f3a0713177bc7efaf7ce5e8"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="虽然经济面板上我方暂时落后，但我相信凭借主公的实力，照样可以带领团队走向胜利。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+              <!-- 敌方经济最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方经济最高"/>
+                <!-- 敌方经济最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方经济最高是射手"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方经济最高是射手/12345"/>
+                      <attribute NAME="match_uri" VALUE="32ec498269e7cce8e978b4983d7dc353"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方射手这发育，团战要注意限制他的输出。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方经济最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方经济最高是法师"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方经济最高是法师/12345"/>
+                      <attribute NAME="match_uri" VALUE="25586fccdbd9e01e411495136f12316d"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方法师有点猛，团战若是让他发挥出来，我方可不好打。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方经济最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方经济最高是刺客"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_economic_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方经济最高是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="c04efa90500e57276ddedb9dc1270064"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="虽然形势有点劣，但是只要注意敌方经济最高的刺客的位置，不让他成功切到后排，我们还是有机会的。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方输出最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方输出最高"/>
+                <!-- 敌方输出最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方输出最高是射手"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方输出最高是射手/12345"/>
+                      <attribute NAME="match_uri" VALUE="60b3be3e93c4139d290408384c065fe9"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方射手已经是敌方输出最高的，团战需要时刻注意，不给他输出空间。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方输出最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方输出最高是法师"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方输出最高是法师/12345"/>
+                      <attribute NAME="match_uri" VALUE="592058b02717b819b2659007f3197da4"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方法师输出太可怕了，团战针对她，不让她有放技能的时间和空间。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方输出最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方输出最高是刺客"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方输出最高是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="c839591adf541512f27a2bc2033578ed"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方刺客现在已然成为一把尖刀，输出巨高，主人要小心对待。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方输出最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方输出最高是战士"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_hurt_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方输出最高是战士/12345"/>
+                      <attribute NAME="match_uri" VALUE="102ab67bc3948a92331caf3b933ef712"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方战士发育良好，现在是对面输出最高的人，主人碰到时需多加小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方承伤最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方承伤最高"/>
+                <!-- 敌方承伤最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方承伤最高是坦克"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_be_hurted_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方承伤最高是坦克/12345"/>
+                      <attribute NAME="match_uri" VALUE="228464d2ba44cfe3e760b4ea563e06a3"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="敌方坦克的发育有点好，承伤最高，根本打不动。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方承伤最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方承伤最高是辅助"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_be_hurted_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方承伤最高是辅助/12345"/>
+                      <attribute NAME="match_uri" VALUE="8cc596882785da4c11c71f9fd64721d0"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面辅助有点东西，承伤最高，主人可以和队友商量一下，可以打他，但没必要。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方人头数最多 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方人头数最多"/>
+                <!-- 敌方人头数最多是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方人头数最多是射手"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方人头数最多是射手/12345"/>
+                      <attribute NAME="match_uri" VALUE="0a955bc2b509f227852e234d959a420c"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面射手这把铁科比，拿了这么多头。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方人头数最多是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方人头数最多是法师"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方人头数最多是法师/12345"/>
+                      <attribute NAME="match_uri" VALUE="873f201a025fbfe8c61bb3c949e62699"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="如果我们想赢，限制敌方这个暴走的法师是关键。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方人头数最多是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方人头数最多是刺客"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方人头数最多是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="9712ac3ec91fd80d1cecfe3ae1fb7198"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这刺客人头拿的太多了，对我们来说这也不见得是件坏事，稳扎稳打，等他给机会。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方人头数最多是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方人头数最多是战士"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_kill_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方人头数最多是战士/12345"/>
+                      <attribute NAME="match_uri" VALUE="402e5b9407d27b8e04dc391282f6a3a7"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这战士有点锐不可当的气势，但是不怕，我相信主人您的实力。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方参团率最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方参团率最高"/>
+                <!-- 敌方参团率最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是射手"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是射手/12345"/>
+                      <attribute NAME="match_uri" VALUE="86c6b097e1553045636fccde1051ad17"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这射手一看就是分奴，疯狂参团。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方参团率最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是法师"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是法师/12345"/>
+                      <attribute NAME="match_uri" VALUE="8ac72e0a597136a91f9d7ba7d7a481c7"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="这法师团队意识不错，参团率在对面是最高的，为什么好队友总是在对面。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方参团率最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是刺客"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="802494cccb765db462fff699b7da18ef"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这刺客皮中带稳，秀的同时还时刻关心团队，参团率在对面是最高的，为什么好队友总是在对面。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方参团率最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是战士"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是战士/12345"/>
+                      <attribute NAME="match_uri" VALUE="219e7bfb256a673f334b27075b89fac5"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这战士有点稳，参团率全队最高，丝毫不给一点机会。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方参团率最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是坦克"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是坦克/12345"/>
+                      <attribute NAME="match_uri" VALUE="0a99798a7167cb79a5953e0a255cd1dd"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这坦克一点不浪，时刻紧跟团队，我真羡慕对面能排到这么务实的队友。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方参团率最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方参团率最高是辅助"/>
+                  <attribute NAME="element" VALUE="opponent_team_join_fight_percent_max_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方参团率最高是辅助/12345"/>
+                      <attribute NAME="match_uri" VALUE="358d53400d943c5cead7ab99128d3313"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面辅助的节奏有点好，参团率最高，不过在主人面前我觉得这些花里活稍的都没啥用。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方K+A最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方K+A最高"/>
+                <!-- 敌方K+A最高是射手 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是射手"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是射手/12345"/>
+                      <attribute NAME="match_uri" VALUE="b73c179269163d760f1029fb9da81588"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面射手果断大腿，人头加助攻傲视群雄，不过我还是相信主人，只要给你时间，你就是峡谷里最亮的仔。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方K+A最高是法师 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是法师"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是法师/12345"/>
+                      <attribute NAME="match_uri" VALUE="c73fcdc039bde5cc67e33863b2112919"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面法师果断大腿，伤害巨高，人头加助攻傲视群雄，不过我还是相信主人，只要给你时间，你就是峡谷里最亮的仔。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方K+A最高是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是刺客"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="a5601d55907509c9b2cc8d74b0400f26"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面刺客一看就不是这个分段的，人头多的同时也帮队友建立了足够多的优势，要是其他人我都觉得可以放弃了，不过只要有主公在，我相信一切都有可能。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方K+A最高是战士 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是战士"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是战士/12345"/>
+                      <attribute NAME="match_uri" VALUE="a7b6d1ac3fde5ab503a53dd4ff312338"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面战士一看就不是这个分段的，人头多的同时也帮队友建立了足够多的优势，要是其他人我都觉得可以放弃了，不过只要有主公在，我相信一切都有可能。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方K+A最高是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是坦克"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是坦克/12345"/>
+                      <attribute NAME="match_uri" VALUE="ba38257be1dc082e16a4e744bc8fa517"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这是把坦克当C位玩了，人头多，助攻也不少，主人您在发育一会，我等着您用伤害击垮对面。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 敌方K+A最高是辅助 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方K+A最高是辅助"/>
+                  <attribute NAME="element" VALUE="opponent_team_high_ka_hero"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+                  <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/敌方K+A最高是辅助/12345"/>
+                      <attribute NAME="match_uri" VALUE="8ca5703d0fc0fb842e46488ba04d1d6f"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="对面这是把辅助当C位玩了，人头多，助攻也不少，但是他拿经济说实话没什么用，更多还是给我们机会。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我方兵线掌控率最高 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方兵线掌控率最高"/>
+                <!-- 我方兵线掌控率最高的是上路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是上路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="上"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/我方兵线掌控率最高的是上路/12345"/>
+                      <attribute NAME="match_uri" VALUE="35a271a481377a5aa8cc50def4c882a6"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="到了这个时候，我方需要扬长避短，突出我方上路的优势，同时为其他路降低压力。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方兵线掌控率最高的是中路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是中路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="中"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/我方兵线掌控率最高的是中路/12345"/>
+                      <attribute NAME="match_uri" VALUE="161cba63b1621e3e33f5a6b622583226"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="到了这个时候，我方需要扬长避短，集中力量，突出我方中路的优势，同时为其他路降低压力。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方兵线掌控率最高的是下路 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方兵线掌控率最高的是下路"/>
+                  <attribute NAME="element" VALUE="team_soldier_percent_high_way"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="下"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-冷场60s/说数据/后期/敌方团队经济高/高2000以上/我方兵线掌控率最高的是下路/12345"/>
+                      <attribute NAME="match_uri" VALUE="25c90655659a03af27538193c226626a"/>
+                      <attribute NAME="score" VALUE="30"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="match_str" VALUE="峡谷法则，帮优不帮劣，我方目前优势最大的便是下路，充分发挥兵线优势，为其他路创造机会。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 趣味 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="趣味"/>
+          <!-- 通用型-游戏类 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="通用型-游戏类"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/后期/趣味/通用型-游戏类/12345"/>
+                <attribute NAME="match_uri" VALUE="6dfab96a37be9feab0a5de040444bba0"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="一个人的荣耀，一群人的王者，多观察队友套路，培养默契，打团才能稳如泰山。|最怕空气突然安静，最怕敌方忽然的夹击，打起精神，敌方埋伏将无所遁形。|如果敌人在地图上消失了，要注意提醒队友。|经过一处草丛时，要小心谨慎，在草丛边缘来回试探。|猥琐是王道，一浪就输掉。|苍蝇不叮无缝的蛋，只要防御塔不掉，敌方就一点办法也没有。|道路千万条，安全第一条，走位不规范，队友两行泪。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 通用型-闲聊类 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="通用型-闲聊类"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/后期/趣味/通用型-闲聊类/12345"/>
+                <attribute NAME="match_uri" VALUE="634d0d320cd8260737e279947518b8b0"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="在下出来吱一声，表示我还在，没有打瞌睡。|请开始你的表演吧，我已经迫不及待想为你打电话了。|你得支棱起来啊。|不管什么东西，盘他。|王者这杯酒，谁喝都得醉。|打王者一时爽，一直打王者一直爽。|这么安静，感觉下一秒就会有五个大汉从草丛里钻出来呢。|巧克力和番茄打架，为什么巧克力赢？因为巧克力棒啊。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- pry前期 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="前期"/>
+        <attribute NAME="element" VALUE="game_time"/>
+        <attribute NAME="operator" VALUE="lte"/>
+        <attribute NAME="value" VALUE="300"/>
+        <!-- pry引导 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="引导"/>
+          <!-- 我是战士 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是战士"/>
+            <attribute NAME="element" VALUE="hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="李信|狂铁|铠|哪吒|雅典娜|杨戬|刘备|孙悟空|亚瑟|花木兰|露娜|关羽|老夫子|达摩|宫本武藏|典韦|曹操|吕布|钟无艳|赵云"/>
+            <!-- 对面有战士  引导（对比下我跟对面$(match_value)的表现） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="对面有战士"/>
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="盘古|李信|孙策|狂铁|裴擒虎|铠|哪吒|雅典娜|杨戬|钟馗|刘备|孙悟空|亚瑟|橘右京|花木兰|韩信|露娜|程咬金|关羽|老夫子|达摩|李白|宫本武藏|典韦|曹操|夏侯惇|吕布|钟无艳|赵云"/>
+              <attribute NAME="set_match_to_element" VALUE="match_value"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/我是战士/对面有战士/12345"/>
+                  <attribute NAME="match_uri" VALUE="863a7a5746c2a14f4b74e3eed96d2c23"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="主人想不想知道您和对面$(match_value)谁这把更秀，想知道答案请问我，对比下我跟对面$(match_value)的表现。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我是法师 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是法师"/>
+            <attribute NAME="element" VALUE="hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+            <!-- 对面有法师 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="对面有法师"/>
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="上官婉儿|沈梦溪|米莱狄|弈星|杨玉环|女娲|干将莫邪|诸葛亮|钟馗|不知火舞|张良|王昭君|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|高渐离|嬴政|妲己|墨子|小乔"/>
+              <attribute NAME="set_match_to_element" VALUE="match_value"/>
+              <!--引导（对比下我跟对面$(match_value)的表现）（对比下我跟对面$(match_value)的输出） （对比下我跟对面$(match_value)的参团率）-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/我是法师/对面有法师/12345"/>
+                  <attribute NAME="match_uri" VALUE="80495f26819a5d5cbce5fe686ac776e0"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="主人您想知道您和对面$(match_value)这把谁打的更好吗,想知道答案请问我，对比下我跟对面$(match_value)的表现。|主人你想知道这把是你输出高还是对面$(match_value)输出高，想知道答案请问我，对比下我跟对面$(match_value)的输出。|主人猜猜这把是你参团率高还是对面$(match_value)输出高，想知道答案请问我，对比下我跟对面$(match_value)的参团率。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我是射手 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是射手"/>
+            <attribute NAME="element" VALUE="hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+            <!-- 对面有射手 引导（对比下我跟对面$(match_value)的输出）（对比下我跟对面$(match_value)的经济） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="对面有射手"/>
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="伽罗|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香"/>
+              <attribute NAME="set_match_to_element" VALUE="match_value"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/我是射手/对面有射手/12345"/>
+                  <attribute NAME="match_uri" VALUE="981efd18525496eaa3287eb8d7616481"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="想不想知道对面$(match_value)有几分您的实力，想知道可以问我，对比下我跟对面$(match_value)的输出。|您想了解一下两边射手的经济情况吗，欲知详情，可以问我，对比下我跟对面$(match_value)的经济。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我是刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是刺客"/>
+            <attribute NAME="element" VALUE="hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+            <!-- 对面有刺客 引导（对比下我跟对面$(match_value)的输出）（对比下我跟对面$(match_value)的参团率）：-->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="对面有刺客"/>
+              <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+              <attribute NAME="set_match_to_element" VALUE="match_value"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/我是刺客/对面有刺客/12345"/>
+                  <attribute NAME="match_uri" VALUE="d2ff888c32912b6a0931c00b66ae2701"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="您想不想知道您和对面$(match_value)这把谁输出更火爆，可以问我，对比下我跟对面$(match_value)的输出。|主主人您想知道对面$(match_value)这把是单带型玩家还是打团型玩家吗，可以问我，对比下我跟对面$(match_value)的参团率。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我方经济劣势 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方经济劣势"/>
+            <attribute NAME="element" VALUE="team_economic"/>
+            <attribute NAME="operator" VALUE="lt"/>
+            <attribute NAME="value" VALUE="opponent_team_economic"/>
+            <!-- 引导提问（谁表现最差）（队友太菜怎么办） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/我方经济劣势/12345"/>
+                <attribute NAME="match_uri" VALUE="b5722d168d763ba3a9f4e5cc795c88d5"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="我方现在形势有点小劣，主人您想知道我们的短板在哪里吗，可以问我，谁表现最差。|局势有点不妙，想不想知道这种队友是电脑的局应该怎么办，可以问我，队友太菜怎么办。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 我方经济优势 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方经济优势"/>
+            <attribute NAME="element" VALUE="opponent_team_economic"/>
+            <attribute NAME="operator" VALUE="lt"/>
+            <attribute NAME="value" VALUE="team_economic"/>
+            <!-- 引导提问（谁表现最好）（打团前，可以问我团战胜率）（下一件装备出啥） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/我方经济优势/12345"/>
+                <attribute NAME="match_uri" VALUE="9bdb92b20dec725708ac7b80c2ba84e9"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="我方这波的优势主人您知道最关键是因为谁吗，可以问我，谁表现最好。|如果主人有些拿不准是否可以开团，可以在开团前，问我团战胜率。|主人想知道以现在的局势，下一件装备出什么性价比最高吗，可以问我，下一件装备出啥。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 敌方有两个以上的坦克 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方有坦克"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="孙策|梦奇|苏烈|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|夏侯惇|白起|廉颇"/>
+            <attribute NAME="set_match_count_to_element" VALUE="match_count"/>
+            <!-- 有两个以上的坦克 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="有两个以上的坦克"/>
+              <attribute NAME="element" VALUE="match_count"/>
+              <attribute NAME="operator" VALUE="gte"/>
+              <attribute NAME="value" VALUE="2"/>
+              <!-- 引导提问（对面很肉怎么办）-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/有两个以上的坦克/12345"/>
+                  <attribute NAME="match_uri" VALUE="a455ca728cdb31e1aaefe0fd6582fe94"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="我有一个精囊妙计可助区，主人解决当前对面坦度太高的麻烦，想知道可以问我，对面很肉怎么办。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 敌方有两个以上的刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方有刺客"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|橘右京|娜可露露|兰陵王|韩信|李白|阿轲"/>
+            <attribute NAME="set_match_count_to_element" VALUE="match_count"/>
+            <!-- 有两个以上的刺客 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="有两个以上的刺客"/>
+              <attribute NAME="element" VALUE="match_count"/>
+              <attribute NAME="operator" VALUE="gte"/>
+              <attribute NAME="value" VALUE="2"/>
+              <!-- 引导提问（对面刺客很多怎么办）-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/有两个以上的刺客/12345"/>
+                  <attribute NAME="match_uri" VALUE="646679e090ce4c9fb32f33479024faf7"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="这把敌方刺客有点多，主人不知道该怎样克制敌方阵容时候，可以问我，对面刺客很多怎么办。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 敌方有两个以上的辅助 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方有辅助"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="盾山|明世隐|鬼谷子|大乔|太乙真人|蔡文姬|孙膑|庄周|刘禅"/>
+            <attribute NAME="set_match_count_to_element" VALUE="match_count"/>
+            <!-- 有两个以上的辅助 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="有两个以上的辅助"/>
+              <attribute NAME="element" VALUE="match_count"/>
+              <attribute NAME="operator" VALUE="gte"/>
+              <attribute NAME="value" VALUE="2"/>
+              <!-- 引导提问（对面有多名辅助怎么办）-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-冷场60s/前期/引导/有两个以上的辅助/12345"/>
+                  <attribute NAME="match_uri" VALUE="2f22efe01283022ccb847602188363cb"/>
+                  <attribute NAME="score" VALUE="30"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="match_str" VALUE="这把对面是想养猪吗，主人别慌，我有对策，快问我，对面有多名辅助怎么办。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 对面有程咬金 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面有程咬金"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="程咬金"/>
+            <!-- 引导提问（如何应对敌方程咬金） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/对面有程咬金/12345"/>
+                <attribute NAME="match_uri" VALUE="2fdce7aab6aa550c87390db6e591e7fd"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="主人，我有克制对面陈咬金回血的妙招，快问我，如何应对敌方程咬金。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 对面有蔡文姬 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面有蔡文姬"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="蔡文姬"/>
+            <!-- 引导提问（如何应对敌方蔡文姬） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/对面有蔡文姬/12345"/>
+                <attribute NAME="match_uri" VALUE="8d29beb82cfbdf7df8309295be750954"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="主人，我有克制对面蔡文姬团战回血的妙招，快问我，如何应对敌方蔡文姬。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 对面有关羽 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面有关羽"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="关羽"/>
+            <!-- 引导提问（如何应对敌方关羽） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/对面有关羽/12345"/>
+                <attribute NAME="match_uri" VALUE="e8ccee1dfcc1ee6eae6da8ce2ad4504b"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="主人，敌方这匹马跑的有点欢，但是我有一个可助主人一臂之力，快问我，如何应对敌方关羽。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 对面有芈月 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="对面有芈月"/>
+            <attribute NAME="element" VALUE="opponent_team_all_hero_name"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="芈月"/>
+            <!-- 引导提问（如何应对敌方芈月） -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/引导/对面有芈月/12345"/>
+                <attribute NAME="match_uri" VALUE="a3688953cc09946ce91dc4ebe7f65e4a"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="主人，敌方芈月有点解决不掉，给我们带来很多麻烦，可以问我，如何应对敌方芈月，我有妙招。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- pry趣味 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="趣味"/>
+          <!-- 通用型-游戏类 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="通用型-游戏类"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/趣味/通用型-游戏类/12345"/>
+                <attribute NAME="match_uri" VALUE="29872f6b5f98680dc7714808a45a7f64"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="一个人的荣耀，一群人的王者，多观察队友套路，培养默契，打团才能稳如泰山。|最怕空气突然安静，最怕敌方忽然的夹击，打起精神，敌方埋伏将无所遁形。|如果敌人在地图上消失了，要注意提醒队友。|经过一处草丛时，要小心谨慎，在草丛边缘来回试探。|猥琐是王道，一浪就输掉。|苍蝇不叮无缝的蛋，只要防御塔不掉，敌方就一点办法也没有。|道路千万条，安全第一条，走位不规范，队友两行泪。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 通用型-闲聊类 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="通用型-闲聊类"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/趣味/通用型-闲聊类/12345"/>
+                <attribute NAME="match_uri" VALUE="8508b4f9922be6989480249ba15a5e10"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="在下出来吱一声，表示我还在，没有打瞌睡。|请开始你的表演吧，我已经迫不及待想为你打电话了。|你得支棱起来啊。|不管什么东西，盘他。|王者这杯酒，谁喝都得醉。|打王者一时爽，一直打王者一直爽。|这么安静，感觉下一秒就会有五个大汉从草丛里钻出来呢。|巧克力和番茄打架，为什么巧克力赢？因为巧克力棒啊。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 吕布人设 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="吕布人设"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/趣味/吕布人设/12345"/>
+                <attribute NAME="match_uri" VALUE="227e88f043e83f645ebd2f844679d1cd"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="主公这打得，我都不知从何夸起，夸主公帅就没错了。|爱地魔力转圈圈，想你想到心花怒放黑夜白天。|今天的风儿有些喧嚣，说句想你好不好。|主公犀利的操作，无法用语言夸赞，只能默默闭嘴陶醉了。|主公，你怎么穿品如的衣服啊。|主公知道什么人不能在加油站工作吗？油腔滑调的人。很明显，在下不能。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 孙尚香人设 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香人设"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/趣味/孙尚香人设/12345"/>
+                <attribute NAME="match_uri" VALUE="b18aca963ccb383c539271a44f3bf745"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="这局打得本小姐都有点想睡觉了。|像主人一样优秀也是蛮有缺憾的，缺失了许多烦恼。|这局主公犀利到不需要本小姐指点什么。|3，2，1，boom，没什么，只是觉得太安静了。|少了本小姐的炮火，峡谷竟如此安静。|这局问题不大，敌方被主人控制的明明白白。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 刘备人设 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刘备人设"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-冷场60s/前期/趣味/刘备人设/12345"/>
+                <attribute NAME="match_uri" VALUE="7f62c74253598fb46f0f7d9344b3e0b6"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="此情此景我不禁想吟诗一首：峡谷很危险，草丛藏大汉，这局要想赢，多看小地图。|气质这块让阁下控制的死死的。|风萧萧兮易水寒，塔破人亡把你盘。|出来混，最重要的是气质。|不争才是争，不浪才能赢。|阁下放心飞，刘备永相随。|阁下话不多说，一副稳操胜券的样子，凯瑞队友分分钟。|透明的剑是什么剑？看不见。那透明的人是什么人？敌人。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- pry音频 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="pry音频"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="音频难度12345"/>
+            <attribute NAME="element" VALUE="user_diffcult_level"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-冷场60s/前期/音频/12345"/>
+              <attribute NAME="match_uri" VALUE="bdb821271db4499986478286e1c70837"/>
+              <attribute NAME="score" VALUE="30"/>
+              <attribute NAME="interval" VALUE = "180"/>
+              <attribute NAME="match_str" VALUE=""/>
+              <attribute NAME="tts_speed" VALUE="1.3"/>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

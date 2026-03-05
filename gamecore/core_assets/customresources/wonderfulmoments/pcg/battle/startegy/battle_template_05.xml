@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 特殊局面 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="特殊局面" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <!-- 局面 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方全灭" />
+          <attribute NAME="element" VALUE="opponent_team_alive_hero_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="0" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方仅剩一人" />
+            <attribute NAME="element" VALUE="team_alive_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <!-- 我存活 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我存活"/>
+              <attribute NAME="element" VALUE="team_fight_hero_is_alive"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="value" VALUE="1"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方全灭我方仅我存活难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/敌方全灭我方仅我存活/12345" />
+                  <attribute NAME="match_uri" VALUE="2549bb3291c656bbe37dc2a18688fe56"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="100" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="最高的荣耀，享受孤独|霸者最孤独，王者最寂寞。|无敌是多么，多么寂寞|好孤独的主公，无敌的存在|战到最后的，才是真正的强者|主公，还真是一夫当关万夫莫开啊|是时候表演真正的技术了，强者无敌|真的是独孤求败呀|只想为主公默念一句，还有谁能与我一战|主公，仿佛是带上了无限手套，一个响指，全场都灭了|团战后唯主公幸存，无敌是多么寂寞|团战过后尽是疮痍，唯主公一人生存，如不死战神降临|敌方已被团灭，主公如不倒神钟屹立战场，真是霸气凛然|这波团战主公不仅送给对面一个团灭，还能全身而退，实力早已突破天际|唯有主公一人在团战中留下来，这么秀的操作，真是看得对面咬牙切齿|这波团战只有主公一人全身而退，实在是太无敌了|不愧是主公！一场团战下来只有您一人站到最后，霸气侧漏啊|经历一场团战后还能站起来，主公的生存能力堪称峡谷第一人|团战后只有主公能够站起来，果真是一夫当关万夫莫开|主公一人在团战笑到最后，相信在场各位都已经被您的实力征服了|峡谷唯一幸存者在此，试问还有谁。|作为峡谷中唯一存活的人，主公请接受在下的膜拜。|带领队伍打了对面团灭，在硝烟弥漫的峡谷中站到了最后，此刻您就是全场焦点。|杀得对面片甲不留，成为队伍唯一幸存者，这样的实力足以称霸峡谷。|这波团灭够霸气，现在请尽情在属于您独自一人的峡谷中遨游吧。|狂风暴雨之中还能战到最后，成为峡谷唯一幸存者，主公这般自保意识，无人能敌。|团灭来得振奋人心，您的自保能力更是数一数二，此刻，整片王者峡谷为您独有。|只有主公这样的强者才能活到最后，在下要为主公默默点赞。|这波团战不乏亮点，但最精彩的地方莫过于，唯主公一人，屹立不倒，此刻您的对手在向您致敬。|团灭是如此畅快，无敌是如此寂寞。|强势团灭敌人，主公在团战中笑到最后|这个峡谷只剩下您一人了，好好享受这个时刻吧|整个峡谷都安静了，强者战到了最后|霸者留到最后，好好感受一下这属于您的宁静把|只有真正的王者才能活到最后|拼到最后只剩下您，名副其实的独孤求败啊|主公竟然能在这场激烈的团战中战到最后，小布不服不行|战场只剩主公一人，无敌的感觉真好|主公那强无敌的实力征服了整个峡谷，9个人向您致敬|主公在这波团战中笑到最后，笑得最好|无敌是寂寞的，但也是快乐的，好好享受吧|主公在这波团战中脱颖而出，存活到了最后，实力相当强大|主公真是霸气外露，一场团战下来站到了最后，士气无人可挡|主公在这波团战中笑到了最后，毋庸置疑，最后的赢家非主公莫属|战场上刀枪无眼，主公凭实力站到了最后，真让人欣慰|主公成为团战唯一的幸存者，实力拼到最后，想替主公说句，无敌是多么寂寞啊|在这场激烈的团战中，唯有主公存活了下来，犹如不死战神，实在是气势磅礴|这场团战相当精彩，主公就是全场的亮点，一番激战之后只剩主公，真是强者无敌|主公在这场团战中不仅实力惊人，还是唯一的幸存者，实力强大谁能阻挡|主公在这场战火纷飞的团战中幸存了下来，实力实在是让人惊叹|经历这场团战后，主公成为峡谷中唯一幸存下来的人，真是独孤求败呀|唯有强者才会在这次团战中脱颖而出，主公便做到了|团战结束，仅存主公一人，当真实力逆天，无人能挡|站在队友肩上，翻过敌人的高墙，在这场团战中活了下来，是最后的赢家|主公在团战中大显神威，十人的战局成为唯一的幸存者，不禁仰天长啸，还有谁！|一波团战，全峡谷唯有主公一人屹立不倒，像不死战神一般，让人惊叹|九具尸体倒在主公脚下，这场团战主公才是最后的胜利者|这波团战惊险万分，只有主公从中战到最后，实力强大让人敬畏|这波团战双方打得难分难解，只有主公笑到最后，不得不说，主公还是智勇过人啊|一波团战倒下九个，只有最强的那个留了下来，当然只能是主公您了|主公实力强大，一波团战独自留到最后，没有人能将您打败" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="zhiqiang音频敌方全灭我方仅我存活难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/敌方全灭我方仅我存活音频/12345" />
+                  <attribute NAME="match_uri" VALUE="9a708bd62ef330b5860e7b97ed06b396"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我方经济大领先 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方经济大领先" />
+            <attribute NAME="element" VALUE="team_economic" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+            <attribute NAME="value" VALUE="2000" />
+            <attribute NAME="set_element" VALUE="song_05_finance_adv" />
+            <attribute NAME="set_element_expression" VALUE="percent[diff_economic,opponent_team_economic]" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济领先/12345" />
+                <attribute NAME="match_uri" VALUE="0e9d1464123a33b1e0f0c1123ee26960"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="100" />
+                <attribute NAME="match_str" VALUE="敌人都倒下，好寂寞，好怕怕，哈，哈，哈，哈|一波团灭滚雪球，经济领先百分之$(song_05_finance_adv),胜利仿佛已在手。|主公真是霸气侧漏，一波团灭了对面，经济已经领先百分之$(song_05_finance_adv)，在下仿佛看见胜利在向我们招手了|这波主公在人群中脱颖而出，团灭对面还活到了最后，现在经济已经领先百分之$(song_05_finance_adv)，离胜利还会远吗|主公已经势不可挡了，一波团灭对方，经济又是大幅度领先，看来已是胜券在握了|一波团战下来，对方全军覆没，我方经济大幅度领先对面，节奏飞起，看来这局稳了|主公这波表现完美，一马平川，踏遍战场，生存到了最后，经济又是领先对面百分之$(song_05_finance_adv)，气势碾压敌人，胜利唾手可得|这波团战敌方一个人都没剩，我方经济成功领先百分之$(song_05_finance_adv)，真令士气大振|团灭敌方，这波团战打得真是太精彩了，我方经济也取得了领先，足足有百分之$(song_05_finance_adv)|主公这波表现实在亮眼，直接把对面团灭了，他们的经济已经落后我方百分之$(song_05_finance_adv)了|这场团战敌方全数被歼灭，真是太痛快了，我方经济也稳稳压他们一头，领先了百分之$(song_05_finance_adv)|团灭！这波直接打了对面一个团队，我方经济领先来到了百分之$(song_05_finance_adv)，胜利的天秤正缓缓向我方倾斜|我方成功团灭对面，经济优势扩大到百分之$(song_05_finance_adv)，失败正一步步侵蚀着敌方|一波漂亮的团灭送给对面，我方经济取得百分之$(song_05_finance_adv)领先，有主公坐镇，果然是稳|这波团战，主公让对面全部人都倒下了，建立起百分之'$(song_05_finance_disadv)的经济优势，稳住别浪，?胜利很快就到来|我方现在真是如有神助，砍下一波团灭，经济领先达到百分之$(song_05_finance_adv)，胜利的曙光就要降临了|这波团战相当给力，对面无人生存，我方将经济优势扩大到百分之$(song_05_finance_adv)，对面看来是要崩盘了|主公和队友神级配合，送给对面一个ace，我方经济也已领先百分之$(song_05_finance_adv)，胜利的号角就要吹响了|一波Ace真畅快，经济领先对面百分之$(song_05_finance_adv)真是舒服。|一波精彩团灭，杀得对面片甲不留，经济更是领先对面百分之$(song_05_finance_adv)。|团灭！打得对面落花流水，送对面一个全军覆没，我方经济还是遥遥领先。|这波团灭看得在下都忍不住喊出了声，对面五人几乎无力再战，经济也已领先百分之$(song_05_finance_adv)，对面想翻盘看来只能做白日梦了。|这个精彩的团灭看得在下如痴如醉，经济领先对面百分之$(song_05_finance_adv)，我方就是要剑指胜利。|这个Ace实在是振奋人心，拉开了经济差，对面怕是在策划投降方案了。|我方现在已经势不可挡了，斩下一波团灭，经济领先敌方百分之$(song_05_finance_adv)，胜利就在眼前。|来了一波痛快淋漓的团灭，我方经济已经领先对面百分之$(song_05_finance_adv)，对面还不快快跪地求饶。|这波Ace够帅气！领先对面百分之$(song_05_finance_adv)的经济，对面想翻盘，做梦去吧。|一波完美的Ace，经济还领先了对面百分之$(song_05_finance_adv)。|团灭！主公在这波团战中笑到了最后，经济又领先对手百分之$(song_05_finance_disadv)，大赚特赚！|一波团灭对面，主公真是秀出了天际，经济领先达百分之$(song_05_finance_adv)|主公在这波团战中笑到了最后，经济领先了敌方百分之$(song_05_finance_adv)，我方士气大增！|主公玩得游刃有余，强势团灭敌人，使得经济已领先百分之$(song_05_finance_adv)|这波主公展现了王者的气概，一举团灭的对手，现在经济又有了优势，胜利在望！|团灭了对面之后，经济领先了对面百分之$(song_05_finance_adv)，您简直就是乱世王者|强者活到最后，主公这波全力团灭了对面，现在经济已经领先了对面百分之$(song_05_finance_adv)，我吃饱了之后墙都不扶，就服您！|主公成功团灭对面并且存活下来，现在我方的经济遥遥领先对面，您的实力超凡|一场充满火药味的团战被主公终结，对面无人存活，经济已经被我方领先了百分之$(song_05_finance_adv)，胜利在向我们招手|好一波团灭，瞧一眼经济，竟然已经领先了百分之$(song_05_finance_adv)，胜利就在眼前！|一波团灭敌人，相当精彩，现在我方经济已经领先百分之$(song_05_finance_adv)，胜利还会远吗|这波团战对面全军覆没，我方气势已经不可阻挡，而且经济又领先对面，在下已经看见胜利的曙光了|这波团战直接将敌人全部歼灭，我方士气大增，经济上又是领先对面百分之$(song_05_finance_adv)，赢下这局不成问题|这波团战一举将敌人拿下，实属霸气，现在经济上又取得优势，这把取胜有望|这波团战杀得敌人片甲不留，霸气冲天，现在经济已经领先对面百分之$(song_05_finance_adv)，何愁不赢|这波团战展示出了我方的真正实力，直接将敌人全部带走，现在我方经济又是领先前头，稳住这把胜算很大|这波团灭敌人打出了我方的气势，现在经济上又是领先对方百分之$(song_05_finance_adv)，还有谁能阻挡我方取胜的步伐|这波团战我方人人都表现的很出彩，完美配合将敌人一网打尽，现在经济上又是碾压对面，胜利近在咫尺|一波团战下来，对面无一生还，我方团战实力彰显的淋漓尽致，经济上又是遥遥领先对面，稳住取胜不难|这波团战对面输的一败涂地，杀了敌人个片甲不留，不仅占了上风，经济还领先百分之$(song_05_finance_adv)，离胜利就只剩一步之遥了|这波把对手打了个团灭，经济领先百分之$(song_05_finance_adv)，这局只要稳住，胜利有望|对手惨遭团灭，我方经济领先达到百分之$(song_05_finance_adv)，别浪，稳操胜券|一场团战硝烟弥漫，敌方被我们团灭，我们的经济领先了百分之$(song_05_finance_adv)，已是优势局面|敢和我们开团，就是这种团灭的下场，经济已经领先百分之$(song_05_finance_adv)，我们胜面很大了|这波给对方团灭，我们的经济领先来到了百分之$(song_05_finance_adv)，胜利女神在对我们微笑|对手团灭很打击他们的气势，拿下这波团，我们的经济领先了百分之$(song_05_finance_adv)，这局的胜利已经朝着我们走来|对手被我们团灭，经济领先了百分之$(song_05_finance_adv)，局势逐渐明朗，胜利的天平已经向我方倾斜|团灭的声音响彻峡谷，我们拿下这波团，士气高涨，再加上领先了百分之$(song_05_finance_adv)的经济，这局的胜利提前预定|敌方体验团灭败果，我方享受团赢喜悦，心态上我方已经占优，加之我们经济领先了百分之$(song_05_finance_adv)，不管怎样，现在看来我们胜算很高|一手团灭送给对手，我们经济领先到百分之$(song_05_finance_adv)，小布有种感觉，胜利就在前方了" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济领先音频/12345" />
+                <attribute NAME="match_uri" VALUE="515e904d7bd121e5102a99a148ba04d6"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE="" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 我方经济大落后 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方经济大落后" />
+            <attribute NAME="element" VALUE="team_economic" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+            <attribute NAME="value" VALUE="2000" />
+            <attribute NAME="set_element" VALUE="song_05_finance_disadv" />
+            <attribute NAME="set_element_expression" VALUE="percent[diff_economic,team_economic]" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济落后/12345" />
+                <attribute NAME="match_uri" VALUE="e59827c5f7f875246b620d0acba13e8c"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="100" />
+                <attribute NAME="match_str" VALUE="逆风也能看到翻盘的曙光，王者这个游戏真是太奇妙了|经济落后也能赢，对面再送几波行不行，小布对主公充满信心|一波团灭有节奏，经济虽然落后百分之$(song_05_finance_disadv), 经济不足，配合来凑。|逆风局势下我方团战不输对面，现在经济仅落后敌方百分之$(song_05_finance_disadv)，团战配合好，胜利抓得牢|这波逆风局团灭敌人，气势已是镇压全场，现在经济虽然落后百分之$(song_05_finance_disadv)，但以我方这样的配合，胜利大有希望|一波团战战胜对方，经济虽然还落后百分之$(song_05_finance_disadv)，但看得出我方队伍气势不可阻挡，相信胜利就在前方|刚刚一波团灭对面把我方士气都打出来了，经济只落后百分之$(song_05_finance_disadv)，保持稳定，打好配合，这把赢得机会很大|刚才一波团灭经济差距已经拉近了，仅仅落后百分之$(song_05_finance_disadv)，保持好节奏，翻盘不是问题|在经济劣势的情况下，我方照样送给对面一波团灭，主公和队友的配合实在是太精彩了|我方经济虽落后百分之$(song_05_finance_disadv)，但在这波团战中打出了自己的气势，直接团灭了对面|百分之$(song_05_finance_disadv)的经济落后不足挂齿，在主公的带领下，我方如有神助，成功团灭了对面|对面即便领先我方经济百分之$(song_05_finance_disadv)，但主公的实力可不是盖的，一波逆天操作，直接让对面全部倒下|经济逆风局还能让对面团灭，看来有主公坐镇，队友们一个个英勇如猛虎啊|我方经济差了对面百分之$(song_05_finance_disadv)，可主公的实力，可不是对面能攀比的，一波团灭直接送给对面|我方经济落后百分之$(song_05_finance_disadv)，但我们气势从来不怂，团战完美取胜，一个ace送给对面|经济已经落后对面百分之$(song_05_finance_disadv)，但队友都还士气高涨，就是这么倔强|这波团战我方表现亮眼，对面无人生存，将经济劣势拉回到百分之$(song_05_finance_disadv)，继续加油|敌方已经团灭，我方真是愈战愈勇，一下子把经济劣势打回到百分之$(song_05_finance_disadv)|逆风之中打出一波团灭，挽回了一些经济劣势，主公再接再厉，保持您的手感。|虽然经济还落后百分之$(song_05_finance_disadv)，但是这波Ace让人看到了赶超的希望。|经济落后百分之$(song_05_finance_disadv)还能打对面一波团灭，我方的实力果然深不可测。|这波Ace很提士气，管他经济差多少，在下就是看到了经济赶超的希望。|经济大落后情况下，还能拿到一波Ace ,看来我方的操作及意识非同一般。|这波Ace挽回了一些局势，放稳心态，我们有翻盘的可能。|经济大落后也能打出团灭，逆风翻盘就在眼前。|经济落后百分之$(song_05_finance_disadv)并不能阻挡我方拿下团灭的决心，稳住，我们能赢。|团灭拿到，节奏在手，经济虽然落后百分之$(song_05_finance_disadv)又如何，来多几个精彩配合就能将局势扳回。|这个团灭让我方士气大涨，挽回经济劣势是迟早的事，主公稳住。|在经济逆风的情况下，还能成功团灭的对面，小布不服不行|在这波团灭之后，经济仅仅落后百分之$(song_05_finance_disadv)，翻盘在望|这波团灭稳住局势，现在经济只落后百分之$(song_05_finance_disadv)，保持刚刚气势，可以一举翻盘|漂亮的团灭！虽然逆风，但不到最后一刻都不知道鹿死谁手，这也许就是竞技的魅力吧|这波团灭，使得经济追到了只落后百分之$(song_05_finance_disadv)，稳住局势，向翻盘进发|对面被我们打团灭了，现在经济只落后百分之$(song_05_finance_disadv)，主公实力在线，只要保持好状态，翻盘并不是什么难事|逆风又怎样，照样把对面打团灭，虽然现在经济还落后百分之$(song_05_finance_disadv)，但已经看到了胜利的希望|成功团灭了对面，经济追到了只落后百分之$(song_05_finance_disadv)，不要放弃，一切皆有可能|逆风了这么久，终于在这波团战中爆发了，团灭了对面之后，经济仅仅落后百分之$(song_05_finance_disadv)|这波团灭非常完美，虽然现在经济还落后百分之$(song_05_finance_disadv)，但只要把握住节奏，稳住局势，翻盘取胜并非难事|局势落后的情况下，团战还将敌人全部歼灭了，这把翻盘希望很大|这波团战我方在逆风的局势下也毫不逊色，杀得敌人片甲不留，现在经济已经再次追上来了，翻盘取胜还算什么难事|经济逆风，但气势不输，这波团战杀得敌人无一生还，现在经济只相差百分之$(song_05_finance_disadv)，这把翻盘机会还是很大的|这波团灭敌人配合非常好，现在经济差只有百分之$(song_05_finance_disadv)，只要稳住节奏，逆风取胜大有希望|经济虽然落后对面，但团战打起来，我方还是挺占优势的，这波团灭就是很好的证明，现在经济慢慢追上来了，相信这把逆风取胜不难|逆风又如何，这波团战杀的敌人片甲不留，证明了我方的实力，现在经济只落后百分之$(song_05_finance_disadv)，主公稳住，来上演一场逆风取胜的好戏|经济不够，实力来凑，这波团战我方霸气十足，杀的敌人无一幸存，现在经济只相差百分之$(song_05_finance_disadv)，继续保持，相信胜利女生会站在我方这边的|虽然经济落后，但我方刚才的团战气势很足，将敌人都一一击垮了，现在经济已经逐步追上来了，反败为胜大有希望|这波团灭打得非常漂亮，虽然局势逆风，但打团不怂，经济已经追回到百分之$(song_05_finance_disadv)了，相信这把定能反败为胜|经济落后的情况下我方团战发挥的还这么好，将敌人打得一个不剩，使得现在经济仅落后百分之$(song_05_finance_disadv)，稳住节奏，局势定能扭转乾坤|一场漂亮的胜仗，我们经济落后百分之$(song_05_finance_disadv)，但是这波团将对手团灭，翻盘时机到来了|经济落后百分之$(song_05_finance_disadv)仍能团灭对手，我想，这有主公在的队伍才有这能力吧|即使经济落后百分之$(song_05_finance_disadv)，但是只要不丧失信心就能取胜，这波团灭对手就是最好的证明|主公的实力是不可估量的，即使落后百分之$(song_05_finance_disadv)经济，我们团战依然能团灭对手|这波团完美，经济落后百分之$(song_05_finance_disadv)依然团灭对手，这回对面该慌了，我们稳住就能赢下这局|这波经济落后百分之$(song_05_finance_disadv)团灭了对面，团战无敌，这四个字形容主公的队伍太合适了|经济落后百分之$(song_05_finance_disadv)丝毫不虚，主公带领队伍团灭对手，这波真的漂亮|主公这波堪称完美，经济落后百分之$(song_05_finance_disadv)，团战丝毫不落下风，团灭对手，翻盘就此开始|这波堪称经典团战，我们落后百分之$(song_05_finance_disadv)的经济团灭对手，下波依然这么打，胜利就能到碗里来|经济不是团战的关键点，这波团我们落后百分之$(song_05_finance_disadv)的经济依旧团灭对手，我们掌握好节奏，继续来几波这样完美团，胜利马上就来" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济落后音频/12345" />
+                <attribute NAME="match_uri" VALUE="f3e9a23860d3797d7613a8faa07cfd23"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE=""/>
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 经济可见范围 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="经济可见范围" />
+            <attribute NAME="element" VALUE="team_economic" />
+            <attribute NAME="operator" VALUE="range" />
+            <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+            <attribute NAME="value" VALUE="-2000:2000" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济可见范围/12345" />
+                <attribute NAME="match_uri" VALUE="0c944055682edcac59a00af9098ea0c2"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="100" />
+                <attribute NAME="match_str" VALUE="这波团灭好节奏，继续保持，取胜无忧。|还是很焦灼，打团拼到最后一人，经济也没有很大差距，加油加油。|这一局好难，一直难分高下，还好，我们这边稍强一丢丢|经济不相上下，但团战我方取胜了，一波团灭让对面见识到什么叫做实力，节奏稳住，取胜不难|一波团灭气势十足，节奏保持住，这局胜利有望|刚刚的团战敌方无一幸存，实力我方是更胜一筹，赢下这局不难|稳住，刚才那波团灭打出了优势，继续保持，取胜不难|主公这波表现得很好，团灭了对面还站到了最后，稳住节奏，打好配合，这局取胜机会很大|虽然经济并没有多大优势，但主公还是凭借高超实力，成功带领我方团灭对面|即便经济五五开，对面也不是我们的对手，这波直接打了他们一个团灭|我方经济没有领先多少，但打团的实力还是非常强，这波团战对面尸骨无存，真是大快人心|虽然我方经济并没有领先多少，但我方有主公坐镇，依旧送给对面一波团灭|哪怕经济没有领先，主公的实力也是掩盖不住的，这波团战直接给了对面一个ace，太痛快了|在双方经济胶着的情况下，主公仍旧能与队友打出精彩配合，团灭对面不算事儿|这波团战打得真是痛快，对面直接团灭，但双方经济还是没有拉开，主公稳住别浪，再来一波对面就得崩盘了|我方强势送给对面一个团灭，但经济还是差距不大，别放弃，我们团结一心再来一次|对面已经被团灭，我方经济还是没打出优势，但气势已经无人能挡，相信胜利就快到来了|我方经济并不虚对面，这波团战真是惊天动地，对面无人能生存，我方取胜步伐即将迈出|这波团灭在下给一百零一分，多一分以体现你们的足够优秀，但是现在经济还是五五开，不能掉以轻心。|精彩团灭拿了一波小节奏，但是现在经济没有拉开，心态还需放稳。|这波团灭来得很真实，我方果然有料，保持这个节奏，胜利就会不远。|这波团灭很给力，打出了气势，现在争取把经济差拉开。|这波团灭，在下给满分，可以来多几波这样的精彩Ace，彻底让对面放弃抵抗。|这个Ace很ok，再接再厉，争取获得较大的经济优势。|论打对面团灭的精彩程度，我只服主公的队伍。但是现在经济不相上下，不能太着急。|这波Ace太秀了，对面已经有点慌了，但现在经济难分伯仲，主公还需多加小心。|这波Ace打出了气势，现在经济不分伯仲，万万不可掉以轻心。|这波配合很给力，团灭来的得心应手，稳住节奏，争取拿到经济优势。|精彩Ace，用一个团灭告诉对面什么叫做恐惧，现在拿到了一点节奏，要稳住。|这波团灭真是百看不厌，双方经济现在相差无几，心态还需放稳。|这波团灭，很漂亮，主公活到了最后，但局势还是五五开，继续努力|虽然主公这波团灭了对面并且存活了下来，但游戏没那么简单，仍需加把劲|这局还不知道鹿死谁手，但这波团战能够团灭对面，并且主公活到了最后，是好的节奏|这波团打得不错，团灭了对面，但经济不相上下，需要继续战斗|一举团灭对面，但对面的经济并没有落后，所以想要取得最终的胜利，还要付出更多|主公的表现很不错，在这波激烈的团战中笑到了最后，但对面也不是菜鸟，要继续加油|我们这波还行，团灭了对面，保持好状态，争取拿到胜利|谁赢谁输还不一定，不过这波的团灭是一个好的开端|这波强势团灭了对面，但是革命尚未成功，经济并没有什么优势，稳住节奏，争取拿下胜利的果实|主公打得一手好团灭，自己活到了最后，把节奏稳住，赢的机会很大|虽然局面没占多少优势，但是我方实力超强，一波团灭了敌人，只要配合好，取胜不难|这波团战还是有惊无险的，毕竟双方经济相差不多，稳住节奏，这把胜利有望|这波团战我方配合的相当默契，在双方经济不相上下的情况下还将敌人团灭，这足以看出我方实力的强大|刚刚那波团战我方士气十足，打出了很好的配合，直接给了对方一波团灭，当前经济还是持平，稳住，胜算还是很大的|目前我们双方经济差距不大，这波团战打得很好，直接一举歼灭敌军，气势很足，稳住节奏，拿下胜利不是难事|这波团灭敌人气势很足，现在双方经济差不了多少，加把劲，以我方的实力取胜大有希望|这波团战打得很漂亮，双方经济相差不大的情况下，直接让敌人全军覆没，我方实力还是略胜一筹的|这波团战看得出我方战斗力还是很强的，敌军无一生还，以这种局势下去，相信我方经济很快就能超过对面|经济不相上下，这波团战我们杀得对面片甲不留，实力与气势胜过对方一大截|这波团战灭敌很精彩，拿了下一波小节奏，多来几波，经济领先不是问题|双方经济差的不多，这波团灭对手给对手的心理造成很大压力，稳住节奏，这局的胜利由我们自己掌握|经济差距不大，局势尚不明朗，但是这波团战我们赢下后，气势上已经压过对面了，稳住节奏加把劲，能赢！|这波把对面团灭，我们气势大增，但是现在的经济相差不大，主公不要大意|双方经济差不大，但是这波团战团灭对手，小布觉得我们这局胜利的希望还是很大的|双方经济差距是不大的，但是我们的战斗力还是很强大的，这波团灭对手对这局的影响很大|两边真是神仙打架，经济差距不大，最后还是主公的队伍更加强大，团灭对手不留情|这波团战很精彩，双方经济差距不大，主公率领队友团灭敌方，当真给力|这波团战美如画，主公团灭对手，气势大涨，但是经济并没有拉开，下波不要大意|这波团简直完美，将对方团灭，造起声势，虽然经济没有拉开，但是相信我们的优势会越来越大|经济没有大优势，但是团战当真神勇，这波团灭对手，给我们这边加大了胜利的筹码" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/敌方团灭/经济可见范围音频/12345" />
+                <attribute NAME="match_uri" VALUE="0a69583ecdd064ebcf8186dbc3928f65"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE="" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 我的行为 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我的行为" />
+            <!-- 人是我杀的 -->
+            <!-- 敌方阵营死亡 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方阵营死亡" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="operator" VALUE="neq" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <!-- 我方仅我存活 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方仅我存活"/>
+                <attribute NAME="element" VALUE="team_alive_hero_count"/>
+                <attribute NAME="operator" VALUE="eq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <!-- 我血量大于0 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我血量大于0"/>
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent"/>
+                  <attribute NAME="operator" VALUE="gt"/>
+                  <attribute NAME="value" VALUE="0"/>
+                  <!-- 最后一个是我击杀 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="人是我杀的" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="compare_element" VALUE="hero_name" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/敌方团灭我方仅我存活/最后一个人是我杀的/12345" />
+                        <attribute NAME="match_uri" VALUE="0e2db5fef967d1bc79e9fb855a47cf9f"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="100" />
+                        <attribute NAME="match_str" VALUE="一般般的主公，一般般的拽，一般般的操作，把对面玩坏|真不知道是谁给对面的勇气，敢跟主公火拼|最后干掉$(event_hero_name),整个峡谷都清净了|主公一出手，峡谷寸草都不留|无敌真的是寂寞|主公最后这波操作相当给力，送对面一个团灭，涨一波我方士气。|主公这波非常秀，不仅成为队伍唯一幸存者，杀掉$(event_hero_name)打出团灭更是惊艳全场。|这波非常涨士气，送对面一个Ace，给对面一波绝望。|主公这波表现相当抢眼，在队伍危难之际站了出来，打败$(event_hero_name)拿下团灭，实在是强。|最后这波将$(event_hero_name)干掉，送对面一个团灭妥妥的。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/敌方团灭我方仅我存活/最后一个人是我杀的音频/12345" />
+                        <attribute NAME="match_uri" VALUE="a58dce9e6c784703ad382f283acfab9a"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 我血量很少 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我血量很少" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                    <attribute NAME="operator" VALUE="lt" />
+                    <attribute NAME="value" VALUE="10" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/敌方团灭我方仅我存活/我血量少/最后一个人是我杀的/12345" />
+                        <attribute NAME="match_uri" VALUE="1a680ee244c21adbda7a7f1431d80abc"/>
+                        <attribute NAME="score" VALUE="100" />
+                        <attribute NAME="interval" VALUE="100" />
+                        <attribute NAME="match_str" VALUE="真的好险，还是主公这边要强一点嘛|噢哟，还是主公站到了最后|这下足够惊险，队友全部阵亡，主公还在残血之下打出一波Ace，完美逆袭。|这波真的是风险与回报并存，残血之下拿下Ace，不给对面任何节奏。|主公这下相当给力，凭借一己之力主导局势，这个Ace拿得相当惊险。|这波团战足够刺激，残血之下收获Ace，主公您就是队伍焦点般的存在。|这波Ace足够刺激，我方果然是天时地利人和啊。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 下一步指示 -->
+          <!-- 宏观策略推塔 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="宏观策略推敌方" />
+            <attribute NAME="element" VALUE="team_strategy_macro_taget" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="敌方" />
+            <!-- 某一路 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="某一路" />
+              <attribute NAME="element" VALUE="team_strategy_macro_taget" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="上|中|下" />
+              <attribute NAME="set_match_to_element" VALUE="match_value" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-指导/敌方团灭我方就剩我/推塔/12345" />
+                  <attribute NAME="match_uri" VALUE="0db99b2e7d2779bb0aaecff1aec9aae7"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="100" />
+                  <attribute NAME="match_str" VALUE="敌方全灭，快带一波$(match_value)路兵线|一个人的峡谷，此刻最适合推$(match_value)了|精彩的一波团灭，现在可以带着$(match_value)路兵线去推塔。|敌方五人都已阵亡，现在是推$(match_value)塔的好时机。|对面的人全阵亡了，主公可以去把对面$(match_value)塔破了。|一波精彩的Ace，趁着敌方还没复活去把$(match_value)塔推了。|现在节奏来了，带着$(match_value)路兵线速速推塔吧。" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

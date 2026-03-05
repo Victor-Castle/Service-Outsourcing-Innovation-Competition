@@ -1,0 +1,487 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 丝血逃生 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="丝血逃生" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="38" />
+      <!-- 血量大于0 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="血量大于0" />
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+        <attribute NAME="operator" VALUE="gt" />
+        <attribute NAME="value" VALUE="1" />
+        <attribute NAME="set_element" VALUE="song_just_runaway_10"/>
+        <attribute NAME="set_value" VALUE="1"/>
+        <attribute NAME="set_element_timeout" VALUE="10000"/>
+        <!-- 周围没有敌人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="周围没有敌人" />
+          <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="0" />
+          <attribute NAME="set_element" VALUE="song_taosheng_cnt" />
+          <attribute NAME="set_value" VALUE="$(node_static_count)" />
+          <!-- 闪现刚进cd -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我带的闪现" />
+            <attribute NAME="element" VALUE="hero_summoner_id" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="80115" />
+            <!-- 刚进冷却 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="刚进冷却" />
+              <attribute NAME="element" VALUE="hero_summoner_cd" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="95000" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/逃生/闪现刚进cd/12345" />
+                  <attribute NAME="match_uri" VALUE="f2335d53e3fe11bef97109902801cfa0"/>
+                  <attribute NAME="score" VALUE="50" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="闪现用得好，敌人急得直跳脚。|闪现拉开，常规操作，问题不大。|关键时刻还是闪现靠得住|闪现破解必死之局，主公还是稳|这个闪现来的恰到好处，给主公一次秀的机会|这个闪现价值千金，没白带|闪现逃生，敌人只能气急败坏干瞪眼" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/逃生/闪现刚进cd/12345" />
+                  <attribute NAME="match_uri" VALUE="d9c0fb5b95bfee9f2b6d860386640385"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="闪现逃生，敌人只能气急败坏干瞪眼" />
+                  <attribute NAME="audio" VALUE="C13" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="audio_play" VALUE="before:4.0" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频2/鼓励/逃生/闪现刚进cd/12345" />
+                  <attribute NAME="match_uri" VALUE="dd6e5f18dfdbff4384d04094acec69ac"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="这波走位真的是，beautiful" />
+                  <attribute NAME="audio" VALUE="A39" />
+                  <attribute NAME="audio_play" VALUE="running" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 治疗刚进cd -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我带的治疗" />
+            <attribute NAME="element" VALUE="hero_summoner_id" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="80102" />
+            <!-- 刚进冷却 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="刚进冷却" />
+              <attribute NAME="element" VALUE="hero_summoner_cd" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="100000" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/逃生/治疗刚进cd/12345" />
+                  <attribute NAME="match_uri" VALUE="da2eb7d332c2b458d1d62b76df8305fe"/>
+                  <attribute NAME="score" VALUE="50" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.2" />
+                  <attribute NAME="match_str" VALUE="敌人有点凶，奶完自己一口赶紧跑|这一口治疗很关键。|治疗终于显现出它的用处了|关键时刻用治疗，加快移速拼命逃|一口奶，直接把主公从死亡边缘拉回来|这个治疗出其不意，助主公安全撤退|敌人自信可以带走主公，可惜主公技高一筹，掏出治疗，一口奶了回来" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/逃生/治疗刚进cd音频/12345" />
+                  <attribute NAME="match_uri" VALUE="a962bbb6ac3c74b5f3583bd7f74b4b48"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.2" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 刚杀完人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚杀完人" />
+            <attribute NAME="element" VALUE="song_just_kill_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/刚杀完人的逃生/12345" />
+                <attribute NAME="match_uri" VALUE="1948f329a2e61a1ac85b4d496e928d0d"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="惊险极限人头拿，从容遁走早回家。|哦哟，不简单，拿完人头，连退走都性感。|主公这波拿下人头，极限逃亡，刺激|拿完人头就跑，对面只能干着急，看着主公残血越走越远|主公极限拿人头，拿完就溜，确认过眼神，是他们追不上的人|主公真是大心脏，极限杀人，极限逃生，个个都是惊险戏码|极限杀人加逃生，主公这波上演了年度最惊险大戏" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/刚杀完人的逃生音频/12345" />
+                <attribute NAME="match_uri" VALUE="a4f826674d35376c0866b24f62b44b90"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="" />
+              </node>
+            </node>
+          </node>
+          <!-- 刚拿完龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚拿完龙" />
+            <attribute NAME="element" VALUE="song_just_kill_dragon_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/刚拿完龙逃生/12345" />
+                <attribute NAME="match_uri" VALUE="bcc78e3453604f9841110f1ff01b30ec"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="心惊胆战把龙打，安安全全优势拿。|龙拿了就跑，赚到就好。|拿了龙又跑掉了，这波赚翻了|龙和命都是主公的，对面想都不要想|对面白跑一趟，龙和人都没留下，虽然心疼，但是忍不住想笑|主公幸不辱命，成功拿龙并逃生，这波很涨队友信心|主公这波拿龙逃生，很大几率扰乱敌方的心态和节奏，一举多得" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/刚拿完龙逃生音频/12345" />
+                <attribute NAME="match_uri" VALUE="63c2c997f2c08c7a3a744f01c6ab8dd3"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="" />
+              </node>
+            </node>
+          </node>
+          <!-- 经济领先 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="经济领先" />
+            <attribute NAME="element" VALUE="team_economic" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+            <attribute NAME="value" VALUE="3000" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/我们经济领先/12345" />
+                <attribute NAME="match_uri" VALUE="e2dcc773839a37d6953e3e538e96d155"/>
+                <attribute NAME="score" VALUE="60" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="经济的优势，加上极限的操作，对面注定一无所获|对面想杀主公搬回劣势，但主公的极限操作好像让他们有点丧失理智。|抓不死，抓不死，血少对面也抓不死我的主公|主公的逃生手段还是一流，对面完全追不上|主公身携巨款，对面想抓主公，但是他们算错了，主公的逃生技术可不一般|经济领先谁都能做到，可主公这波丝血逃生可不是一般人能做到的了|我们的经济本就领先，这波对面想抓主公却被主公天秀逃走，怕是心态要炸了|经济领先可不是平白捡来的，主公这波优秀逃生表演已经说明一切" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/我们经济领先音频/12345" />
+                <attribute NAME="match_uri" VALUE="5619a8770fdde2900a4e5af6f8eb0c67"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="" />
+              </node>
+            </node>
+          </node>
+          <!-- 一次都没死 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="一次都没死" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_death" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/我一次都没死/12345" />
+                <attribute NAME="match_uri" VALUE="abd405cd04296e2e83aa42bfdf5067f0"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="难怪现在一次都没死，看主公的骚操作我早该预知。|到现在一直都没死，险中求生那都是常规操作。|成功逃脱，0死亡记录还没被打破|主公这局还没有阵亡，看到这波丝血逃生，我就懂了，这般操作谁能杀死主公？|主公还是劝一下对面不要有杀主公的想法了，不可能做到的|想破主公的不死金身，对面怕是想多了|主公这局一次未死，逃生秀屡屡上演，想要抓死主公，除非能一起来六个人，当然，这种情况是不可能的|主公的逃生技术真是一流，让对手望尘莫及，难怪到现在一次没死" />
+              </node>
+            </node>
+          </node>
+          <!-- 我发育最好 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我发育最好" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+            <attribute NAME="operator" VALUE="lte" />
+            <attribute NAME="value" VALUE="2" />
+            <!-- 人头最多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人头最多" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill_level" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="2" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/我人头多发育好/12345" />
+                  <attribute NAME="match_uri" VALUE="991463316e03ef5f857c8228b5a54db8"/>
+                  <attribute NAME="score" VALUE="50" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.2" />
+                  <attribute NAME="match_str" VALUE="进，把敌人秒，退，能丝血逃，本场主公最闪耀。|退得从容，进得果断，再一次安然退走。|主公发育这么好，想要逃岂是对面这些喽啰能追上的？|主公用这波丝血逃生证明，发育好，是要自己争取来的|对面深知主公发育好，想抓一波主公，可惜主公秀了他们一脸|主公发育这么好，那钱可不是大风刮来的，对面想动主公，还是要看看自己有没有那个本事了|拿人头，秀逃生，全场的目光都聚集在主公身上了" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 通用 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/通用/12345" />
+              <attribute NAME="match_uri" VALUE="dd7e2947bf250a2290d134ece8a72ae6"/>
+              <attribute NAME="score" VALUE="50" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="tts_speed" VALUE="1.2" />
+              <attribute NAME="match_str" VALUE="丝血逃生，我猜你内心毫无波动，甚至还有一丝想笑|这次顺利溜掉，情况不算太糟|这都跑得掉，俗话说智勇双全，说的就是主公你吧|诶，主公你这波走位很有灵性|对面想杀我主公？不可能的，这辈子都不可能杀我主公的|就喜欢这样的丝血逃生，简简单单的小幸福|我就是喜欢看对面看不惯主公，又干不掉主公的样子|主公这波战略性撤退很棒|天哪，主公连跑都跑得这么帅|任凭他们狂追乱打，主公自云淡风轻|兄弟，做人留一线，日后好相见|主公这都跑得掉，穿的是滑板鞋吧，溜的真潇洒" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="音频难度12345"/>
+            <attribute NAME="element" VALUE="user_diffcult_level"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-音频/鼓励/逃生/我逃生/通用/12345" />
+              <attribute NAME="match_uri" VALUE="08ce0277fe74cef1b459df873c63ea4d"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="match_str" VALUE="天哪，主公连跑都跑得这么帅" />
+              <attribute NAME="audio" VALUE="C4" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="audio_play" VALUE="before:2" />
+            </node>
+          </node>
+          <!-- 多次逃生 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="3次逃生" />
+            <attribute NAME="element" VALUE="song_taosheng_cnt" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="3" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/3次逃生/12345" />
+                <attribute NAME="match_uri" VALUE="72b34cc81cafc04fd292aea4d174dc0f"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="3次逃生不得了，秀到对面都疯掉|3次丝血逃生，是给对面无声的嘲讽。|3次逃生，主公的逃命本事可不是偶然操作|对面头铁抓主公3次，可惜只是白白浪费时间|主公再一再二，甚至再三极限逃生，对面气的想摔手机|主公能3次逃出生天，这功夫常人可能要练几年，而主公却可轻易做到|又是一波精彩逃生，算上这次，主公已经3次天秀逃生了，就问问还有谁！|主公三次极限逃生，惊人走位秀得对面目瞪口呆|主公三次从死亡边缘回来，这么极限的操作，真是把对面心态都打崩了|主公在鬼门关前徘徊三次还未死，试问对面现在拿什么来击杀您？|主公已经三次死里逃生了，这生存能力堪比常青古树，让对面撼动不得啊|主公这三次绝地大逃亡，真是看得在下胆战心惊，看您都成功脱险对面想必很难受吧|主公成功从绝境中逃生三次，这等生存能力，在王者峡谷里都是数一数二的|主公个人丝血逃生秀，已上演三次，如此精彩的内容，在下只想给您疯狂点赞|绝境逃生三次，主公的生存能力真是杠杠的，对面想必都心急败坏了吧|主公已成功丝血逃亡三次，这对敌方而言，是一种无声的嘲讽|主公从死神手里逃出三次，生死由您主宰，敌方想击杀你简直是痴心妄想|三次丝血逃生，三姑六婆都来给您点赞。|三次绝境逃生，能进能退才是真正的强者。|三次大逃亡，对面根本拿您没办法。|这三次绝地大逃亡，次次都是惊心动魄。|主公三次大逃亡，都要把对面给整的摸不着头脑了。|三次极限逃生，就是不给对面轻易收下人头。|三次绝境大逃亡，只能说主公您命够硬。|逃跑是人的本能，但像主公这样，能三次脱离险境就需要一定的技术了。|三次极限逃生，请接受在下的膜拜。|逆境逃亡，这都第三次了，主公果然有点料。|逃生秀上演三次，对面想要抓死主公，难！|被您极限逃生三次，对面现在非常无奈|三次没能成功杀您，对面现在气炸了|没有实力，其他人还真不敢像主公这样玩三次大逃亡|这三次都是打不过就跑，确认过眼神，是敌人追不上的人|主公真是大心脏，上演了三次虎口逃生的惊险戏码|敌人三次没能成功击杀您，主公的逃生能力绝对是王者级别的|三次看着您远去的背影，敌人只能气急败坏干瞪眼|走位强无敌！主公戏耍敌人三次，简直秀翻天|主公的三次逃生真是惊险，您果然是了不起。|主公的人头不是说拿就拿的，您用三次极限逃生，给对面教育了一翻|在绝境中成功逃生三次，秀得对面直叹气，同时腰间盘，为何您如此突出|三次大逃生，足以证明主公拥有灵活过人的操作|这局已有三次成功逃出敌人的魔爪，主公有什么秘诀，教教我好嘛|您的走位犹如灵蛇出洞，三次极限逃生，真是秀出了天际|主公的逃跑技术一流，三次让对手无功而返，您实为我辈楷模|主公的保命能力已经达到了炉火纯青的程度，您那三次绝命逃生，就是最好的证明|主公有着教科书式的逃生技巧，三次从敌人手中溜走，将他们玩弄于鼓掌之中，秀！|这三次逃生都非常极限，看得小布都紧张起来了|不是人人都能够三次逃出生天，主公实力超凡|三次极限逃生，俊男靓女们都纷纷前来给您点赞。|上演三次极限逃生，对面气得直跺脚。|这三次丝血逃生，把对面给整得欲哭无泪。|古有刘备三顾茅庐，今有主公三次丝血逃生。|三次脱离险境，弄得对面毫无脾气。|三次绝境大逃亡，您就是王者峡谷的宠儿。|这三次逆境逃生，就是给对面实打实的嘲讽。|丝血逃跑就是这么皮，对面就算抓破头皮也拿您没办法。|三次极限逃亡，看得在下心惊胆跳，主公的操作果然细腻。|第三次虎口脱险，小布今天见识到了什么叫做三十六计，走为上计。" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="音频1难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-音频/鼓励/逃生/我逃生/3次逃生/12345" />
+                <attribute NAME="match_uri" VALUE="b9d4f62340d7067d0230889f9971c4f2"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="主公这都跑得掉，穿的是滑板鞋吧，溜的真潇洒" />
+                <attribute NAME="audio" VALUE="A47" />
+                <attribute NAME="audio_play" VALUE="running" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="音频2难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-音频2/鼓励/逃生/我逃生/3次逃生/12345" />
+                <attribute NAME="match_uri" VALUE="2b68ca3ce8370c591ef71f4adc76b539"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE="逃生秀上演三次，对面想要抓死主公，难" />
+                <attribute NAME="audio" VALUE="C14" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="audio_play" VALUE="before:1.5" />
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="5次逃生" />
+            <attribute NAME="element" VALUE="song_taosheng_cnt" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/5次逃生/12345" />
+                <attribute NAME="match_uri" VALUE="ddf946c206e8a5aadcb3087ea78a02bd"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="60" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="主公极限的操作就像吃了炫迈，根本停不下来|每次操作都极限，好运时常在身边。|每一次都能虎口脱险，对面已经泪流满面。|这局的操作简直就是在危险的边缘试探，在极限的情况下秀翻。|对面的人铁了心要抓死主公，可惜来了五次无功而返，都被主公秀回老家|主公已经5次展示出了自己极限逃生的操作，请收下小布的膝盖|对面的人来了5次抓主公，可惜只能被当成个人秀的背景板|主公到现在上演了5次逃生大秀，小布帮别人问一问，主公考虑收徒么？|主公拥有一颗常人不能比的大心脏，5次的极限逃生，小布的心都跳到嗓子眼儿了|主公已经五次死里逃生了，真是让对面头皮发麻|算上这次，主公大逃生的次数达到五次，对面真是拿你无可奈何|主公第五次极限逃生，真是刺激，能这么极限操作的也就只有您了吧？|主公已经五次极限逃生，看得在下惊心动魄，如此极限的操作在下就想问问还有谁！|主公第五次逃生成功，在下没想到您不仅游戏实力强大，就连生存能力也是王者水平|主公第五次大逃生，KDA直指天际，让对面无计可施啊|主公已经五次从绝境中逃生，这灵活的走位简直要让对面崩溃了|主公五次极限逃生，别说了，在下已经听到了敌方的哭泣声|主公已上演了五次大逃生，对面想击杀您难于上青天|加上这次，主公已成功五次虎口脱险，对面的心态直接崩了|主公走位天秀，五次从敌方手中逃生，真是够硬|一局上演五次极限逃生，主公果然是运气与实力并存。|单局上演五次极限逃生，在下的小心脏都快承受不住了。|一共五次虎口脱险，在下佩服得五体投地。|五次绝地大逃亡，主公您的极限操作让对面头皮发麻。|这局五次虎口脱险，在下就喜欢看这种丝血逃亡的惊险场面。|主公已经五次在绝境中逃生了，此刻对面仅剩无奈。|单局五次极限逃生，每一次都是如此的惊心动魄。|论虎口逃生的能力，要说主公排第二，没人敢说他第一，这五次绝境逃亡是实打实的秀。|主公这个操作是真滴秀，五次大逃亡，在下次次都看得胆颤心惊。|任凭对面攻势多猛烈，主公依旧能够虎口脱险，这几次大逃亡是真的强。|主公这局已经五次虎口逃生了，敌人想必是非常无奈|主公用五次极限逃生告诉对面，您的尊严神圣不可侵犯|大难不死必有后福，经历了五次大逃亡，胜利就在眼前！|主公的逃生技术一流，让对手望尘莫及|打不过就跑，反正对面也追不上，真刺激！|五次追击都让您成功逃生，对面估计已经气死了|主公靠着灵活的走位，就是不让对面杀，玩得敌人团团转|被您逃了五次，对面表示很头疼|主公用王者级别的走位耍得敌人昏头转向，上演了五次大逃生|五次极限逃生，太帅了|五次化险为夷，为主公的操作点个赞|主公经历了五次死里逃生，这生存能力一定是王者级别的|成功在敌人的手中逃脱五次，这个成就无人能及|在五次绝境中您都存活了下来，精神可嘉！|被您在手中逃生了五次，对面心态已崩|太刺激了，五次大逃亡，小布的心都要跳出来了|主公的命实在是太硬了，敌人五次都没能将您成功击杀，您就是天之骄子|主公五次戏耍敌人，看得队友乐开花|五次追您不成功，对面已经跪了|主公拥有高水平的逃生能力，五次从虎口脱险，小布为您疯狂打call|单局五次虎口脱险，您不仅躲得了初一，还躲得了十五。|对于在下而言，最刺激的事，莫过于看主公多次丝血逃生。|单局上演五次虎口脱险，对面拿您毫无办法，敌人心态已经接近崩溃了。|五次绝地大逃生，主公逃出了属于您的一片天。|这都第五次绝处逢生了，只能说主公的操作已经出神入化了。|单局五次逆境逃亡，主公的操作和意识，已经整得敌方毫无脾气。|五次逆天般的虎口脱险，对面已经无计可施，束手无策了。|欣赏主公这五次极限逃生，比看宫斗剧还要精彩。|在下都想把主公这五次绝地大逃亡拍成电影，冲击奥斯卡小金人了。|单局五次虎口脱险，这是要奔着吉尼斯纪录去呀。" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/逃生/我逃生/5次逃生音频/12345" />
+                <attribute NAME="match_uri" VALUE="82b796280c20cc19929cd37822b7a9c8"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- 5秒未战斗 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="僵持" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="32" />
+      <!-- 血量大于0 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="血量少" />
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+        <attribute NAME="operator" VALUE="range" />
+        <attribute NAME="value" VALUE="1:15" />
+        <!-- 周围没有敌人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="周围没有敌人" />
+          <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="0" />
+          <!-- 刚杀完人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚杀完人" />
+            <attribute NAME="element" VALUE="song_just_kill_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/5秒没战斗/刚杀完人的逃生/12345" />
+                <attribute NAME="match_uri" VALUE="4187e959a4bb5bb9c1954b6791df09a4"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="极限的血量，击杀果然够刺激|主公这是在生死边缘来回的试探啊，还好主公操作秀，杀完人还能极限逃生|杀了人还跑了，对面只能看着主公提着人头一路而去，主公真是杀人诛心|没有两把刷子，其他人还真不敢像主公这样玩极限杀人逃生的戏码|有时候秒杀是种享受，像主公这样，极限杀人逃生更刺激，仿佛充满挑战|主公一直在秀人的路上前行，这波杀完人极限逃生，又给主公添了个素材" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-音频/鼓励/丝血逃生/我逃生/刚杀完人/12345" />
+                <attribute NAME="match_uri" VALUE="bafe119df5d73865374332450b9a61ba"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="主公装完逼就跑，刺不刺激，好不好玩" />
+                <attribute NAME="audio" VALUE="A34" />
+                <attribute NAME="audio_play" VALUE="running" />
+              </node>
+            </node>
+          </node>
+          <!-- 刚拿完龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚拿完龙" />
+            <attribute NAME="element" VALUE="song_just_kill_dragon_10" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/5秒没战斗/刚拿完龙逃生/12345" />
+                <attribute NAME="match_uri" VALUE="a282317717856402f50cc9624fd0bcad"/>
+                <attribute NAME="score" VALUE="50" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="tts_speed" VALUE="1.2" />
+                <attribute NAME="match_str" VALUE="心惊胆战把龙打，安安全全，优势拿。|还别说，龙，拍人还是挺疼的|主公一波灵性偷龙，残血离去，刺激|这是跟龙的一场心理博弈，主公还是技高一筹啊|主公连人都能秀，被说一条小小的龙了|主公连人带龙一起秀，真是不给其他人活路啊|别说，这条龙还挺顽强，反抗挺激烈，不过最后还是让主公收了" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

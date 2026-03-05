@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 越塔杀:ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="越塔杀" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="35" />
+      <!-- 我完成越塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我们这边越塔死的对面的" />
+        <attribute NAME="element" VALUE="event_camp" />
+        <attribute NAME="operator" VALUE="neq" />
+        <attribute NAME="compare_element" VALUE="hero_camp" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我杀的人" />
+          <attribute NAME="element" VALUE="event_kill_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我杀的人难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/击杀/我越塔杀/12345" />
+              <attribute NAME="match_uri" VALUE="2eeaa4b302301db904cad5df9dcf5d51"/>
+              <attribute NAME="score" VALUE="40" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="越塔都要击杀$(event_hero_name)，太帅了|主公太强了，防御塔都挡不住您收下$(event_hero_name)人头|确认过眼神，$(event_hero_name)是主公要越塔击杀的人" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="音频难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-音频/鼓励/击杀/我越塔杀/12345" />
+              <attribute NAME="match_uri" VALUE="7a5736c36102df20c846860c82d22f58"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="match_str" VALUE="主公太强了，防御塔都挡不住您收下$(event_hero_name)人头" />
+              <attribute NAME="audio" VALUE="A11" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="audio_play" VALUE="running:-1" />
+            </node>
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我杀的人计数" />
+          <attribute NAME="element" VALUE="event_kill_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <attribute NAME="statistic_operator" VALUE="eq" />
+          <attribute NAME="statistic_value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我多次越塔杀难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/击杀/我多次越塔杀/12345" />
+              <attribute NAME="match_uri" VALUE="180ab0b8e3b74f192365bb845af58506"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="主公暴走了，越塔击杀各种秀|主公多次越塔收割人头，搞得对面防御塔多没面子啊|已经3个越塔杀了，塔能挡住主公吗？这辈子都不可能的|主公这越塔击杀能力真的强，不服不行|厉害，在主公眼里，防御塔就像摆设|优秀，防御塔也挡不住主公收割人头的脚步|主公真的秀，连对面防御塔一起秀|主公的威势，区区防御塔是抵不住的|又一次越塔击杀，对面的人都不敢出泉水了|主公每一次越塔杀都是在一次一次击破对面的心理防线，大写的服" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="zhiqiang音频我多次越塔杀难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/击杀/我多次越塔杀音频/12345" />
+              <attribute NAME="match_uri" VALUE="49f609c29f40d1319c6d1ca17a6583db"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我被越塔杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我们这边死对面越塔" />
+        <attribute NAME="element" VALUE="event_camp" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="compare_element" VALUE="hero_camp" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我被杀了" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我被越塔杀难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-安抚/击杀/我被越塔杀/12345" />
+              <attribute NAME="match_uri" VALUE="251e0e172d0d083347542beac67e8c01"/>
+              <attribute NAME="score" VALUE="40" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="有点离谱了，越塔都要把主公送回泉水|对面$(event_kill_hero_name)这是要上天啊，防御塔在这都管不了他|主公不要气，下次遇见再反击$(event_kill_hero_name)一波|主公这波先放过$(event_kill_hero_name)，下波打出反击|先让$(event_kill_hero_name)得意一会儿，等会儿主公再反击他一波|主公莫气，先发育去吧|$(event_kill_hero_name)一点也不给防御塔面子，下次反击他一波|越塔也要击杀主公，看来主公还是很重要的|太过分了，等下要$(event_kill_hero_name)也感受下被越塔击杀的滋味|主公不要急，打不过又跑不过，可咱也有队友呀，找机会打反击" />
+            </node>
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我被多次越塔杀" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <attribute NAME="statistic_operator" VALUE="eq" />
+          <attribute NAME="statistic_value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我被多次越塔杀难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-击杀/我的击杀/常规击杀/我被多次越塔杀/12345" />
+              <attribute NAME="match_uri" VALUE="f6239bfca39bac4a620a259f4bbc0870"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="感觉被满世界针对，连防御塔都护不住了|对面看到主公，眼里根本就没有防御塔存在了，哭|人的魅力大，对面越塔都要杀，而且还不止一次|对面过分了，多次越塔击杀，等下反击他们|不用灰心，慢慢找回自己的状态|主公莫慌，下次叫上队友反击一波|尽管主公被越塔千百遍，但我相信只要我方塔在，翻盘是有机会的|主公多和队友抱团走，注意敌方位置，不要和敌人硬碰硬|主公要坚强，全力打出反击" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="zhiqiang音频我被多次越塔杀难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-击杀/我的击杀/常规击杀/我被多次越塔杀音频/12345" />
+              <attribute NAME="match_uri" VALUE="9b2329a35b03cd781476b82acd4e3978"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

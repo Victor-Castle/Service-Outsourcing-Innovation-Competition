@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 经济有反转 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="经济有反转" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="41" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="多次反转" />
+        <attribute NAME="statistic_operator" VALUE="eq" />
+        <attribute NAME="statistic_value" VALUE="4" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="多次反转难度12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="多次反转" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-统计/经济出现反转/多次反转/12345" />
+              <attribute NAME="match_uri" VALUE="57616541268f07b9e3c3a1159f2ca978"/>
+              <attribute NAME="score" VALUE="50" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="match_str" VALUE="4次经济反转，仍就胜负难断，再来！小布陪主公再战|这局出现$(statistic_value)次经济反转，到现在胜负难料，不得大意|目前为止，双方有来有回，经济有$(statistic_value)次反转，真是精彩|到现在，双方出现了$(statistic_value)次经济反超，对手不弱，主公千万不要大意|双方的经济一直在纠缠，出现$(statistic_value)次经济反超，最后的胜者现在还观察不出来|双方的经济咬得很紧，出现$(statistic_value)次反超，这局有戏看了" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 我方赶超 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方经济赶超" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方反超难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方反超" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-统计/经济出现反转/我方反超/12345" />
+                <attribute NAME="match_uri" VALUE="7b01027d3d815139e6db036b5d851e7d"/>
+                <attribute NAME="score" VALUE="40" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="match_str" VALUE="经济已经从落后反超，风水轮流转，顺风在咱家|现在我们家的经济已经反超了啊，但主公不可掉以轻心，仍需谨慎作战|经济实现反超，咱们可以翻身把歌唱啦|好消息，我们的经济实现反超了，可以计划搞事情了|经济反超了，找机会支配对面一波|现在我们的经济反超了，但不要大意，保持好经济优势" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 敌方赶超 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方经济赶超" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方反超难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方反超" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-统计/经济出现反转/敌方反超/12345" />
+                <attribute NAME="match_uri" VALUE="3e6e25ec5bd7fe98bdf31b564107b375"/>
+                <attribute NAME="score" VALUE="40" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="match_str" VALUE="有句话小布不知当讲不当讲，此时对面已经经济反超了，现在落后的是咱们|敌方的经济反超我们了，主公不要轻易接团|我方的经济被反超，尽量避战，找机会发育|对面的经济反超了，我们不要接团，除非我方人数大优|不好的消息，我们的经济被反超，不过不要紧，先发育|敌方经济已经反超，不要浪，稳住发育" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

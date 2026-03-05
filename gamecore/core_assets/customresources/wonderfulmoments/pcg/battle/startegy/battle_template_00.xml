@@ -1,0 +1,734 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据"/>
+    <attribute NAME="sub_cond_mutex" VALUE="0"/>
+    <!-- 参数定义 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="参数定义"/>
+      <!-- 我刚刚杀人 song_just_kill -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我刚刚杀人 song_just_kill"/>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="有英雄死亡" />
+          <attribute NAME="element" VALUE="event" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="5" />
+          <!-- 有人死亡－敌方阵营 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方阵营死亡" />
+            <attribute NAME="element" VALUE="event_camp" />
+            <attribute NAME="operator" VALUE="neq" />
+            <attribute NAME="compare_element" VALUE="hero_camp" />
+            <!-- 我的单次杀人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我杀的人" />
+              <attribute NAME="element" VALUE="event_kill_hero_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="hero_name" />
+              <!-- 10秒刚杀人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="10秒刚杀人"/>
+                <attribute NAME="set_element" VALUE="song_just_kill_10"/>
+                <attribute NAME="set_value" VALUE="1"/>
+                <attribute NAME="set_element_timeout" VALUE="20000"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我刚拿到龙 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我刚拿到龙"/>
+        <attribute NAME="element" VALUE="event"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="4"/>
+        <!-- 我方击杀 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方击杀"/>
+          <attribute NAME="element" VALUE="event_camp"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="compare_element" VALUE="hero_camp"/>
+          <!-- 我拿的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我拿的"/>
+            <attribute NAME="element" VALUE="event_hero_name"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="compare_element" VALUE="hero_name"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="10秒刚拿龙"/>
+              <attribute NAME="set_element" VALUE="song_just_kill_dragon_10"/>
+              <attribute NAME="set_value" VALUE="1"/>
+              <attribute NAME="set_element_timeout" VALUE="20000"/>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 刚推掉塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="刚推掉塔"/>
+        <!-- 推塔 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="推塔"/>
+          <attribute NAME="element" VALUE="event"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="value" VALUE="23"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔为敌方塔"/>
+            <attribute NAME="element" VALUE="event_camp"/>
+            <attribute NAME="compare_element" VALUE="hero_camp"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <!-- 1塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="1塔"/>
+              <attribute NAME="element" VALUE="tower_no"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="value" VALUE="1"/>
+              <!-- 上路 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="上路"/>
+                <attribute NAME="element" VALUE="tower_fenlu"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="上"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="10秒刚推上1塔"/>
+                  <attribute NAME="set_element" VALUE="song_just_destroy_up1_tower_10"/>
+                  <attribute NAME="set_value" VALUE="1"/>
+                  <attribute NAME="set_element_timeout" VALUE="20000"/>
+                </node>
+              </node>
+              <!-- 中路 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="中路"/>
+                <attribute NAME="element" VALUE="tower_fenlu"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="中"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="10秒刚推中1塔"/>
+                  <attribute NAME="set_element" VALUE="song_just_destroy_mid1_tower_10"/>
+                  <attribute NAME="set_value" VALUE="1"/>
+                  <attribute NAME="set_element_timeout" VALUE="20000"/>
+                </node>
+              </node>
+              <!-- 中路 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="下路"/>
+                <attribute NAME="element" VALUE="tower_fenlu"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="下"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="10秒刚推下1塔"/>
+                  <attribute NAME="set_element" VALUE="song_just_destroy_down1_tower_10"/>
+                  <attribute NAME="set_value" VALUE="1"/>
+                  <attribute NAME="set_element_timeout" VALUE="20000"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我是否超神过 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我是否多杀超神过"/>
+        <attribute NAME="element" VALUE="event"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="9"/>
+        <!-- 是我们阵营的 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="是我们阵营的"/>
+          <attribute NAME="element" VALUE="event_camp"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="compare_element" VALUE="hero_camp"/>
+          <!-- 是我的事件 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="是我的事件"/>
+            <attribute NAME="element" VALUE="event_hero_name"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="compare_element" VALUE="hero_name"/>
+            <!-- 确定是超神 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="确定是超神"/>
+              <attribute NAME="element" VALUE="event_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="超神"/>
+              <attribute NAME="set_element" VALUE="song_my_chaoshen"/>
+              <attribute NAME="set_value" VALUE="1"/>
+            </node>
+            <!-- 确定是五杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="确定是五杀"/>
+              <attribute NAME="element" VALUE="event_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="五"/>
+              <attribute NAME="set_element" VALUE="song_my_5kill"/>
+              <attribute NAME="set_value" VALUE="1"/>
+            </node>
+            <!-- 确定是四杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="确定是四杀"/>
+              <attribute NAME="element" VALUE="event_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="四"/>
+              <attribute NAME="set_element" VALUE="song_my_4kill"/>
+              <attribute NAME="set_value" VALUE="1"/>
+            </node>
+            <!-- 确定是三杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="确定是三杀"/>
+              <attribute NAME="element" VALUE="event_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="三"/>
+              <attribute NAME="set_element" VALUE="song_my_3kill"/>
+              <attribute NAME="set_value" VALUE="1"/>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 最高击杀初始化 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="最高击杀初始化"/>
+        <attribute NAME="set_element" VALUE="song_most_kill"/>
+        <attribute NAME="set_value" VALUE="!"/>
+      </node>
+      <!-- 三杀复制 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="三杀赋值"/>
+        <attribute NAME="element" VALUE="song_my_3kill"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <attribute NAME="set_element" VALUE="song_most_kill"/>
+        <attribute NAME="set_value" VALUE="三"/>
+      </node>
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="四杀赋值"/>
+        <attribute NAME="element" VALUE="song_my_4kill"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <attribute NAME="set_element" VALUE="song_most_kill"/>
+        <attribute NAME="set_value" VALUE="四"/>
+      </node>
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="五杀赋值"/>
+        <attribute NAME="element" VALUE="song_my_5kill"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <attribute NAME="set_element" VALUE="song_most_kill"/>
+        <attribute NAME="set_value" VALUE="五"/>
+      </node>
+      <!-- 我方拿龙计数 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我方拿暴君计数"/>
+        <attribute NAME="element" VALUE="event"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="4"/>
+        <!-- 拿的是暴君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="拿的是暴君"/>
+          <attribute NAME="element" VALUE="event_name"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="value" VALUE="暴君"/>
+          <!-- 我方拿龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方拿暴君"/>
+            <attribute NAME="element" VALUE="event_camp"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="compare_element" VALUE="hero_camp"/>
+            <attribute NAME="set_element" VALUE="song_get_dragon_cnt"/>
+            <attribute NAME="set_value" VALUE="$(node_static_count)"/>
+          </node>
+
+          <!-- 敌方拿暴君 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方拿暴君"/>
+            <attribute NAME="element" VALUE="event_camp"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="compare_element" VALUE="hero_camp"/>
+            <attribute NAME="set_element" VALUE="song_opponent_get_dragon_cnt"/>
+            <attribute NAME="set_value" VALUE="$(node_static_count)"/>
+          </node>
+        </node>
+      </node>
+      <!-- 埋点事件-我方拿龙-->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="龙被击杀" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="4" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方拿的" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="set_element" VALUE="song_dragon_just_killed_by_us" />
+          <attribute NAME="set_value" VALUE="$(event_name)" />
+          <attribute NAME="set_element_timeout" VALUE="10000" />
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="还是我方拿龙"/>
+          <attribute NAME="element" VALUE="event_camp"/>
+          <attribute NAME="operator" VALUE="eq"/>
+          <attribute NAME="compare_element" VALUE="hero_camp"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我拿龙"/>
+            <attribute NAME="element" VALUE="event_hero_name"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="compare_element" VALUE="hero_name"/>
+            <attribute NAME="set_element" VALUE="song_my_get_dragon_cnt"/>
+            <attribute NAME="set_value" VALUE="$(node_static_count)"/>
+          </node>
+        </node>
+      </node>
+      <!-- 埋点事件-经济反超 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="经济发生反转" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="41" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方经济反超" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="set_element" VALUE="song_economic_just_reversed_by_us" />
+          <attribute NAME="set_value" VALUE="1"/>
+          <attribute NAME="set_element_timeout" VALUE="10000" />
+        </node>
+      </node>
+      <!-- 经济曾落后500以上 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="经济曾落后500以上"/>
+        <attribute NAME="element" VALUE="team_economic"/>
+        <attribute NAME="operator" VALUE="lt"/>
+        <attribute NAME="compare_element" VALUE="opponent_team_economic"/>
+        <attribute NAME="value" VALUE="500"/>
+        <attribute NAME="set_element" VALUE="song_economic_disadv_500"/>
+        <attribute NAME="set_value" VALUE="1"/>
+        <attribute NAME="set_element_timeout" VALUE="10000" />
+      </node>
+      <!-- 埋点事件-推塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="塔被摧毁" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="23" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方塔被摧毁" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="set_element" VALUE="song_tower_juest_destroy_by_us" />
+          <attribute NAME="set_value" VALUE="1"/>
+          <attribute NAME="set_element_timeout" VALUE="10000" />
+        </node>
+      </node>
+      <!-- 埋点事件-我之前还没红 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我之前还没红" />
+        <attribute NAME="element" VALUE="hero_has_red_buff" />
+        <attribute NAME="operator" VALUE="neq" />
+        <attribute NAME="value" VALUE="1" />
+        <attribute NAME="set_element" VALUE="song_just_has_no_red" />
+        <attribute NAME="set_value" VALUE="1"/>
+        <attribute NAME="set_element_timeout" VALUE="10000" />
+      </node>
+      <!-- 埋点事件-我之前还没蓝 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我之前还没蓝" />
+        <attribute NAME="element" VALUE="hero_has_blue_buff" />
+        <attribute NAME="operator" VALUE="neq" />
+        <attribute NAME="value" VALUE="1" />
+        <attribute NAME="set_element" VALUE="song_just_has_no_blue" />
+        <attribute NAME="set_value" VALUE="1"/>
+        <attribute NAME="set_element_timeout" VALUE="10000" />
+      </node>
+      <!-- 我刚刚拿了多杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我刚刚拿了多杀"/>
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="9" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方阵营" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <!-- 我是玩家本人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家本人" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <!-- 我超神 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我二三四五杀" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="二|三|四|五" />
+              <attribute NAME="set_element" VALUE="song_just_multi_kill" />
+              <attribute NAME="set_value" VALUE="1"/>
+              <attribute NAME="set_element_timeout" VALUE="10000" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 队友刚刚拿了多杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="队友刚刚拿了多杀"/>
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="9" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方阵营" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <!-- 我是玩家本人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="队友" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="neq" />
+            <!-- 我超神 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我二三四五杀" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="二|三|四|五" />
+              <attribute NAME="set_element" VALUE="song_teamates_just_multi_kill" />
+              <attribute NAME="set_value" VALUE="$(event_hero_name)"/>
+              <attribute NAME="set_element_timeout" VALUE="10000" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- 定义话术字段 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="定义话术字段"/>
+      <!-- 射手 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="射手"/>
+        <!-- 公孙离 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="公孙离"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="公孙离攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_gongsunli"/>
+            <attribute NAME="set_value" VALUE="公孙离二技能可以击落飞行物，使用得当可以挡掉不少技能。|公孙离手持纸伞时，技能可连续释放两次，在短时间内让敌人叠满4次印记，打出爆发伤害|阿离每次释放技能，下次普通攻击可叠加2个印记，通过不断的释放技能快速累积标记，即可打出爆炸伤害"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="公孙离克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_gongsunli"/>
+            <attribute NAME="set_value" VALUE="阿离虽然灵活，但也无法避免其脆弱怕控的本质。控住一套带走。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="公孙离加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_gongsunli"/>
+            <attribute NAME="set_value" VALUE="公孙离主加1技能用来输出和消耗敌人，2技用于自保和增加输出。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="公孙离连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_gongsunli"/>
+            <attribute NAME="set_value" VALUE="公孙离可以用1技能位移，2技能打出伤害，3技能击退敌人，最后再次释放1技能，普攻穿插输出的方式来打出一套连招"/>
+          </node>
+          <!-- 公孙离团战 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="公孙离团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_gongsunli"/>
+            <attribute NAME="set_value" VALUE="阿离是更加偏向收割型的射手，多利用阿离的灵活性进行拉扯，直接威胁敌方中后排"/>
+          </node>
+        </node>
+        <!-- 黄忠 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="黄忠"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="黄忠攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_huangzhong"/>
+            <attribute NAME="set_value" VALUE="黄忠4级后，等待装备成型，多与队友进行推进。拆迁才是玩黄忠的艺术。|黄总4级前战斗力较弱，需要发育|黄忠在进行对拼时可以利用二技能形成吸收伤害的护盾，利于生存和减速敌人。|黄忠在进行持续普攻输出时，被动会增加暴击和攻击力，能造成更多输出。|黄忠一定保证自己随时随地有两颗雷在场上，一颗在对面打野可能偶来gank的草里，一颗在自己脚下。|玩黄忠请记住：平A，走位，不随意架炮，推塔第一"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="黄忠克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_huangzhong"/>
+            <attribute NAME="set_value" VALUE="对拼时注意走位避免踩掉黄忠地雷|黄忠4级前多gank击杀他，延缓黄忠发育|尽量在黄忠大招架起不久时进行攻击"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="黄忠加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_huangzhong"/>
+            <attribute NAME="set_value" VALUE="黄忠一般主加1技能，提升自身伤害，进行输出"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="黄忠连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_huangzhong"/>
+            <attribute NAME="set_value" VALUE="黄忠连招可以先释放2技能减速敌人，接3技能进行远距离普攻输出，敌人逃走还能使用1技能追赶"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="黄忠团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_huangzhong"/>
+            <attribute NAME="set_value" VALUE="黄忠在团战时，尽量选择安全或有队友保护的输出位置，3技能虽然射程远输出高但是无法移动。|团战时，注意观察对手刺客走位和整体局势，见势不对赶紧取消大招跑路。"/>
+          </node>
+        </node>
+        <!-- 百里守约 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="百里守约"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="百里守约攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_bailishouyue"/>
+            <attribute NAME="set_value" VALUE="百里守约的普通攻击不会暴击，所以选择装备时，要更加偏向攻击力"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="百里守约克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_bailishouyue"/>
+            <attribute NAME="set_value" VALUE="百里守约瞄准需要准备时间，发现他瞄准可以快速突进到其身边组织他输出|百里守约的伪装状态，细心点还是能发现的，而且范围攻击可以打到伪装中的守约。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="百里守约加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_bailishouyue"/>
+            <attribute NAME="set_value" VALUE="百里守约主加2技能，利用狙击射程优势进行战斗"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="百里守约连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_bailishouyu"/>
+            <attribute NAME="set_value" VALUE=""/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="百里守约团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_bailishouyu"/>
+            <attribute NAME="set_value" VALUE="作为一个狙击手的，打团时尽量利用伪装状态找好输出位置再输出。"/>
+          </node>
+        </node>
+        <!-- 成吉思汗 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="成吉思汗"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="成吉思汗攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_chengjisihan"/>
+            <attribute NAME="set_value" VALUE="使用成吉思汗时，尽量利用草丛来提升自己的机动性和输出|成吉思汗的2技能放在狭窄的必经之路效果更佳"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="成吉思汗克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_chengjisihan"/>
+            <attribute NAME="set_value" VALUE="进入成吉思汗的陷阱第一时间走出来避免受到伤害|尽量避免在野区和草丛多的地方跟成吉思汗交战。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="成吉思汗加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_chengjisihan"/>
+            <attribute NAME="set_value" VALUE=""/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="成吉思汗连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_chengjisiha"/>
+            <attribute NAME="set_value" VALUE="成吉思汗普攻和3技能打出连续的伤害，2技能减速敌人后继续普攻和3技能组合输出"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="成吉思汗团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_chengjisiha"/>
+            <attribute NAME="set_value" VALUE=""/>
+          </node>
+        </node>
+        <!-- 虞姬 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="虞姬"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="虞姬攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_yuji"/>
+            <attribute NAME="set_value" VALUE="虞姬近期得到加强，满级大招使用后持续四秒攻速提升一倍，大招后记得要用普通攻击疯狂输出。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="虞姬克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_yuji"/>
+            <attribute NAME="set_value" VALUE="物理输出要在虞姬2技能释放后，技能效果结束后，再施放技能将其击杀|走位躲掉虞姬1技能的消耗，就不会有太大威胁。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="虞姬加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_yuji"/>
+            <attribute NAME="set_value" VALUE="虞姬主加1技能进行消耗，2技能进行自保"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="虞姬连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_yuji"/>
+            <attribute NAME="set_value" VALUE="虞姬连招通常是带被动的普通攻击起手，普攻打出伤害和减速后，用1技能消耗敌人，接3技能控制，打出伤害，开2技能，完成最后追击"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="虞姬团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_yuji"/>
+            <attribute NAME="set_value" VALUE="玩虞姬，团战先别急着上，先1技能消耗，最后再进场收割|团战时尽量留好2技能，来应对敌方刺客的切入。"/>
+          </node>
+        </node>
+        <!-- 李元芳 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="李元芳"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="李元芳攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_liyuanfang"/>
+            <attribute NAME="set_value" VALUE="一技能的印记可以对塔使用，这是李元芳推塔快的关键。|李元芳2技能释放时机可以免疫伤害，用好了可以用来躲避敌人的关键技能。|元芳是一位拥有灵活身手的持续输出型射手，战场中的元芳需要不断寻找机会对敌方造成高额的团队伤害"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="李元芳克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_liyuanfang"/>
+            <attribute NAME="set_value" VALUE="注意不要让李元芳一技能印记叠加，叠满爆炸的伤害很高|不要在草丛中埋伏李元芳，他的被动会发现你|要想稳妥击杀李元芳，等他二技能交完后再对他进行针对输出"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="李元芳加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_liyuanfang"/>
+            <attribute NAME="set_value" VALUE="元芳主加1技能，进行伤害输出，2技能用来位移"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="李元芳连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_liyuanfang"/>
+            <attribute NAME="set_value" VALUE="李元芳为了快速打出伤害，可以用1技能标记敌人，开3技能打出伤害并叠加1技能暗印，最后2技能追击"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="李元芳团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_liyuanfang"/>
+            <attribute NAME="set_value" VALUE=""/>
+          </node>
+        </node>
+        <!-- 后羿 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="后羿"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="后羿攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_houyi"/>
+            <attribute NAME="set_value" VALUE="在触发被动惩戒射击以后，再开启1技能可以让后羿的普攻输出达到最大化。|到达4级以后，时刻关注场上的变化，必要的时候利用大招支援队友。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="后羿克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_houyi"/>
+            <attribute NAME="set_value" VALUE="后羿缺少自保能力，可以找准时机，在没人保护的情况下将其击败"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="后羿加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_houyi"/>
+            <attribute NAME="set_value" VALUE="后羿主加2技能可以大幅度提升直接伤害，还可以缩短CD时间，在中期就可以频繁释放消耗敌人。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="后羿连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_houyi"/>
+            <attribute NAME="set_value" VALUE="后羿可以先3技能眩晕敌人，开2技能造成伤害，接1技能，最后使用普攻"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="后羿团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_houyi"/>
+            <attribute NAME="set_value" VALUE="后羿可以从较远处释放大招进行主动开团，一旦命中，可以集火该敌方英雄。因为多重箭矢的分裂箭，只会寻找后羿面前的敌人，所以需要在攻击时，调整好自己的攻击朝向，尽可能的攻击到敌人。"/>
+          </node>
+        </node>
+        <!-- 狄仁杰 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="狄仁杰"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="狄仁杰攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_direnjie"/>
+            <attribute NAME="set_value" VALUE="狄仁杰1技能清线能力很强，保持兵线在一条线上，可以快速清理兵线"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="狄仁杰克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_direnjie"/>
+            <attribute NAME="set_value" VALUE="在狄仁杰补兵时，不要站在小兵后面，容易被普攻的穿透伤害消耗|尽量与狄仁杰贴身作战，这样比较容易躲避他的大招"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="狄仁杰加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_direnjie"/>
+            <attribute NAME="set_value" VALUE="狄仁杰主加1技能，保障输出能力，2技能解除控制"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="狄仁杰连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_direnjie"/>
+            <attribute NAME="set_value" VALUE="狄仁杰可以3技能先手眩晕，接普攻，然后1技能打出AOE伤害，最后接2技能清除自身负面效果，追击或撤退"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="狄仁杰团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_direnjie"/>
+            <attribute NAME="set_value" VALUE="	团战时，狄仁杰因为没有位移技能，一定要站在后排进行输出"/>
+          </node>
+        </node>
+        <!-- 孙尚香 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="孙尚香"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_sunshangxiang"/>
+            <attribute NAME="set_value" VALUE="孙尚香二技能除了减速，还能减护甲。二技能先命中敌人可以打出更高伤害。|孙尚香一技能使用后，附近如果有敌人，自身会加速。用这个特性可以判断草丛有没有人。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_sunshangxiang"/>
+            <attribute NAME="set_value" VALUE="孙尚香很灵活，所以需要找准机会利用控制技能控制后将其击杀"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_sunshangxiang"/>
+            <attribute NAME="set_value" VALUE="孙尚香主加1技能进行主要伤害输出和位移，2技能自保和减速"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_sunshangxiang "/>
+            <attribute NAME="set_value" VALUE="孙尚香可以先2技能减速，然后用1技能强化普攻打出伤害，再使用3技能进行收割。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="孙尚香团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_sunshangxiang "/>
+            <attribute NAME="set_value" VALUE="团战时孙尚香可以先放出大招，以使敌方尽快致残更快进入收割节奏.但孙尚香很脆，敌方刺客切入后，一定要留着1技能与其拉开距离输出，不然就会很快被击杀"/>
+          </node>
+        </node>
+        <!-- 马可波罗 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="马可波罗"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="马可波罗攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_makeboluo"/>
+            <attribute NAME="set_value" VALUE="对于马可波罗而言，攻速越高技能伤害越高|当到中后期攻速足够时，一技能和大招都能一次打满被动，带来更高输出。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="马可波罗克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_makeboluo"/>
+            <attribute NAME="set_value" VALUE="被马可波罗攻击一定次数后，身上挂着被动最好不要对拼。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="马可波罗加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_makeboluo"/>
+            <attribute NAME="set_value" VALUE="马可波罗主加1技能打输出，2技能进行位移"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="马可波罗连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_makeboluo "/>
+            <attribute NAME="set_value" VALUE="马可波罗通常1技能打出伤害，使用3技能持续输出，最后利用2技能位移，普攻打出后续伤害"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="马可波罗团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_makeboluo "/>
+            <attribute NAME="set_value" VALUE="马可波罗要在叠出被动后才能打出更高伤害，这需要一点时间，团战要找好进场时机。"/>
+          </node>
+        </node>
+        <!-- 鲁班七号 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="鲁班七号"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="鲁班七号攻略"/>
+            <attribute NAME="set_element" VALUE="song_gonglve_lubanqihao"/>
+            <attribute NAME="set_value" VALUE="没事二技能多丢一丢，帮助消耗敌人，有时还能拿到意外的助攻。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="鲁班七号克制"/>
+            <attribute NAME="set_element" VALUE="song_kezhi_lubanqihao"/>
+            <attribute NAME="set_value" VALUE="不要站在大招“空中支援”下与鲁班对拼，除非血量足够|残血赶快回城，注意鲁班无敌鲨嘴炮"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="鲁班七号加点"/>
+            <attribute NAME="set_element" VALUE="song_jiadian_lubanqihao"/>
+            <attribute NAME="set_value" VALUE="鲁班七号的加点通常根据个人习惯来，主加一技能或二技能都可以。"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="鲁班七号连招"/>
+            <attribute NAME="set_element" VALUE="song_lianzhao_lubanqihao"/>
+            <attribute NAME="set_value" VALUE="鲁班通常是先3技能限制敌人走位，频繁利用释放技能后的强化普攻，一直哒哒哒，哒哒哒扫射打伤害就可以"/>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="鲁班七号团战"/>
+            <attribute NAME="set_element" VALUE="song_tuanzhan_lubanqihao"/>
+            <attribute NAME="set_value" VALUE="团战时，鲁班需要不断的在侧翼进行小心输出与消耗，时刻注意保持与对方刺客英雄的距离，普攻配合技能进行一个持续的输出，能打出爆炸的伤害"/>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--EXPORTED BY TOOL, DON'T MODIFY IT!-->
+<!--Source File: WrapperAI\Monster\BTMonsterBaozou_run.xml-->
+<behavior name="WrapperAI/Monster/BTMonsterBaozou_run" agenttype="behaviac::ObjAgent" version="5">
+  <pars>
+    <par name="p_srchRange" type="int" value="0" />
+    <par name="p_selfID" type="uint" value="0" />
+    <par name="p_targetPos" type="VInt3" value="{x=0;y=0;z=0;}" />
+    <par name="p_randomIndex" type="int" value="0" />
+    <par name="p_targetID" type="uint" value="0" />
+    <par name="p_curSlotType" type="CoreDef::SkillSlotType" value="SLOT_SKILL_0" />
+    <par name="p_skillAttackRange" type="int" value="0" />
+    <par name="p_teamTarget" type="uint" value="0" />
+  </pars>
+  <node class="Sequence" id="0">
+    <node class="Assignment" id="4">
+      <property CastRight="false" />
+      <property Opl="int Self.behaviac::ObjAgent::p_randomIndex" />
+      <property Opr="Self.behaviac::BaseAgent::GetRandomInt(1000)" />
+    </node>
+    <node class="Assignment" id="98">
+      <property CastRight="false" />
+      <property Opl="VInt3 Self.behaviac::ObjAgent::p_targetPos" />
+      <property Opr="Self.behaviac::ObjAgent::GetPolygonEdgePoint(int Self.behaviac::ObjAgent::p_randomIndex)" />
+    </node>
+    <node class="Assignment" id="48">
+      <property CastRight="false" />
+      <property Opl="int Self.behaviac::ObjAgent::p_srchRange" />
+      <property Opr="Self.behaviac::ObjAgent::GetSkillAttackRange(SLOT_SKILL_0)" />
+    </node>
+    <node class="Assignment" id="11">
+      <property CastRight="false" />
+      <property Opl="uint Self.behaviac::ObjAgent::p_selfID" />
+      <property Opr="Self.behaviac::ObjAgent::GetMyObjID()" />
+    </node>
+    <node class="DecoratorLoop" id="14">
+      <property Count="const int -1" />
+      <property DecorateWhenChildEnds="true" />
+      <property DoneWithinFrame="false" />
+      <node class="SelectorLoop" id="1">
+        <node class="WithPrecondition" id="60">
+          <node class="Condition" id="61">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_Idle" />
+          </node>
+          <node class="Action" id="3">
+            <property Method="Self.behaviac::ObjAgent::SetCurBehavior(State_AutoAI)" />
+            <property ResultOption="BT_SUCCESS" />
+          </node>
+        </node>
+        <node class="WithPrecondition" id="70">
+          <node class="Condition" id="71">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_AutoAI" />
+          </node>
+          <node class="Selector" id="56">
+            <node class="Sequence" id="57">
+              <node class="Assignment" id="58">
+                <property CastRight="false" />
+                <property Opl="uint Self.behaviac::ObjAgent::p_targetID" />
+                <property Opr="Self.behaviac::ObjAgent::GetNearestEnemy(int Self.behaviac::ObjAgent::p_srchRange)" />
+              </node>
+              <node class="Condition" id="59">
+                <property Operator="Greater" />
+                <property Opl="uint Self.behaviac::ObjAgent::p_targetID" />
+                <property Opr="const uint 0" />
+              </node>
+              <node class="Selector" id="62">
+                <node class="Sequence" id="63">
+                  <node class="Action" id="64">
+                    <property Method="Self.behaviac::ObjAgent::CanUseSkill(SLOT_SKILL_3)" />
+                    <property ResultOption="BT_INVALID" />
+                  </node>
+                  <node class="Assignment" id="65">
+                    <property CastRight="false" />
+                    <property Opl="int Self.behaviac::ObjAgent::p_skillAttackRange" />
+                    <property Opr="Self.behaviac::ObjAgent::GetSkillAttackRange(SLOT_SKILL_3)" />
+                  </node>
+                  <node class="Assignment" id="66">
+                    <property CastRight="false" />
+                    <property Opl="CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType" />
+                    <property Opr="const CoreDef::SkillSlotType SLOT_SKILL_3" />
+                  </node>
+                  <node class="Sequence" id="67">
+                    <node class="Condition" id="68">
+                      <property Operator="Equal" />
+                      <property Opl="Self.behaviac::ObjAgent::IsDistanceToActorLessThanRange(uint Self.behaviac::ObjAgent::p_targetID,int Self.behaviac::ObjAgent::p_skillAttackRange)" />
+                      <property Opr="const bool true" />
+                    </node>
+                    <node class="Action" id="69">
+                      <property Method="Self.behaviac::ObjAgent::SelectTarget(uint Self.behaviac::ObjAgent::p_selfID)" />
+                      <property ResultOption="BT_SUCCESS" />
+                    </node>
+                  </node>
+                </node>
+                <node class="Sequence" id="72">
+                  <node class="Action" id="73">
+                    <property Method="Self.behaviac::ObjAgent::CanUseSkill(SLOT_SKILL_2)" />
+                    <property ResultOption="BT_INVALID" />
+                  </node>
+                  <node class="Assignment" id="74">
+                    <property CastRight="false" />
+                    <property Opl="int Self.behaviac::ObjAgent::p_skillAttackRange" />
+                    <property Opr="Self.behaviac::ObjAgent::GetSkillAttackRange(SLOT_SKILL_2)" />
+                  </node>
+                  <node class="Assignment" id="75">
+                    <property CastRight="false" />
+                    <property Opl="CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType" />
+                    <property Opr="const CoreDef::SkillSlotType SLOT_SKILL_2" />
+                  </node>
+                  <node class="Sequence" id="76">
+                    <node class="Condition" id="77">
+                      <property Operator="Equal" />
+                      <property Opl="Self.behaviac::ObjAgent::IsDistanceToActorLessThanRange(uint Self.behaviac::ObjAgent::p_targetID,int Self.behaviac::ObjAgent::p_skillAttackRange)" />
+                      <property Opr="const bool true" />
+                    </node>
+                    <node class="Action" id="78">
+                      <property Method="Self.behaviac::ObjAgent::SelectTarget(uint Self.behaviac::ObjAgent::p_selfID)" />
+                      <property ResultOption="BT_SUCCESS" />
+                    </node>
+                  </node>
+                </node>
+                <node class="Sequence" id="79">
+                  <node class="Action" id="80">
+                    <property Method="Self.behaviac::ObjAgent::CanUseSkill(SLOT_SKILL_1)" />
+                    <property ResultOption="BT_INVALID" />
+                  </node>
+                  <node class="Assignment" id="81">
+                    <property CastRight="false" />
+                    <property Opl="int Self.behaviac::ObjAgent::p_skillAttackRange" />
+                    <property Opr="Self.behaviac::ObjAgent::GetSkillAttackRange(SLOT_SKILL_1)" />
+                  </node>
+                  <node class="Assignment" id="82">
+                    <property CastRight="false" />
+                    <property Opl="CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType" />
+                    <property Opr="const CoreDef::SkillSlotType SLOT_SKILL_1" />
+                  </node>
+                  <node class="Sequence" id="83">
+                    <node class="Condition" id="84">
+                      <property Operator="Equal" />
+                      <property Opl="Self.behaviac::ObjAgent::IsDistanceToActorLessThanRange(uint Self.behaviac::ObjAgent::p_targetID,int Self.behaviac::ObjAgent::p_skillAttackRange)" />
+                      <property Opr="const bool true" />
+                    </node>
+                    <node class="Action" id="89">
+                      <property Method="Self.behaviac::ObjAgent::SelectTarget(uint Self.behaviac::ObjAgent::p_selfID)" />
+                      <property ResultOption="BT_SUCCESS" />
+                    </node>
+                  </node>
+                </node>
+                <node class="Sequence" id="90">
+                  <node class="Action" id="91">
+                    <property Method="Self.behaviac::ObjAgent::CanUseSkill(SLOT_SKILL_0)" />
+                    <property ResultOption="BT_INVALID" />
+                  </node>
+                  <node class="Assignment" id="92">
+                    <property CastRight="false" />
+                    <property Opl="int Self.behaviac::ObjAgent::p_skillAttackRange" />
+                    <property Opr="Self.behaviac::ObjAgent::GetSkillAttackRange(SLOT_SKILL_0)" />
+                  </node>
+                  <node class="Assignment" id="93">
+                    <property CastRight="false" />
+                    <property Opl="CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType" />
+                    <property Opr="const CoreDef::SkillSlotType SLOT_SKILL_0" />
+                  </node>
+                  <node class="Sequence" id="94">
+                    <node class="Condition" id="95">
+                      <property Operator="Equal" />
+                      <property Opl="Self.behaviac::ObjAgent::IsDistanceToActorLessThanRange(uint Self.behaviac::ObjAgent::p_targetID,int Self.behaviac::ObjAgent::p_skillAttackRange)" />
+                      <property Opr="const bool true" />
+                    </node>
+                    <node class="Action" id="96">
+                      <property Method="Self.behaviac::ObjAgent::SelectTarget(uint Self.behaviac::ObjAgent::p_selfID)" />
+                      <property ResultOption="BT_SUCCESS" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node class="Sequence" id="97">
+                <node class="Action" id="99">
+                  <property Method="Self.behaviac::ObjAgent::SetSkill(CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType)" />
+                  <property ResultOption="BT_INVALID" />
+                </node>
+                <node class="Action" id="100">
+                  <property Method="Self.behaviac::ObjAgent::RealUseSkill(CoreDef::SkillSlotType Self.behaviac::ObjAgent::p_curSlotType)" />
+                  <property ResultOption="BT_INVALID" />
+                </node>
+                <node class="DecoratorLoopUntil" id="101">
+                  <property Count="const int -1" />
+                  <property DecorateWhenChildEnds="true" />
+                  <property Until="true" />
+                  <node class="Condition" id="102">
+                    <property Operator="Equal" />
+                    <property Opl="Self.behaviac::ObjAgent::IsUseSkillCompleted()" />
+                    <property Opr="const bool true" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node class="Sequence" id="29">
+              <node class="Action" id="30">
+                <property Method="Self.behaviac::ObjAgent::CanMove()" />
+                <property ResultOption="BT_INVALID" />
+              </node>
+              <node class="IfElse" id="31">
+                <node class="Condition" id="32">
+                  <property Operator="Equal" />
+                  <property Opl="Self.behaviac::ObjAgent::IsDistanceToPosLessThanRange(VInt3 Self.behaviac::ObjAgent::p_targetPos,600)" />
+                  <property Opr="const bool true" />
+                </node>
+                <node class="Sequence" id="33">
+                  <node class="Assignment" id="35">
+                    <property CastRight="false" />
+                    <property Opl="int Self.behaviac::ObjAgent::p_randomIndex" />
+                    <property Opr="Self.behaviac::BaseAgent::GetRandomInt(1000)" />
+                  </node>
+                  <node class="Assignment" id="36">
+                    <property CastRight="false" />
+                    <property Opl="VInt3 Self.behaviac::ObjAgent::p_targetPos" />
+                    <property Opr="Self.behaviac::ObjAgent::GetPolygonEdgePoint(int Self.behaviac::ObjAgent::p_randomIndex)" />
+                  </node>
+                </node>
+                <node class="Noop" id="37" />
+              </node>
+              <node class="Action" id="38">
+                <property Method="Self.behaviac::ObjAgent::RealMovePosition(VInt3 Self.behaviac::ObjAgent::p_targetPos)" />
+                <property ResultOption="BT_SUCCESS" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node class="WithPrecondition" id="515">
+          <node class="Condition" id="516">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_OutOfControl" />
+          </node>
+          <node class="Action" id="9">
+            <property Method="Self.behaviac::ObjAgent::SetCurBehavior(State_AutoAI)" />
+            <property ResultOption="BT_SUCCESS" />
+          </node>
+        </node>
+        <node class="WithPrecondition" id="24">
+          <node class="Condition" id="25">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+          </node>
+          <node class="Sequence" id="165">
+            <node class="Selector" id="487">
+              <node class="Action" id="488">
+                <property Method="Self.behaviac::ObjAgent::PlayDeadAgeAction()" />
+                <property ResultOption="BT_INVALID" />
+              </node>
+              <node class="Action" id="166">
+                <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Dead&quot;,0.15,0,false)" />
+                <property ResultOption="BT_SUCCESS" />
+              </node>
+            </node>
+            <node class="DecoratorLoop" id="167">
+              <property Count="const int -1" />
+              <property DecorateWhenChildEnds="true" />
+              <property DoneWithinFrame="false" />
+              <node class="Noop" id="168" />
+            </node>
+          </node>
+        </node>
+        <node class="WithPrecondition" id="34">
+          <node class="Condition" id="40">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_Born" />
+          </node>
+          <node class="Sequence" id="41">
+            <node class="Action" id="42">
+              <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Born&quot;,0.05,0,false)" />
+              <property ResultOption="BT_SUCCESS" />
+            </node>
+            <node class="DecoratorLoop" id="43">
+              <property Count="const int -1" />
+              <property DecorateWhenChildEnds="true" />
+              <property DoneWithinFrame="false" />
+              <node class="Noop" id="458" />
+            </node>
+          </node>
+        </node>
+        <node class="WithPrecondition" id="450">
+          <node class="Condition" id="454">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+            <property Opr="const CoreDef::ObjBehaviMode State_GameOver" />
+          </node>
+          <node class="IfElse" id="8">
+            <node class="Condition" id="12">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::GetPreBehavior()" />
+              <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+            </node>
+            <node class="DecoratorLoop" id="2">
+              <property Count="const int -1" />
+              <property DecorateWhenChildEnds="true" />
+              <property DoneWithinFrame="false" />
+              <node class="Noop" id="13" />
+            </node>
+            <node class="Sequence" id="455">
+              <node class="Action" id="456">
+                <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Idle&quot;,0.15,0,false)" />
+                <property ResultOption="BT_SUCCESS" />
+              </node>
+              <node class="DecoratorLoop" id="457">
+                <property Count="const int -1" />
+                <property DecorateWhenChildEnds="true" />
+                <property DoneWithinFrame="false" />
+                <node class="Noop" id="15" />
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</behavior>

@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="反杀" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="47" />
+      <!-- pry血量高于10% -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="血量高于10%"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent"/>
+        <attribute NAME="operator" VALUE="gt"/>
+        <attribute NAME="value" VALUE="10"/>
+        <!-- 我反杀的是敌方输出最高的人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我反杀的是敌方输出最高的人" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="opponent_team_high_hurt_hero" />
+          <!-- 我也是我们这边输出最高的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我也是我们这边输出最高的" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_hurt_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/反杀/两个最高输出的博弈/12345" />
+                <attribute NAME="match_uri" VALUE="b744968f7347295a18d9268a955dad51"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="match_str" VALUE="两边最高输出的对决，看来还是主公技高一筹。|双方最强之人的对决，还是主公笑到了最后|代表两边最强输出的决斗，还是主公略胜一筹|这波两边最高输出的博弈，真是精彩，主公最后险胜，问鼎全场最强输出|对面想跟主公决出谁是最强输出，最后还是棋差主公一招|两人都是各自阵营的最高输出者，这波对决很给力，当然最精彩的还是主公最后反杀那一幕" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 我是我们这边承伤最高的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是我们这边承伤最高的" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_be_hurted_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/反杀/我承伤最高对面输出最高/12345" />
+                <attribute NAME="match_uri" VALUE="60ad82d925d41a4cba5ca0090cf0bb99"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="match_str" VALUE="$(event_hero_name)输出对面全队最高，但是他对主公的承伤能力一无所知，主公可是全队最能扛的人呀。|$(event_hero_name)是对面最强的矛，可主公是我们最强的盾，$(event_hero_name)想赢还差一点|虽然$(event_hero_name)是对面输出最高的人，但是这些输出，在主公这里明显差些火候，只能惜败主公之手|$(event_hero_name)以为自己在队中输出最高就无敌了，但是遇见主公这个承上最高的也只能含恨而败|事实证明，对面的最高输出$(event_hero_name)也打不穿主公最强承伤的防御|主公的承伤能力还是略胜$(event_hero_name)的输出能力一筹" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 反杀对面输出最高的人通用 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/反杀/反杀对面输出最高的人/12345" />
+              <attribute NAME="match_uri" VALUE="090bccadd21997cce463f4245517ad98"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="输出最高又如何，主公哪能让他活|险中求胜，$(event_hero_name)可是对面靠百分之$(opponent_team_hero_$(eventheroid)_hurt)输出排名第一的狠角色，最终还是要倒在主公脚下。|不愧是主公，对面$(event_hero_name)的输出有百分之$(opponent_team_hero_$(eventheroid)_hurt)，是最高的，可照样被主公反秀|即使$(event_hero_name)在对面输出有百分之$(opponent_team_hero_$(eventheroid)_hurt)，是最高的，但在主公面前，是龙也得盘着，是虎也得趴着|主公这波反杀对面输出百分之$(opponent_team_hero_$(eventheroid)_hurt)排第一的$(event_hero_name)，简直秀得不要不要的|想杀主公的人多了，即使是对面$(event_hero_name)有百分之$(opponent_team_hero_$(eventheroid)_hurt)输出的第一过来，结果也是一样，只有被反秀的下场|$(event_hero_name)真是不知人外有人啊，在自己队伍中以百分之$(opponent_team_hero_$(eventheroid)_hurt)输出排第一就有些飘了，在主公面前算得了什么，反杀教做人" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 我是发育最好的 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我是发育最好的" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/反杀/我发育最好/12345" />
+              <attribute NAME="match_uri" VALUE="eb56f1a44eadfa77cf0e395a80aa5d22"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="对面心怀侥幸的时候，肯定是没看主公的经济，发育最好的$(here_name)是这么好杀的吗|对面太小看主公了，发育最好的$(hero_name)是可以随便追杀的吗，主公一波反杀给个教训|他们以为主公的$(hero_name)就能欺负了，也不看下经济，主公发育最好，当然有反杀的资本|对面小看主公了，以主公发育最好的$(hero_name)，反杀秀一下，小事而已|主公的$(hero_name)发育这么好，对面的人也是天真，以为能趁机杀了主公，没想到却被主公反秀一波|主公的$(hero_name)发育最好，谁想趁主公病要主公的命，来了只能沦为反杀的素材" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 我是发育最差的 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我是发育最差的" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/反杀/我发育最差/12345" />
+              <attribute NAME="match_uri" VALUE="867b7863f9fd8489abc11f22efc5ff88"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="别看主公发育差，一样把对面打趴下，再来一样能反杀|虽然主公目前发育不够好，但也不是好欺负的，这波反杀大快人心|主公即使发育不好，也不是能被人随意拿捏的，一波反杀证明自己|主公经济不好，操作来凑，一波反杀秀得对手头皮发麻|对面看主公发育不好想欺负一下，就主公这小暴脾气，反手一顿操作，反杀让对面了解一下|主公的实力可不是发育好坏来决定的，想打主公主意的人，就是这样被反杀的命运" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 兜底 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="难度12345"/>
+          <attribute NAME="element" VALUE="user_diffcult_level"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-鼓励/击杀/我反杀/12345"/>
+            <attribute NAME="match_uri" VALUE="39b8219f30e385d5583b35ff01587a33"/>
+            <attribute NAME="score" VALUE="40"/>
+            <attribute NAME="interval" VALUE = "30"/>
+            <attribute NAME="match_str" VALUE="主公难不成是去反杀学院进修过吗，怎么反杀起来这么精准|这波反杀真的是华丽到浮夸|我是真的服了您了主公，总能以我想不到的方式击杀对方|心若在，梦就在，这都能反杀，果然人还是要有梦想的|凋零中蕴含新生，绝望中再露曙光|这时候需要送给对面一句话，意不意外，惊不惊喜？|真的是维多利亚内衣秀都没您秀啊主公|想杀主公？呵呵，一首梦醒时分送给对面|这都能反杀，主公肯定是极限流的祖师爷吧|这时候需要送给对面一句话，意不意外，惊不惊喜？"/>
+            <attribute NAME="tts_speed" VALUE="1.3"/>
+          </node>
+        </node>
+      </node>
+      <!-- 血量低于等于10% -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="血量低于10%"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent"/>
+        <attribute NAME="operator" VALUE="lte"/>
+        <attribute NAME="value" VALUE="10"/>
+        <!-- 我反杀的是敌方输出最高的人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我反杀的是敌方输出最高的人" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="opponent_team_high_hurt_hero" />
+          <!-- 我也是我们这边输出最高的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我也是我们这边输出最高的" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_hurt_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/丝血反杀/两个最高输出的博弈/12345" />
+                <attribute NAME="match_uri" VALUE="2bad1ce653c9fb75779cd7ce6fdc6efa"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="match_str" VALUE="两边最高输出的对决，看来还是主公技高一筹。|双方最强之人的对决，还是主公笑到了最后|代表两边最强输出的决斗，还是主公略胜一筹|这波两边最高输出的博弈，真是精彩，主公最后险胜，问鼎全场最强输出|对面想跟主公决出谁是最强输出，最后还是棋差主公一招|两人都是各自阵营的最高输出者，这波对决很给力，当然最精彩的还是主公最后丝血反杀那一幕" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/丝血反杀/两个最高输出的博弈音频/12345" />
+                <attribute NAME="match_uri" VALUE="e9aabbb74076a7b173547960fc4df290"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE="" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 我是我们这边承伤最高的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是我们这边承伤最高的" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_be_hurted_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/丝血反杀/我承伤最高对面输出最高/12345" />
+                <attribute NAME="match_uri" VALUE="1e28989196956df0bd5f835153807165"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="30" />
+                <attribute NAME="match_str" VALUE="$(event_hero_name)输出对面全队最高，但是他对主公的承伤能力一无所知，主公可是全队最能扛的人呀。|$(event_hero_name)是对面最强的矛，可主公是我们最强的盾，$(event_hero_name)想赢还差一点|虽然$(event_hero_name)是对面输出最高的人，但是这些输出，在主公这里明显差些火候，只能惜败主公之手|$(event_hero_name)以为自己在队中输出最高就无敌了，但是遇见主公这个承上最高的也只能含恨而败|事实证明，对面的最高输出$(event_hero_name)也打不穿主公最强承伤的防御|主公的承伤能力还是略胜$(event_hero_name)的输出能力一筹" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 反杀对面输出最高的人通用 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/丝血反杀/反杀对面输出最高的人/12345" />
+              <attribute NAME="match_uri" VALUE="7de1833ba3f8bfe24115d5e7af8b2385"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="输出最高又如何，主公哪能让他活|险中求胜，$(event_hero_name)可是对面靠百分之$(opponent_team_hero_$(eventheroid)_hurt)输出排名第一的狠角色，最终还是要倒在主公脚下。|不愧是主公，对面$(event_hero_name)的输出有百分之$(opponent_team_hero_$(eventheroid)_hurt)，是最高的，可照样被主公丝血反秀|即使$(event_hero_name)在对面输出有百分之$(opponent_team_hero_$(eventheroid)_hurt)，是最高的，但在主公面前，是龙也得盘着，是虎也得趴着|主公这波丝血反杀对面输出百分之$(opponent_team_hero_$(eventheroid)_hurt)排第一的$(event_hero_name)，简直秀得不要不要的|想杀主公的人多了，即使是对面$(event_hero_name)有百分之$(opponent_team_hero_$(eventheroid)_hurt)输出的第一过来，结果也是一样，只有被反秀的下场|$(event_hero_name)真是不知人外有人啊，在自己队伍中以百分之$(opponent_team_hero_$(eventheroid)_hurt)输出排第一就有些飘了，在主公面前算得了什么，丝血反杀教做人" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 我是发育最好的 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我是发育最好的" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/丝血反杀/我发育最好/12345" />
+              <attribute NAME="match_uri" VALUE="f743eb814cb2ed35360411a8ff915ffb"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="对面心怀侥幸的时候，肯定是没看主公的经济，发育最好的$(here_name)是这么好杀的吗|对面太小看主公了，发育最好的$(hero_name)是可以随便追杀的吗，主公一波反杀给个教训|他们以为主公的$(hero_name)残血就能欺负了，也不看下经济，主公发育最好，当然有反杀的资本|对面小看主公了，以主公发育最好的$(hero_name)，反杀秀一下，小事而已|主公的$(hero_name)发育这么好，对面的人也是天真，以为能趁机杀了主公，没想到却被主公反秀一波|主公的$(hero_name)发育最好，谁想趁主公病要主公的命，来了只能沦为丝血反杀的素材" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 我是发育最差的 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我是发育最差的" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/丝血反杀/我发育最差/12345" />
+              <attribute NAME="match_uri" VALUE="39bf9386a9ee011124b59f16c6683b62"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="别看主公发育差，一样把对面打趴下，再来一样能反杀|虽然主公目前发育不够好，但也不是好欺负的，这波丝血反杀大快人心|主公即使发育不好，也不是能被人随意拿捏的，一波反杀证明自己|主公经济不好，操作来凑，一波反杀秀得对手头皮发麻|对面看主公发育不好想欺负一下，就主公这小暴脾气，反手一顿操作，丝血反杀让对面了解一下|主公的实力可不是发育好坏来决定的，想打主公主意的人，就是这样被反杀的命运" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/丝血反杀/我发育最差音频/12345" />
+              <attribute NAME="match_uri" VALUE="a721778b2492849aff1901b9c92ce8bc"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="match_str" VALUE="" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+            </node>
+          </node>
+        </node>
+        <!-- 兜底 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我丝血反杀难度12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-鼓励/击杀/我丝血反杀/12345" />
+            <attribute NAME="match_uri" VALUE="bb26003ae4d417862590f0f4753b1a38"/>
+            <attribute NAME="score" VALUE="40" />
+            <attribute NAME="interval" VALUE="30" />
+            <attribute NAME="tts_speed" VALUE="1.3" />
+            <attribute NAME="match_str" VALUE="好一个丝血反杀，生，您所欲也，人头，亦您所欲也|丝血反杀！主公这波讲究！|看到没，丝血反杀，老虎不发威，您当我主公是HelloKitty吗|主公难不成是去反杀学院进修过吗，怎么反杀起来这么精准|这波反杀真的是华丽到浮夸|我是真的服了您了主公，总能以我想不到的方式击杀对方|丝血都想要反杀对方，主公，我敬您是条汉子|心若在，梦就在，这都能反杀，果然人还是要有梦想的|凋零中蕴含新生，绝望中再露曙光|这时候需要送给对面一句话，意不意外，惊不惊喜？|真的是维多利亚内衣秀都没您秀啊主公|想杀主公？呵呵，一首梦醒时分送给对面|这都能反杀，主公肯定是极限流的祖师爷吧|操作很极限，完成反杀|这波丝血反杀，秀得很|丝血完成反杀，操作很极限|丝血反杀，搏一搏，单车变摩托|就是这样，丝血也要反杀，人如果没了梦想，和咸鱼有什么区别|这时候需要送给对面一句话，意不意外，惊不惊喜？|这波丝血反杀，真的是维多利亚内衣秀都没您秀啊主公|想杀主公？呵呵，一首梦醒时分送给对面|这都能反杀，主公肯定是极限流的祖师爷吧|操作很极限，完成反杀|这波丝血反杀，秀得很|丝血完成反杀，操作很极限|丝血反杀，搏一搏，单车变摩托" />
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我丝血反杀难度音频12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-音频/鼓励/击杀/我丝血反杀/12345" />
+            <attribute NAME="match_uri" VALUE="f0c7c7f2732b4ae46d5a241f6b4f8635"/>
+            <attribute NAME="score" VALUE="91" />
+            <attribute NAME="interval" VALUE="9999" />
+            <attribute NAME="tts_speed" VALUE="1.3" />
+            <attribute NAME="match_str" VALUE="主公您这个磨人的小妖精，整天秀操作丝血反杀，给您喊波六六六" />
+            <attribute NAME="audio" VALUE="A26" />
+            <attribute NAME="audio_play" VALUE="running:7" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

@@ -1,0 +1,618 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- ***发育大类：ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="发育大类" />
+      <!-- 经济 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="经济" />
+        <!-- 发育－后期我经济队里第一-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="比赛进入后期" />
+          <attribute NAME="element" VALUE="game_time" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="900" />
+          <!-- 我经济队里第一 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我经济第一" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="比赛进到后期我经济第一难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="比赛进到后期我经济第一"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/发育/比赛进到后期我经济第一/12345" />
+                  <attribute NAME="match_uri" VALUE="d4c2444c32ca0a98a51a28f6cce0ea99"/>
+                  <attribute NAME="score" VALUE="10" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="主公你现在是经济第一，队里首富啊，责任重大|作为经济全队第一，主公要带动全队啊|主公是不是家里有矿啊，经济那么高。|主公是不是家里有矿啊，经济那么高。|主公经济是全队最高的，要做个好领袖呀|主公发育一流，经济是全队第一的|主公是全队的担当，发育的相当的好|主公发育这么快，看来是刷经济的一把好手|主公是发育最好的，是全村人的希望呀|主公经济第一，看来这把主公要撑起重任了|主公经济排第一，是队伍的顶梁柱啊" />
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="音频比赛进到后期我经济第一难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="比赛进到后期我经济第一"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/发育/比赛进到后期我经济第一/12345" />
+                  <attribute NAME="match_uri" VALUE="f2f0749cda6bf3cb43d281b8c9e5f6c4"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="主公是不是家里有矿啊，经济那么高。|主公是不是家里有矿啊，经济那么高。" />
+                  <attribute NAME="audio" VALUE="A14" />
+                  <attribute NAME="audio_play" VALUE="running:-2.5" />
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 龙 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="龙" />
+        <!-- 发育－拿龙 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="龙被击杀" />
+          <attribute NAME="element" VALUE="event" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="4" />
+          <!-- 我方阵营杀的第一条龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方阵营杀的" />
+            <attribute NAME="element" VALUE="event_camp" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_camp" />
+            <attribute NAME="sub_cond_mutex" VALUE="1" />
+            <!-- 我杀的 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我杀的" />
+              <attribute NAME="element" VALUE="event_hero_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="hero_name" />
+              <!-- 主宰 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="杀的主宰" />
+                <attribute NAME="element" VALUE="event_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="主宰" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我拿难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我拿"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/发育/拿主宰/我拿/12345" />
+                      <attribute NAME="match_uri" VALUE="8658dcf81f7aed4b9c65f7886e87dd9b"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="全队拿到回血和回蓝Buff，近期团战有优势|$(event_name)到手，一波好节奏走起|一龙到手，团队有点小优势了|拿下了$(event_name)，等兵线过去，可以找机会团战了|漂亮，$(event_name)拿到手了，可以等兵线推塔|全队拿到了$(event_name)BUFF，近期团战有优势|主公拿下了$(event_name)，可以等兵线推塔或者尝试进攻敌方野区|$(event_name)到手，尝试抓单推塔|$(event_name)被主公拿到了，接下来推塔会更容易了|主公成功拿下$(event_name)，可以等待主宰先锋集合推塔了|拿到$(event_name)，有回血BUFF，可以与敌人消耗，等待兵线推塔" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 暴君 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="杀的暴君" />
+                <attribute NAME="element" VALUE="event_name" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="暴君" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我拿难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我拿"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/发育/拿暴君/我拿/12345" />
+                      <attribute NAME="match_uri" VALUE="cbce566270110ac087778a6ee05f5cdb"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="好样的，$(event_name)可以为全队增加经验|不错啊，都会拿$(event_name)涨经验了|不错的局面，拿下了$(event_name)|继续保持，多拿$(event_name)|一龙到手，有点小优势了|抢到$(event_name)了，把握节奏的同时可以争取入侵野区，抢夺资源|不错的局面，拿下了$(event_name)，继续保持，把接下来的$(event_name)控制好|拿到了$(event_name)，全队增加了经验和经济，可以找机会团战了|$(event_name)到账，可以考虑去反野|主公把$(event_name)拿到手了，有点小优势，守住我方野区|抢到$(event_name)了，可以到线上GANK敌人，帮助队友建立优势|拿到$(event_name)，可以帮助残血队友清理兵线|拿到$(event_name)，可以到兵线较好的一路帮助队友推塔|漂亮，夺下$(event_name)，优势到手，找机会抓人" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 黑暗暴君 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="杀的黑暗暴君" />
+                <attribute NAME="element" VALUE="event_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="黑暗暴君" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我拿难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我拿"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/发育/拿黑暗暴君/我拿/12345" />
+                      <attribute NAME="match_uri" VALUE="89c84c545aa248286ce3cd94ae5e265c"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="这波赚翻了，全队获得90秒强力物攻和法攻buff，团起来！|拿下这条$(event_name)，优势就起来了|$(event_name)这么一拿，优势就有啦，把控好节奏，将下次刷新好的$(event_name)也控好|$(event_name)已经被我方拿下，抓好时机多进攻敌方野区，拉开经济差距|$(event_name)被主公拿下，趁机逼团|拿了这条$(event_name)，有BUFF加成，可以找机会开团|$(event_name)到手，反野会轻松很多|主公拿下这条$(event_name)，回家补完状态可以团战了|拿下$(event_name)，可以分推兵线，集合拆塔|$(event_name)拿到手，可以和队友集合埋伏敌人|主公拿下了$(event_name)，全队的作战实力增强，可以速度逼团" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 队友杀的 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="队友杀的" />
+              <attribute NAME="element" VALUE="event_hero_name" />
+              <attribute NAME="operator" VALUE="neq" />
+              <attribute NAME="compare_element" VALUE="hero_name" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="话术难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="话术"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-话术/龙被队友击杀/12345" />
+                    <attribute NAME="match_uri" VALUE="d922a5392a3d23e11915340a2c35b9f0"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="match_str" VALUE="队友不错，知道要找机会拿龙|队友有拿龙的意识是个不错的好消息|队友有意识拿龙，还不错|$(event_name)这么一拿，优势就有啦|队友不错，知道要找机会拿龙|队友有拿龙的意识是个不错的好消息|队友有意识拿龙，还不错" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 我方阵营拿多条龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方阵营杀龙多" />
+            <attribute NAME="element" VALUE="event_camp" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_camp" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="杀的暴君" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="暴君" />
+              <attribute NAME="statistic_operator" VALUE="eq" />
+              <attribute NAME="statistic_value" VALUE="3" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿3条暴君难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿3条暴君"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/发育/我方拿3条暴君/12345" />
+                    <attribute NAME="match_uri" VALUE="1296cb69b7de38da4563c98f610297ea"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="match_str" VALUE="暴君全都控在手，全队发育不用愁，3条暴君都到手，这局非常有节奏|等级不落后，暴君不能丢，这局拿下3条暴君等级上有不少有优势|我方已拿3条暴君，可以野区反野，压制敌方|我方拿下3条暴君，获得了少许优势，可以集合团战一波|第三条暴君到手，经济压制可以找机会埋伏敌人|3条暴君在手，获得优势争取机会推高地塔|我方控龙高手，已入手第3条暴君，把握时机，拆塔推进|这都第三条小龙，掌控好节奏，胜利在尽头|暴君控在手，经济等级在上头，多分推牵制敌人，制造以多打少的局面|暴君3条都在我方手里，把握好局面，继续把龙控制，多抱团拆塔" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="拿了2条暴君了" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="暴君" />
+              <attribute NAME="statistic_operator" VALUE="eq" />
+              <attribute NAME="statistic_value" VALUE="2" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="话术难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="话术"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-话术/拿了两条暴君/12345" />
+                    <attribute NAME="match_uri" VALUE="51a782bb1da5b2fb5acefc7bbf8471be"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="match_str" VALUE="这局对暴君的控制还不错，就这两条暴君都带了不少经验了" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="杀的主宰" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="主宰" />
+              <attribute NAME="statistic_operator" VALUE="eq" />
+              <attribute NAME="statistic_value" VALUE="2" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿两条主宰难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿两条主宰"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/发育/我方拿两条主宰/12345" />
+                    <attribute NAME="match_uri" VALUE="45b452c9d703c069d7976950c297b498"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="match_str" VALUE="想要拆塔拆得快，主宰先锋最好在，这局两条主宰在推进上帮了不少忙|已经第二条主宰了，抓住主宰先锋在的时间，争取推塔的同时也要多拿野区资源|这都拿下第二条主宰了，把握机会赶紧推进|完美，第二条主宰了，可以趁机推进一波，顺便也收一下野区资源|主宰先锋在手，天下主公有，趁这时机，推进，人齐了把握机会开团|拿了第二条主宰了，护着主宰先锋跟对面打，争取推塔|这是个推塔游戏，主宰先锋有利于我方推塔，把握好这个机会|拿龙，接下来赶紧推塔，拿资源，一气呵成|第二条主宰了，这龙拿得有点手软啊，抓紧这个机会推进吧|我方真是主宰专业户，趁着主宰先锋的气势，勇往直前抱团推进吧" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 根据控制来看 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="根据控制来看" />
+            <!-- 玩家阵营拿龙4条 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家阵营拿龙4条" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="statistic_operator" VALUE="gt" />
+              <attribute NAME="statistic_value" VALUE="3" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿3条以上难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿3条以上"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/拿龙/我方拿3条以上/12345" />
+                    <attribute NAME="match_uri" VALUE="ff896489f7d0416b0b416d0bf89814e0"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="match_str" VALUE="这一局游戏，我方野区资源压制得很好，对手别想拿龙了。|不好意思，这局的龙是我家主公的|我方龙控得非常好，非常稳，继续保持|这局将对方经济拉大，为我方提供了很好的发育时机|目前，主动抱团推一波|有资源了不要浪，稳扎稳打，收割对面野区，抱团推进|继续保持目前良好状态，进攻对面的野区，拿塔，快节奏推进|这局我方在龙的资源方面很好地压制对方，稳住不要给敌方机会|这局我方龙区资源掌握得很好，抓住时机，主动逼团|这局拿龙有利于我方发育，占住资源，强推一波" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方阵营拿龙4条 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方阵营拿龙4条" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <attribute NAME="operator" VALUE="neq" />
+              <attribute NAME="statistic_operator" VALUE="gt" />
+              <attribute NAME="statistic_value" VALUE="3" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方拿3条以上难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方拿3条以上"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/拿龙/敌方拿3条以上/12345" />
+                    <attribute NAME="match_uri" VALUE="03340a7178e8d0b9bdf6f6d852f5a138"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="match_str" VALUE="这局对龙的把控太差了，这种能给全队，加钱加经验加buff的资源，要争取拿下才行|敌方拿龙比较多的情况下，更应该守好，我们也可以采用单抓，带线牵制的方法拿下|不要着急，稳住，抓住对方出现的失误拿下|尽量把剩下的野区资源拿下，守着塔打，发展经济|被对方拿龙不要慌，等待机会抢一波|被对方压制野区资源的情况下更应该发展经济，稳住，我们能赢|不要过于急切，逐步发展经济缩小差距，一举拿下|我方目前对龙把控较差，不要着急，稳步发育|这局对龙的把控不太好，把握节奏，把该拿的都拿到|这局对龙的把控还有待提升，入侵野区是关键，把握时机" />
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 拿到龙：我方阵营-->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家阵营" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <attribute NAME="operator" VALUE="eq" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿主宰难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿主宰"/>
+                  <attribute NAME="element" VALUE="event_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="主宰" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/拿龙/我方拿主宰/12345" />
+                    <attribute NAME="match_uri" VALUE="dc13454b3b8fa6b39f13bdb74bf1b9f8"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="match_str" VALUE="等待主宰先锋刷新，抱团推进|稳一波，恢复状态与主宰先锋一起推进|拿下主宰，全队都有90秒的主宰回血buff，趁这个时间赶快抱团建立优势|有主宰buff和主宰先锋在，不推一波都对不起自己|拿下主宰后，凭借主宰先锋和回血buff强力推线，消耗敌方英雄|趁着有回血buff和主宰先锋的优势，主动抱团推进|拿下主宰，把握时机抱团，跟着主宰先锋一起努力推塔|占住回血buff的优势，紧跟主宰先锋，集中逼团，拿下敌方水晶塔|拿下主宰，扩大我方优势，加快推塔效率|拿下主宰，延长我方发育空间，甚至能决定赛场走势" />
+                    <attribute NAME="interval" VALUE="180"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿黑暗暴君难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿黑暗暴君"/>
+                  <attribute NAME="element" VALUE="event_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="黑暗暴君" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/拿龙/我方拿黑暗暴君/12345" />
+                    <attribute NAME="match_uri" VALUE="9ca682993956f281216a5542e5f5a434"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="match_str" VALUE="黑暗暴君拿下，得到攻击力加成，抱团进攻|打完黑暗暴君得到的90秒的攻击加成buff别浪费了，集中逼团|黑暗暴君的攻击力buff只有90秒，赶紧抱团，别浪费了|黑暗暴君BUFF到手，打团就很有主动性了|这条黑暗暴君到手了，赶紧组织队友回复状态准备团战|黑暗暴君buff可是个好东西，既加物理攻击又加法术攻击|打了黑暗暴君，现在打团的话，就很有优势了|完美的一波黑暗暴君，抓住这个好机会，不要白费了这个难得的buff|拿到黑暗暴君后的90秒，是我方的强势期了|一条黑暗暴君，相当于每个人都出了一件输出装，抓紧机会打团吧" />
+                    <attribute NAME="interval" VALUE="180"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方拿龙通用难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方拿龙通用"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/拿龙/我方拿龙通用/12345" />
+                    <attribute NAME="match_uri" VALUE="a09173bd592a094711f3dc15a932c03f"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="match_str" VALUE="干得漂亮，$(event_hero_name)拿下$(event_name)|龙拿到了，给力|把龙一拿，局面就顺多了|龙一拿到松一口气，接下来就轻松多了|这波$(event_hero_name)拿到$(event_name)，多了一点胜算|每一条$(event_name)可都是非常重要的战略资源啊，这条$(event_name)拿得很好|拿下这条$(event_name)，涨涨我方的士气|推了塔，还拿了龙，实在是涨士气|漂亮！拿下一条$(event_name)，胜算又多了几分|这种拿$(event_name)的意识很好，值得发扬光大" />
+                    <attribute NAME="interval" VALUE="180"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/拿龙/我方拿龙/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="a601bd8aaabc91cce477e4bf1291c7d4"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="龙拿到了，给力" />
+                  <attribute NAME="audio" VALUE="C27" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="audio_play" VALUE="before:3.0" />
+                </node>
+              </node>
+            </node>
+            <!-- 拿到龙：敌方阵营-->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方阵营" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <attribute NAME="operator" VALUE="neq" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="拿了2条暴君了" />
+                <attribute NAME="element" VALUE="event_name" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="暴君" />
+                <attribute NAME="statistic_operator" VALUE="eq" />
+                <attribute NAME="statistic_value" VALUE="2" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="两条暴君难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="两条暴君"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/拿龙/敌方拿龙/两条暴君/12345" />
+                      <attribute NAME="match_uri" VALUE="9ffc4be1deb6d5ca176aea822679c151"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="match_str" VALUE="不能再丢暴君了，要争取把暴君给拿下|敌方拿了两条暴君，加了大量的经济与经验，要小心应对|没关系，两条暴君而已，赶紧争取其他资源发育|先让对手两条暴君，省的他们说我们欺负他们|小心对面滚雪球，小心发育的同时也尽力遏止一下对面发育|对面拿了两条小龙，现在有点猖狂，主公赶紧去发育起来来教训他们|龙丢了不要紧，争取拿下其他资源，不要落后敌人|对面拿两条暴君了，接下来的龙区资源可要力争了|对面打了两条小龙，多拿点别的资源补一下发育|暴君都被对面拿两回了，下一回可不能再让了" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="主宰难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="主宰"/>
+                  <attribute NAME="element" VALUE="event_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="主宰" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/拿龙/敌方拿龙/主宰/12345" />
+                    <attribute NAME="match_uri" VALUE="a8ce7d8a2ee08d41b2aeb22f655c5897"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="match_str" VALUE="清掉主宰先锋,这段时间别团|回防守塔，尽量别团，对面打完主宰，有主宰先锋帮忙推进|对面有90秒的主宰回血buff，3波主宰先锋，这期间尽量不要团|主宰被抢了，回防守线，尽量别团|主宰被对面打了尽量别团，不然有主宰先锋在很容易被一波|主宰先锋推进力较强，先把主宰先锋清理掉|优先处理主宰先锋，不要主动求战|对面有3波主宰先锋，兵线会向我方推进，等主宰先锋到我方防御塔附近时及时清理|主宰先锋推线期间不要打团，容易被推掉塔|先退回塔下，清理主宰先锋" />
+                    <attribute NAME="interval" VALUE="180"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频安抚/拿龙/敌方拿龙/主宰/12345" />
+                    <attribute NAME="match_uri" VALUE="d0374abb967b86b26de72cfba813761e"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="interval" VALUE="9999"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="黑暗暴君难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="黑暗暴君"/>
+                  <attribute NAME="element" VALUE="event_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="黑暗暴君" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/拿龙/敌方拿龙/黑暗暴君/12345" />
+                    <attribute NAME="match_uri" VALUE="b6a78af7db10721c76e07cd3ff854f15"/>
+                    <attribute NAME="score" VALUE="10" />
+                    <attribute NAME="match_str" VALUE="对面拿了黑暗暴君攻击力在接下来90秒会有加成，别团，这时候打架吃亏|对面有黑暗暴君的攻击力加成buff，守着就行，别去开团|抱团防守，打完黑暗暴君90秒对面攻击力有加成，别刚正面|黑暗暴君buff可以增加攻击力和法强，别开战，先打野清兵发育|现在打团风险偏大，拖到暴君buff结束|对面拿了黑暗暴君buff，暂且避其锋芒，等buff结束了再战|对面有黑暗暴君buff，先带线守塔，把buff时间拖掉|黑暗暴君让对面拿下了，先别急着打团，整理兵线|敌方打掉了黑暗暴君，buff的加成还是不容小觑的，先不要接团|敌人拿了黑暗暴君buff，可能会来逼团，我们可以缩到塔下清兵，等buff消失再找机会团" />
+                    <attribute NAME="interval" VALUE="180"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频安抚/拿龙/敌方拿龙/黑暗暴君/12345" />
+                    <attribute NAME="match_uri" VALUE="a75cb56fce4dac1d4c74f3f3efdfceed"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="interval" VALUE="9999"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 各种掌控率 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="各种掌控率" />
+            <!-- 暴君的 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="看暴君的" />
+              <attribute NAME="element" VALUE="event_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="暴君" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方暴君掌控率高" />
+                <attribute NAME="element" VALUE="team_small_dragon_percent" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="51:99" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="暴君的掌控率高难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="暴君的掌控率高"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/暴君的掌控率高/12345" />
+                      <attribute NAME="match_uri" VALUE="d8fddfb99e85a16e5994ed6191b2f8c6"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="match_str" VALUE="目前为止，我方暴君掌控率为百分之$(team_small_dragon_percent),保持对龙的控制，团队等级上就能有机会形成压制|节奏好不好，从打暴君就能看出来，百分之$(team_small_dragon_percent)的掌控率已经为主公夺得了先机|这局暴君掌控率足有百分之$(team_small_dragon_percent)，为胜利增加有利条件|我们这局的暴君掌控率有百分之$(team_small_dragon_percent)，获得的团队经济和等级比对方多|主公，我方现在的暴君掌控率是百分之$(team_small_dragon_percent)，掌握好节奏，胜算就会大一点|这局暴君掌控率有百分之$(team_small_dragon_percent)，主公加把力，这局没准就可以拿下了|这把暴君掌控率有百分之$(team_small_dragon_percent)，胜算挺大的|这把我方就是暴君的掌控者，我们拿下了百分之$(team_small_dragon_percent)的暴君，胜利应该也不远了" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方暴君掌控率低" />
+                <attribute NAME="element" VALUE="team_small_dragon_percent" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="1:49" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="暴君的掌控率低难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="暴君的掌控率低"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/暴君的掌控率低/12345" />
+                      <attribute NAME="match_uri" VALUE="cd02e2c8dbc03b72b9e06d847878e885"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="match_str" VALUE="这一局野区的节奏前期并不理想，仅有百分之$(team_small_dragon_percent)的暴君掌控率需要团队更积极的带线刷野来补回|关注战斗更要关注资源，我方百分之$(team_small_dragon_percent)的暴君掌控率，需要重视|这一局暴君的掌控率只有百分之$(team_small_dragon_percent)，团队上获得的经济和经验较少，需要多清兵发育|这局的暴君掌控率仅百分之$(team_small_dragon_percent)，不过这游戏主要还是靠意识和团队配合|暴君掌控率只有百分之$(team_small_dragon_percent)不要紧，以主公的实力还是可以带动全场的|暴君掌控率只有百分之$(team_small_dragon_percent)，我们需要赶紧发育|这局我方暴君掌控率只有百分之$(team_small_dragon_percent)，需要稳住发育" />
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 发育－我第一次拿蓝 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我第一次拿蓝" />
+        <attribute NAME="element" VALUE="hero_has_blue_buff" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="1" />
+        <attribute NAME="statistic_operator" VALUE="eq" />
+        <attribute NAME="statistic_value" VALUE="1" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="第一次拿蓝难度12345"/>
+          <attribute NAME="element" VALUE="user_diffcult_level"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="第一次拿蓝"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-发育/蓝buff/第一次拿蓝/12345" />
+              <attribute NAME="match_uri" VALUE="ba2f980d5ee94db6752d31051d2b5bfd"/>
+              <attribute NAME="score" VALUE="10" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="技能冷却时间变短了，可以输出一波了|蓝BUFF到手，技能随便用。|有了蓝buff，可以频繁使用技能消耗敌人|蓝buff能快速回复蓝量，可以使用技能快速清兵或野怪，然后选择是否支援|第一次拿到蓝buff，主公再也不用担心技能CD长了。|有了蓝buff，主公的技能可以放心用了，不用害怕没蓝了|不用回家补蓝了，主公放心用技能|有蓝buff在手，技能放空也不愁|主公有了蓝buff，可以一展宏图，放手大干一场了" />
+              <attribute NAME="tts_speed" VALUE="1.3"/>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 发育－我第一次拿红 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我第一次拿红" />
+        <attribute NAME="element" VALUE="hero_has_red_buff" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="1" />
+        <attribute NAME="statistic_operator" VALUE="eq" />
+        <attribute NAME="statistic_value" VALUE="1" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="第一次拿红难度12345"/>
+          <attribute NAME="element" VALUE="user_diffcult_level"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="第一次拿红"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-发育/红buff/第一次拿红/12345" />
+              <attribute NAME="match_uri" VALUE="017d4b78aa483b46369f619383d5d461"/>
+              <attribute NAME="score" VALUE="10" />
+              <attribute NAME="interval" VALUE="30" />
+              <attribute NAME="match_str" VALUE="伤害增强了，对线不用慌|红BUFF到手，快去输出|有红buff，谁还能逃出主公的手心|有了红buff，再也不用担心敌人跑得比主公快了|红buff到手，主公可以展现真正的力量了|有了红buff，感觉主公的输出更加爆表了|有了红buff，峡谷任主公闯|拿了红buff，尽可能去打团，这样作用更大" />
+              <attribute NAME="tts_speed" VALUE="1.3"/>
+            </node>
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="音频难度12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-音频/发育/红buff/第一次拿红/12345" />
+            <attribute NAME="match_uri" VALUE="3af1783e33933f3da03b1718e0be2d84"/>
+            <attribute NAME="score" VALUE="91" />
+            <attribute NAME="interval" VALUE="9999" />
+            <attribute NAME="match_str" VALUE="红buff到手，主公可以展现真正的力量了" />
+            <attribute NAME="audio" VALUE="C25" />
+            <attribute NAME="tts_speed" VALUE="1.3" />
+            <attribute NAME="audio_play" VALUE="before:1.0" />
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

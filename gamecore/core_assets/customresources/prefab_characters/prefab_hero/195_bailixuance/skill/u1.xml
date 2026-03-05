@@ -1,0 +1,981 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+	<TemplateObjectList>
+		<TemplateObject objectName="self" id="0" isTemp="false" />
+		<TemplateObject objectName="target" id="1" isTemp="false" />
+		<TemplateObject objectName="bullet" id="2" isTemp="true" />
+		<TemplateObject objectName="bullet2" id="3" isTemp="true" />
+		<TemplateObject objectName="dahuaidan" id="4" isTemp="true" />
+	</TemplateObjectList>
+	<RefParamList>
+		<Vector3i name="targetdir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+		<Vector3i name="_BulletDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+	</RefParamList>
+	<Action tag="" length="1.000" loop="false">
+		<Track trackName="SetBehaviourModeTick0" eventType="SetBehaviourModeTick" guid="884649fb-eee1-4f09-8e8c-136817834eb9" enabled="true" useRefParam="false" refParamName="" r="0.900" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SetBehaviourModeTick" time="0.000" isDuration="false" guid="0b7678b6-11e5-416d-b5e9-1ce6f0df5f4d">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="stopMove" value="true" refParamName="" useRefParam="false" />
+				<bool name="clearMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="stopCurSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="delayStopCurSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="deadControl" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SetAttackDirDuration0" eventType="SetAttackDirDuration" guid="13f98c0c-0c95-4e18-aeb2-1fef43e76e8b" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.333" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SetAttackDirDuration" time="0.000" length="0.030" isDuration="true" guid="1d548910-1a00-4ffb-ae3f-b124d7e057f6">
+				<TemplateObject name="attackerId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="ForbidAbilityDuration0" eventType="ForbidAbilityDuration" guid="70d891be-ca4c-4c49-af6f-53ed54d35f4b" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.283" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="ForbidAbilityDuration" time="0.000" length="0.600" isDuration="true" guid="df91f8fc-3891-49ec-82d7-048073b3634f">
+				<TemplateObject name="attackerId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="forbidMove" value="true" refParamName="" useRefParam="false" />
+				<bool name="forbidMoveButCanRotate" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="forceForbidding" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill0" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill1" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill2" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill3" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill4" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill5" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill6" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill7" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkillEX3" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill9" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill10" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterSkill11" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidFilterJointSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidSkillAbort" value="true" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill0" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill1" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill2" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill3" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkillEX3" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill4" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill5" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill7" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill9" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterSkill11" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortFilterDamage" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidMoveRotate" value="false" refParamName="" useRefParam="false" />
+				<bool name="delaySkillAbort" value="true" refParamName="" useRefParam="false" />
+				<bool name="bNoDelaySkillAbortWhenLeave" value="false" refParamName="" useRefParam="false" />
+				<bool name="ImmuneNegative" value="false" refParamName="" useRefParam="false" />
+				<bool name="ImmuneControl" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidEnergyRecover" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidCollisionDetection" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidSelect" value="false" refParamName="" useRefParam="false" />
+				<bool name="abortMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="skillCountAbort" value="false" refParamName="" useRefParam="false" />
+				<bool name="forbidSelectBySkillOrg" value="false" refParamName="" useRefParam="false" />
+				<bool name="beRepressed" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SkillInputCacheDuration0" eventType="SkillInputCacheDuration" guid="43618e12-f288-4877-9d44-4cb1ef89f0a2" enabled="true" useRefParam="false" refParamName="" r="0.467" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SkillInputCacheDuration" time="0.000" length="0.600" isDuration="true" guid="984988d7-4472-4438-bc31-8c9ea122733c">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="cacheSkill" value="true" refParamName="" useRefParam="false" />
+				<bool name="forceCacheSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="cacheMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="forceCacheMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="checkMoveAbortCurSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="checkNoMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="clearCacheMoveWhenEntering" value="false" refParamName="" useRefParam="false" />
+				<bool name="clearCacheMoveWhenLeaving" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SkillInputCacheDuration0" eventType="SkillInputCacheDuration" guid="fa62a33c-f233-4a4a-ac8d-ceb391095a37" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.050" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SkillInputCacheDuration" time="0.400" length="0.200" isDuration="true" guid="e15700b5-61b7-4573-83d6-a2b0c8c48fbe">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="cacheSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="forceCacheSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="cacheMove" value="true" refParamName="" useRefParam="false" />
+				<bool name="forceCacheMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="checkMoveAbortCurSkill" value="false" refParamName="" useRefParam="false" />
+				<bool name="checkNoMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="clearCacheMoveWhenEntering" value="false" refParamName="" useRefParam="false" />
+				<bool name="clearCacheMoveWhenLeaving" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="PlayAnimDuration0" eventType="PlayAnimDuration" guid="9d243092-f160-4189-a9da-f132595032c9" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.650" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="PlayAnimDuration" time="0.000" length="1.000" isDuration="true" guid="7a2f9d50-ee86-4899-afa1-cbcd0ef22d62">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="clipName" value="Spell3" refParamName="" useRefParam="false" />
+				<int name="layer" value="2" refParamName="" useRefParam="false" />
+				<bool name="bLoop" value="false" refParamName="" useRefParam="false" />
+				<float name="crossFadeTime" value="0.050" refParamName="" useRefParam="false" />
+				<float name="startTime" value="0.000" refParamName="" useRefParam="false" />
+				<float name="endTime" value="99999.000" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+				<bool name="playNextAnim" value="true" refParamName="" useRefParam="false" />
+				<bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+				<bool name="multiDirectRunMode" value="false" refParamName="" useRefParam="false" />
+				<bool name="recordAgeEventSeqNum" value="false" refParamName="" useRefParam="false" />
+				<bool name="ignoreIdenticalStateCheck" value="false" refParamName="" useRefParam="false" />
+				<bool name="bResetAniComponent" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SkillCDTriggerTick6" eventType="SkillCDTriggerTick" guid="c0b62198-f5f7-41d5-85be-54cd32c40f8d" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.983" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SkillCDTriggerTick" time="0.000" isDuration="false" guid="f5bb7e04-1a02-49f9-bdd2-927c899774f7">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="useSlotType" value="false" refParamName="" useRefParam="false" />
+				<Enum name="slotType" value="0" refParamName="" useRefParam="false">
+					<uint name="普通" />
+					<uint name="技能1" />
+					<uint name="技能2" />
+					<uint name="技能3" />
+					<uint name="技能4" />
+				</Enum>
+				<bool name="forbidTriggerRepeatedly" value="false" refParamName="" useRefParam="false" />
+				<int name="triggerRatio" value="0" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="HitTriggerTick0" eventType="HitTriggerTick" guid="a63481a5-4a9a-46ac-b21f-65055bea5db6" enabled="true" useRefParam="false" refParamName="" r="0.700" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="HitTriggerTick" time="0.000" isDuration="false" guid="c68c9940-12a7-484f-a358-f75191fb83fe">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="triggerId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bulletHit" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="victimId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="lastHit" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSkillCombineChoose" value="false" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1" value="195350" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineTag" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_1" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_2" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_3" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineTag" value="0" refParamName="" useRefParam="false" />
+				<bool name="bCheckSight" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFindTargetByRotateBodyBullet" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="GetLinkedActorTick0" eventType="GetLinkedActorTick" guid="c98ccaed-72fb-41b7-955e-9e0b7ac4f92a" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.233" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="GetLinkedActorTick" time="0.000" isDuration="false" guid="5134cd50-4f61-40f7-9a5a-89c86fb14eb3">
+				<TemplateObject name="tempId" objectName="dahuaidan" id="4" isTemp="true" refParamName="" useRefParam="false" />
+				<TemplateObject name="srcId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bIsHostHeroGetCallActor" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsHostHeroGetMonster" value="false" refParamName="" useRefParam="false" />
+				<int name="monsterId" value="-1" refParamName="" useRefParam="false" />
+				<bool name="bDoesMonsterFollowSummonerHorizon" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsCallActorGetHostHero" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsMonsterGetHostHero" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsGetSpecialHurtTarget" value="true" refParamName="" useRefParam="false" />
+				<bool name="bIsGetMoveToNearbyTargetActor" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsGetMoveToNearbySrcActor" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SpawnObjectDuration0" eventType="SpawnObjectDuration" guid="78889045-e1b6-4a89-ab7b-9ef9f843be67" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.733" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SpawnObjectDuration" time="0.000" length="0.600" isDuration="true" guid="671b1b7a-5e10-4be5-9cef-d5211589669b">
+				<TemplateObject name="targetId" objectName="bullet" id="2" isTemp="true" refParamName="" useRefParam="false" />
+				<TemplateObject name="parentId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bTransNotFollowParent" value="false" refParamName="" useRefParam="false" />
+				<bool name="bDirNotFollowedByParent" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="dahuaidan" id="4" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bUseSpawnPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTargetPosition" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="targetPosition" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseAbsoluteDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<String name="prefabName" value="prefab_characters/commonempty" refParamName="" useRefParam="false" />
+				<bool name="bMoveCollision" value="false" refParamName="" useRefParam="false" />
+				<bool name="recreateExisting" value="true" refParamName="" useRefParam="false" />
+				<bool name="superTranslation" value="false" refParamName="" useRefParam="false" />
+				<bool name="modifyTranslation" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="translation" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="modifyTranslationAlongNavMesh" value="false" refParamName="" useRefParam="false" />
+				<bool name="modifyDirection" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="direction" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="bRotation" value="false" refParamName="" useRefParam="false" />
+				<int name="yRotation" value="0" refParamName="" useRefParam="false" />
+				<bool name="modifyScaling" value="false" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToAnimation" value="true" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="false" refParamName="" useRefParam="false" />
+				<int name="sightRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="SightRadiusGrowth" value="0" refParamName="" useRefParam="false" />
+				<bool name="bVisibleByFow" value="true" refParamName="" useRefParam="false" />
+				<bool name="bCheckVisibleByShape" value="false" refParamName="" useRefParam="false" />
+				<bool name="bParentVisibility" value="false" refParamName="" useRefParam="false" />
+				<bool name="bEyeObj" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBlockAllCamp" value="false" refParamName="" useRefParam="false" />
+				<int name="EyeLifeTime" value="0" refParamName="" useRefParam="false" />
+				<bool name="bEyeUseParentCamp" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBlockObj" value="false" refParamName="" useRefParam="false" />
+				<int name="EyeLiftTimeGrowth" value="0" refParamName="" useRefParam="false" />
+				<int name="EyePerishAdvTime" value="5000" refParamName="" useRefParam="false" />
+				<int name="EyeCfgIdByMonster" value="0" refParamName="" useRefParam="false" />
+				<bool name="bInvisibleBullet" value="false" refParamName="" useRefParam="false" />
+				<bool name="bForbidBulletInObstacle" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSpawnInOriginatorPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSpawnInOriginPosWhenDeviate" value="false" refParamName="" useRefParam="false" />
+				<int name="distanceRatio" value="-1" refParamName="" useRefParam="false" />
+				<bool name="bRecordObjPosition" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="recordTargeID" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bRandomPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="randomRange" value="0" refParamName="" useRefParam="false" />
+				<int name="randomPrecision" value="10" refParamName="" useRefParam="false" />
+				<String name="avoidAreaTag" value="" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="MoveBulletDuration0" eventType="MoveBulletDuration" guid="9c5425da-0e74-458a-a592-08bb71a0196e" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.983" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="MoveBulletDuration" time="0.000" length="0.100" isDuration="true" guid="3011366f-6363-4a96-9867-257b17c5e0fd">
+				<TemplateObject name="targetId" objectName="bullet" id="2" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="destId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<Vector3i name="targetPosition" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<Vector3i name="offsetDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="bRandomDir" value="false" refParamName="" useRefParam="false" />
+				<int name="randomDirRange" value="360" refParamName="" useRefParam="false" />
+				<bool name="bGroupBullets" value="false" refParamName="" useRefParam="false" />
+				<int name="groupBulletCount" value="0" refParamName="" useRefParam="false" />
+				<int name="totalDegree" value="0" refParamName="" useRefParam="false" />
+				<Enum name="MoveType" value="2" refParamName="" useRefParam="false">
+					<uint name="指定目标" />
+					<uint name="指定位置" />
+					<uint name="指定朝向" />
+				</Enum>
+				<int name="randomMoveRange" value="15000" refParamName="" useRefParam="false" />
+				<bool name="bFindTargetByRotateBodyBullet" value="false" refParamName="" useRefParam="false" />
+				<int name="distance" value="4000" refParamName="" useRefParam="false" />
+				<bool name="bChargingEffect" value="false" refParamName="" useRefParam="false" />
+				<int name="chargingDistance" value="0" refParamName="" useRefParam="false" />
+				<bool name="bResetMoveDistance" value="false" refParamName="" useRefParam="false" />
+				<int name="velocity" value="40000" refParamName="" useRefParam="false" />
+				<int name="acceleration" value="0" refParamName="" useRefParam="false" />
+				<int name="gravity" value="0" refParamName="" useRefParam="false" />
+				<bool name="bMoveRotate" value="true" refParamName="" useRefParam="false" />
+				<bool name="bAdjustSpeed" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletUseDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseMapCenterDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bDirToIndicator" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsUseReferenceDirActor" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIsUseReferenceDirActorFrom" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="referenceDirActorId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordEnterPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordPosCalcDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bReachDestStop" value="true" refParamName="" useRefParam="false" />
+				<bool name="bMoveOnXAxis" value="false" refParamName="" useRefParam="false" />
+				<bool name="bRecordPosOnEnter" value="false" refParamName="" useRefParam="false" />
+				<int name="distanceZ0" value="0" refParamName="" useRefParam="false" />
+				<int name="distanceZ1" value="0" refParamName="" useRefParam="false" />
+				<int name="distanceX" value="0" refParamName="" useRefParam="false" />
+				<bool name="bRandomPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="randomPositionRange" value="0" refParamName="" useRefParam="false" />
+				<bool name="bTargetPrecisePosition" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="1d979c1b-ecd1-4ba1-8ba1-5db89ec7fd09" enabled="true" useRefParam="false" refParamName="" r="0.517" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.000" isDuration="false" guid="c7580aa9-3cba-41b3-a7e5-078aa6cc4695">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_attack_spell01a" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="0.500" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.500" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="909cbf73-30b8-426f-baea-2a7412d212ee" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.817" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.000" isDuration="false" guid="a447703f-a90c-4b48-918c-a21886eebc31">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_attack_spell03G" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="0.500" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.500" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="FilterTargetDistance0" eventType="FilterTargetDistance" guid="7e3a71da-624b-4a99-b19a-836f90d3d0b8" enabled="true" useRefParam="false" refParamName="" r="0.283" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="FilterTargetDistance" time="0.000" isDuration="false" guid="eb57ba8e-e6ce-4405-bf92-8964103fa25f">
+				<TemplateObject name="sourceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="targetId" objectName="dahuaidan" id="4" isTemp="false" refParamName="" useRefParam="false" />
+				<int name="distance" value="10000" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="MoveActorDuration0" eventType="MoveActorDuration" guid="72e3f95a-44c7-490b-89fb-db4ac2269c8b" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.033" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Condition id="13" guid="7e3a71da-624b-4a99-b19a-836f90d3d0b8" status="true" />
+			<Event eventName="MoveActorDuration" time="0.100" length="0.350" isDuration="true" guid="6b80ef74-19d9-42a4-86b6-43b5a7c38e37">
+				<Enum name="moveType" value="0" refParamName="" useRefParam="false">
+					<uint name="指定目标" />
+					<uint name="指定位置" />
+					<uint name="指定朝向" />
+				</Enum>
+				<TemplateObject name="actorId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bUseSkillDir" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="destId" objectName="bullet" id="2" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bMoveToRealTimePosition" value="false" refParamName="" useRefParam="false" />
+				<int name="moveDistance" value="0" refParamName="" useRefParam="false" />
+				<int name="chargingMoveDistance" value="0" refParamName="" useRefParam="false" />
+				<int name="maxMoveDistance" value="0" refParamName="" useRefParam="false" />
+				<int name="minMoveDistance" value="0" refParamName="" useRefParam="false" />
+				<int name="moveSpeed" value="25000" refParamName="" useRefParam="false" />
+				<int name="acceleration" value="0" refParamName="" useRefParam="false" />
+				<Vector3i name="destPos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<Vector3i name="moveDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="enableRotate" value="true" refParamName="" useRefParam="false" />
+				<int name="rotationTime" value="0" refParamName="" useRefParam="false" />
+				<bool name="teleport" value="false" refParamName="" useRefParam="false" />
+				<bool name="IgnoreCollision" value="true" refParamName="" useRefParam="false" />
+				<bool name="bStayInCurrentPosWhenStop" value="false" refParamName="" useRefParam="false" />
+				<bool name="bRecordPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="recordPosId" value="0" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="backPosId" value="0" refParamName="" useRefParam="false" />
+				<bool name="bUseSpwanObjRecordPosition" value="false" refParamName="" useRefParam="false" />
+				<bool name="bForbidMoveFollowing" value="false" refParamName="" useRefParam="false" />
+				<bool name="bIgnoreAreaLimit" value="false" refParamName="" useRefParam="false" />
+				<bool name="bCheckNoMove" value="false" refParamName="" useRefParam="false" />
+				<bool name="bAdjustSpeed" value="false" refParamName="" useRefParam="false" />
+				<Enum name="checkType" value="0" refParamName="" useRefParam="false">
+					<uint name="移动正常结束" />
+					<uint name="触碰阻挡" />
+					<uint name="结束（包含以上两种情况）" />
+				</Enum>
+				<int name="collisionCheckDistanceOffset" value="0" refParamName="" useRefParam="false" />
+				<int name="collisionCheckWidth" value="0" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SpawnObjectDuration0" eventType="SpawnObjectDuration" guid="b125b2c1-3742-407f-a807-306b0170f5db" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.467" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SpawnObjectDuration" time="0.100" length="0.350" isDuration="true" guid="969ad660-a819-492e-91f5-4bbf46e55fdb">
+				<TemplateObject name="targetId" objectName="bullet2" id="3" isTemp="true" refParamName="" useRefParam="false" />
+				<TemplateObject name="parentId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bTransNotFollowParent" value="false" refParamName="" useRefParam="false" />
+				<bool name="bDirNotFollowedByParent" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="dahuaidan" id="4" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bUseSpawnPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTargetPosition" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="targetPosition" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseRecordDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseAbsoluteDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<String name="prefabName" value="prefab_characters/commonempty" refParamName="" useRefParam="false" />
+				<bool name="bMoveCollision" value="false" refParamName="" useRefParam="false" />
+				<bool name="recreateExisting" value="true" refParamName="" useRefParam="false" />
+				<bool name="superTranslation" value="false" refParamName="" useRefParam="false" />
+				<bool name="modifyTranslation" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="translation" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="modifyTranslationAlongNavMesh" value="false" refParamName="" useRefParam="false" />
+				<bool name="modifyDirection" value="true" refParamName="" useRefParam="false" />
+				<Vector3i name="direction" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<bool name="bRotation" value="false" refParamName="" useRefParam="false" />
+				<int name="yRotation" value="0" refParamName="" useRefParam="false" />
+				<bool name="modifyScaling" value="false" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToAnimation" value="true" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="false" refParamName="" useRefParam="false" />
+				<int name="sightRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="SightRadiusGrowth" value="0" refParamName="" useRefParam="false" />
+				<bool name="bVisibleByFow" value="true" refParamName="" useRefParam="false" />
+				<bool name="bCheckVisibleByShape" value="false" refParamName="" useRefParam="false" />
+				<bool name="bParentVisibility" value="false" refParamName="" useRefParam="false" />
+				<bool name="bEyeObj" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBlockAllCamp" value="false" refParamName="" useRefParam="false" />
+				<int name="EyeLifeTime" value="0" refParamName="" useRefParam="false" />
+				<bool name="bEyeUseParentCamp" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBlockObj" value="false" refParamName="" useRefParam="false" />
+				<int name="EyeLiftTimeGrowth" value="0" refParamName="" useRefParam="false" />
+				<int name="EyePerishAdvTime" value="5000" refParamName="" useRefParam="false" />
+				<int name="EyeCfgIdByMonster" value="0" refParamName="" useRefParam="false" />
+				<bool name="bInvisibleBullet" value="false" refParamName="" useRefParam="false" />
+				<bool name="bForbidBulletInObstacle" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSpawnInOriginatorPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSpawnInOriginPosWhenDeviate" value="false" refParamName="" useRefParam="false" />
+				<int name="distanceRatio" value="-1" refParamName="" useRefParam="false" />
+				<bool name="bRecordObjPosition" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="recordTargeID" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bRandomPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="randomRange" value="0" refParamName="" useRefParam="false" />
+				<int name="randomPrecision" value="10" refParamName="" useRefParam="false" />
+				<String name="avoidAreaTag" value="" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SetCollisionTick0" eventType="SetCollisionTick" guid="898e87f9-0c34-426e-acfb-38d6f6010977" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.683" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SetCollisionTick" time="0.100" isDuration="false" guid="afbe8839-40f0-451e-b52e-aad1773ed3f7">
+				<TemplateObject name="targetId" objectName="bullet2" id="3" isTemp="false" refParamName="" useRefParam="false" />
+				<Enum name="type" value="0" refParamName="" useRefParam="false">
+					<uint name="BOX" />
+					<uint name="SPHERE" />
+					<uint name="CYLINDERSECTOR" />
+				</Enum>
+				<Vector3i name="Pos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<Vector3i name="Size" x="3000" y="10000" z="3000" refParamName="" useRefParam="false" />
+				<Vector3i name="SizeGrowthValue" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<Vector3i name="boxSizeAffectedByEnergy" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+				<int name="Radius" value="0" refParamName="" useRefParam="false" />
+				<int name="RadiusGrowthValue" value="0" refParamName="" useRefParam="false" />
+				<int name="RadiusGrowthValueWithEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="ExternalRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="ExternalRadiusGrowthValue" value="0" refParamName="" useRefParam="false" />
+				<int name="InnerRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="InnerRadiusGrowthValue" value="0" refParamName="" useRefParam="false" />
+				<int name="SectorRadius" value="1000" refParamName="" useRefParam="false" />
+				<int name="SectorInnerRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="Height" value="500" refParamName="" useRefParam="false" />
+				<int name="Degree" value="160" refParamName="" useRefParam="false" />
+				<int name="Rotation" value="160" refParamName="" useRefParam="false" />
+				<int name="SectorRadiusGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="SectorInnerRadiusGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="HeightGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="DegreeGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="RotationGrow" value="0" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="HitTriggerDuration0" eventType="HitTriggerDuration" guid="241bdacf-837f-462c-89f7-dbd47bc4bae0" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.100" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="HitTriggerDuration" time="0.100" length="0.350" isDuration="true" guid="c3eff6fa-704b-4947-890d-8d272a305989">
+				<TemplateObject name="triggerId" objectName="bullet2" id="3" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="attackerId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="specifiedActorId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="hitTargetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<int name="triggerInterval" value="30" refParamName="" useRefParam="false" />
+				<int name="TriggerActorInterval" value="30" refParamName="" useRefParam="false" />
+				<bool name="bFilterEnemy" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterFriend" value="true" refParamName="" useRefParam="false" />
+				<bool name="bFilterHero" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterLevelDynamicHero" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFileterMonter" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterMonsterShieldSoldier" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterMonsterShieldCreep" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterSoldierType" value="false" refParamName="" useRefParam="false" />
+				<int name="filterSoldierType" value="0" refParamName="" useRefParam="false" />
+				<bool name="bFilterMonsterShieldBoss" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterMonsterShieldsoldierType" value="false" refParamName="" useRefParam="false" />
+				<int name="soldierType" value="0" refParamName="" useRefParam="false" />
+				<bool name="bFilterMonsterShieldPVEMonster" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFileterOrgan" value="true" refParamName="" useRefParam="false" />
+				<int name="bFilterOrganShieldOrganSubType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="bFilterInteractItem" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterEye" value="true" refParamName="" useRefParam="false" />
+				<bool name="bFilterCallActor" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterMyself" value="true" refParamName="" useRefParam="false" />
+				<bool name="bFilterDead" value="true" refParamName="" useRefParam="false" />
+				<bool name="bFilterAlive" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterCurrentTarget" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFilterDeadControlHero" value="true" refParamName="" useRefParam="false" />
+				<bool name="bFilterMoveDirection" value="false" refParamName="" useRefParam="false" />
+				<int name="Angle" value="-1" refParamName="" useRefParam="false" />
+				<bool name="bFilterFriendWithoutSelf" value="false" refParamName="" useRefParam="false" />
+				<int name="TriggerActorCount" value="32" refParamName="" useRefParam="false" />
+				<Enum name="SelectMode" value="0" refParamName="" useRefParam="false">
+					<uint name="随机选择" />
+					<uint name="血量选择" />
+					<uint name="按眼的规则选择" />
+					<uint name="距离选择" />
+					<uint name="Ad+Ap最大选择" />
+				</Enum>
+				<int name="CollideMaxCount" value="1" refParamName="" useRefParam="false" />
+				<bool name="bNotTriggerSameActor" value="false" refParamName="" useRefParam="false" />
+				<bool name="bEdgeCheck" value="false" refParamName="" useRefParam="false" />
+				<bool name="bExtraBuff" value="false" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_1" value="195310" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_2" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_3" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<bool name="bCreateNeededSkillContext" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTriggerBullet" value="false" refParamName="" useRefParam="false" />
+				<int name="spawnBulletCountMin" value="0" refParamName="" useRefParam="false" />
+				<int name="spawnBulletCountMinGrowthValue" value="0" refParamName="" useRefParam="false" />
+				<bool name="bUseRandomBullet" value="false" refParamName="" useRefParam="false" />
+				<Array name="randomBulletActionNameArray1" refParamName="" useRefParam="false" type="String" />
+				<Array name="randomBulletActionNameArray2" refParamName="" useRefParam="false" type="String" />
+				<int name="extraBulletTargetPosDistance" value="0" refParamName="" useRefParam="false" />
+				<int name="extraBulletRandRadius" value="0" refParamName="" useRefParam="false" />
+				<int name="spawnBulletEpCost" value="0" refParamName="" useRefParam="false" />
+				<int name="spawnBulletWeight" value="0" refParamName="" useRefParam="false" />
+				<bool name="bTriggerStrengthenBullet" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseBulletNameArray" value="false" refParamName="" useRefParam="false" />
+				<int name="spawnBulletNeedContinuousCollideTime" value="0" refParamName="" useRefParam="false" />
+				<String name="BulletActionName" value="" refParamName="" useRefParam="false" />
+				<String name="StrengthenBulletActionName" value="" refParamName="" useRefParam="false" />
+				<Array name="bulletActionNameArray" refParamName="" useRefParam="false" type="String" />
+				<Array name="strengthenBulletActionNameArray" refParamName="" useRefParam="false" type="String" />
+				<Enum name="spawnBulletTag" value="0" refParamName="" useRefParam="false">
+					<uint name="无tag" />
+					<uint name="占位" />
+					<uint name="普通火种" />
+					<uint name="一段火种" />
+					<uint name="二段火种" />
+					<uint name="风" />
+					<uint name="" />
+				</Enum>
+				<String name="BulletActionName2" value="" refParamName="" useRefParam="false" />
+				<Enum name="spawnBulletTag2" value="0" refParamName="" useRefParam="false">
+					<uint name="无tag" />
+					<uint name="占位" />
+					<uint name="普通火种" />
+					<uint name="一段火种" />
+					<uint name="二段火种" />
+					<uint name="风" />
+					<uint name="子弹移动路径" />
+					<uint name="" />
+				</Enum>
+				<int name="spawnBulletTypeId" value="0" refParamName="" useRefParam="false" />
+				<int name="spawnBulletUpperLimit" value="0" refParamName="" useRefParam="false" />
+				<String name="bulletUpperLimitActionName" value="" refParamName="" useRefParam="false" />
+				<TemplateObject name="bulletReferenceObjectId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<Enum name="referenceObjectProperty" value="0" refParamName="" useRefParam="false">
+					<uint name="位置和朝向" />
+					<uint name="仅位置" />
+					<uint name="仅朝向" />
+					<uint name="" />
+				</Enum>
+				<bool name="bDestroyedBySpecialBullet" value="false" refParamName="" useRefParam="false" />
+				<bool name="bAgeImmeExcute" value="false" refParamName="" useRefParam="false" />
+				<int name="spawnBulletTypeId2" value="0" refParamName="" useRefParam="false" />
+				<int name="spawnBulletUpperLimit2" value="0" refParamName="" useRefParam="false" />
+				<String name="bulletUpperLimitActionName2" value="" refParamName="" useRefParam="false" />
+				<bool name="bDestroyedBySpecialBullet2" value="false" refParamName="" useRefParam="false" />
+				<bool name="bAgeImmeExcute2" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="bulletReferenceObjectId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<Enum name="referenceObjectProperty2" value="0" refParamName="" useRefParam="false">
+					<uint name="位置和朝向" />
+					<uint name="仅位置" />
+					<uint name="仅朝向" />
+					<uint name="" />
+				</Enum>
+				<bool name="bUseTriggerObj" value="true" refParamName="" useRefParam="false" />
+				<bool name="bTargetOnlyCheckLocation" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTriggerActorAsLimitMovementAreaRefObj" value="false" refParamName="" useRefParam="false" />
+				<bool name="bOnlyTriggerBullet" value="false" refParamName="" useRefParam="false" />
+				<Enum name="triggerBulletTag" value="0" refParamName="" useRefParam="false">
+					<uint name="无tag限制" />
+					<uint name="所有火种" />
+					<uint name="普通火种" />
+					<uint name="一段火种" />
+					<uint name="二段火种" />
+					<uint name="风" />
+					<uint name="" />
+				</Enum>
+				<bool name="bOnlyTriggerSelfSpawnedBullet" value="false" refParamName="" useRefParam="false" />
+				<bool name="bOnlyTriggerTargetInSourceCircle" value="false" refParamName="" useRefParam="false" />
+				<bool name="bOnlyTriggerSourceInTargetCircle" value="false" refParamName="" useRefParam="false" />
+				<bool name="bOnlyTriggerSpecificIdenticalBulletOnce" value="false" refParamName="" useRefParam="false" />
+				<bool name="bStopCurrentActionSkillIfCanNotTrigger" value="false" refParamName="" useRefParam="false" />
+				<int name="triggerDistance" value="0" refParamName="" useRefParam="false" />
+				<bool name="bCheckSight" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTriggerMode" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTriggerBounceBullet" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="refActorId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bRandomPosition" value="false" refParamName="" useRefParam="false" />
+				<int name="randomRange" value="0" refParamName="" useRefParam="false" />
+				<bool name="bCheckFirstTrigger" value="false" refParamName="" useRefParam="false" />
+				<bool name="bRecordHitTarget" value="false" refParamName="" useRefParam="false" />
+				<bool name="bTriggerWhenLeave" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="6d9257b1-8f10-4404-a01f-228b3f6e18fb" enabled="false" useRefParam="false" refParamName="" r="1.000" g="0.783" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.100" isDuration="false" guid="309f7d57-3749-4757-b7df-4a65592715ef">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03d" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="f89b141c-02f3-4a76-8de2-2da7870b687f" enabled="false" useRefParam="false" refParamName="" r="1.000" g="0.183" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.180" isDuration="false" guid="44699d6f-7616-4ac1-9369-42c8c57359f2">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03d" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="66e3dec6-51f0-48c9-ad47-54e630db6bfa" enabled="true" useRefParam="false" refParamName="" r="0.850" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.260" isDuration="false" guid="ad642623-fd2f-4ca3-8142-392a2d20626d">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03d" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="6e973c67-729c-42da-9faf-3c3a585dc69e" enabled="false" useRefParam="false" refParamName="" r="0.217" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.340" isDuration="false" guid="f4343f25-71b4-4a30-bf08-cd326b48da8e">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03d" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="bc1e885c-ae5e-4d83-932d-db6df807ce9c" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.100" isDuration="false" guid="bf642e65-3e56-48ff-9f18-9da1681115f1">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03a" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="91e07223-cb3e-4110-baa8-eadb3e40457b" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.233" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.180" isDuration="false" guid="c0e524f0-53f5-49e3-bc26-aaaede9d51b3">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03b" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="afe34d1f-b2c6-46ca-a93f-8859a0fc2bc8" enabled="true" useRefParam="false" refParamName="" r="0.783" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.260" isDuration="false" guid="eab2f8ce-09ee-4152-bdbd-b3afb797829b">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03a" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="6d4890b4-e812-4fc8-af25-db9db7af421d" enabled="true" useRefParam="false" refParamName="" r="0.933" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticleTick" time="0.340" isDuration="false" guid="7e83b078-4c93-4f51-a9f3-e70896938c0e">
+				<TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/195_bailixuance/xuance_hurt_spell03b" refParamName="" useRefParam="false" />
+				<float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+				<int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+				<int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="SkillUseCacheTick0" eventType="SkillUseCacheTick" guid="868ccf5c-8948-4347-9974-e0d5235001da" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.383" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="SkillUseCacheTick" time="0.600" isDuration="false" guid="eedca9d7-3fae-424d-90b4-e0be1e619ae6">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="excuteMoveCmd" value="true" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="HitTriggerTick0" eventType="HitTriggerTick" guid="db8d8310-5761-475d-89fb-30df1b1d4fef" enabled="false" useRefParam="false" refParamName="" r="1.000" g="0.850" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="HitTriggerTick" time="0.600" isDuration="false" guid="46978982-71fe-4c4b-9e54-ac5f5c001513">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="triggerId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bulletHit" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="victimId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="lastHit" value="false" refParamName="" useRefParam="false" />
+				<bool name="bSkillCombineChoose" value="false" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1" value="180260" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineTag" value="0" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="SelfSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_1" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_2" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombine_3" value="0" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_1_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_2_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineID_3_Probability" value="100" refParamName="" useRefParam="false" />
+				<int name="TargetSkillCombineTag" value="0" refParamName="" useRefParam="false" />
+				<bool name="bCheckSight" value="false" refParamName="" useRefParam="false" />
+				<bool name="bFindTargetByRotateBodyBullet" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="TriggerParticle0" eventType="TriggerParticle" guid="c3cee6a4-ca3d-41f0-8898-e89cfa71e3e9" enabled="false" useRefParam="false" refParamName="" r="1.000" g="0.883" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="TriggerParticle" time="0.000" length="0.900" isDuration="true" guid="c830f9cb-632a-499e-9e16-a726e905e96e">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<bool name="bIgnoreParticleWhenTargetDead" value="false" refParamName="" useRefParam="false" />
+				<bool name="bDirNotFollowedByParent" value="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="resourceName" value="prefab_skill_effects/hero_skill_effects/180_nezha/nezha_attack02_spell01" refParamName="" useRefParam="false" />
+				<String name="bindPointName" value="Bip001" refParamName="" useRefParam="false" />
+				<Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+				<Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+				<bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+				<bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+				<int name="layer" value="0" refParamName="" useRefParam="false" />
+				<bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+				<String name="tag" value="" refParamName="" useRefParam="false" />
+				<bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+				<int name="extend" value="10" refParamName="" useRefParam="false" />
+				<bool name="bOnlyFollowPos" value="false" refParamName="" useRefParam="false" />
+				<bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+				<int name="iDelayDisappearTime" value="500" refParamName="" useRefParam="false" />
+				<bool name="bPartyDelayDisppear" value="false" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+				<bool name="bAffectedByParentLogic" value="false" refParamName="" useRefParam="false" />
+				<int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleScaleDynamicGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+				<int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="PlayHeroSoundTick7" eventType="PlayHeroSoundTick" guid="5b80c442-4949-438d-88e1-70c3cc59a011" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.800" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="PlayHeroSoundTick" time="0.000" isDuration="false" guid="1cdc517c-3ea9-4f06-a63b-c42d4064824a">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="eventName" value="Play_BaiLiXuanCe_Skill_S_C" refParamName="" useRefParam="false" />
+				<String name="eventName2D" value="" refParamName="" useRefParam="false" />
+				<bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+		<Track trackName="PlayHeroSoundTick16" eventType="PlayHeroSoundTick" guid="22c0498e-5c3c-4c05-8614-3f81fe651adf" enabled="true" useRefParam="false" refParamName="" r="0.733" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true" OrConditions="false">
+			<Event eventName="PlayHeroSoundTick" time="0.004" isDuration="false" guid="ba35160c-8df4-406c-8c8d-a91ecb06ee96">
+				<TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+				<String name="eventName" value="Play_BaiLiXuanCe_VO_Skill_C" refParamName="" useRefParam="false" />
+				<String name="eventName2D" value="" refParamName="" useRefParam="false" />
+				<bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+			</Event>
+		</Track>
+	</Action>
+</Project>

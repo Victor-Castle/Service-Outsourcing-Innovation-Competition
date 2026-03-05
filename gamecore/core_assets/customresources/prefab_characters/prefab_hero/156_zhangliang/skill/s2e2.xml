@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="攻击者" id="0" isTemp="false" />
+    <TemplateObject objectName="target" id="1" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="1.500" loop="false">
+    <Track trackName="FilterTargetType0" eventType="FilterTargetType" guid="b866f033-9134-47b3-a73f-aeb60a8c3417" enabled="true" lod="0" useRefParam="false" refParamName="" r="0.900" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="FilterTargetType" time="0.000" isDuration="false" guid="09eba700-d74e-4aec-b382-914068fbbee8">
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bFilterHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bFilterCallActor" value="true" refParamName="" useRefParam="false" />
+        <bool name="bFilterMonsterNonAdvanced" value="false" refParamName="" useRefParam="false" />
+        <bool name="bFilterMonsterAdvanced" value="true" refParamName="" useRefParam="false" />
+        <bool name="bFilterOrgan" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetBehaviourModeTick0" eventType="SetBehaviourModeTick" guid="1eec77d1-9290-4dde-a4d6-c7c32db225d5" enabled="false" lod="0" useRefParam="false" refParamName="" r="0.900" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="b866f033-9134-47b3-a73f-aeb60a8c3417" status="true" />
+      <Event eventName="SetBehaviourModeTick" time="0.000" isDuration="false" guid="ec599f55-e837-48f0-bb55-947b60eb2c37">
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="stopMove" value="true" refParamName="" useRefParam="false" />
+        <bool name="clearMove" value="true" refParamName="" useRefParam="false" />
+        <bool name="stopCurSkill" value="true" refParamName="" useRefParam="false" />
+        <bool name="delayStopCurSkill" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="3760fc0a-77d4-4141-b0ec-88d2e674beec" enabled="false" lod="0" useRefParam="false" refParamName="" r="0.000" g="0.817" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerParticleTick" time="0.000" isDuration="false" guid="bc04d87f-ea3e-4577-92c8-4cc40375f6ed">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="resourceName" value="prefab_skill_effects/hero_skill_effects/156_zhangliang/zhangliang_hurt_01" refParamName="" useRefParam="false" />
+        <float name="lifeTime" value="1.000" refParamName="" useRefParam="false" />
+        <String name="bindPointName" value="" refParamName="" useRefParam="false" />
+        <Vector3 name="bindPosOffset" x="0.000" y="1.000" z="0.000" refParamName="" useRefParam="false" />
+        <EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+        <String name="tag" value="" refParamName="" useRefParam="false" />
+        <bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+        <int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+        <int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+        <int name="extend" value="10" refParamName="" useRefParam="false" />
+        <bool name="bUseSkin" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ForbidAbilityDuration0" eventType="ForbidAbilityDuration" guid="bbdf4ed9-5f75-47e5-a9ea-7e1bcd94aa4c" enabled="false" lod="0" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.900" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="b866f033-9134-47b3-a73f-aeb60a8c3417" status="true" />
+      <Event eventName="ForbidAbilityDuration" time="0.000" length="0.500" isDuration="true" guid="18377b4e-021e-457f-8fdf-058f89b20f42">
+        <TemplateObject name="attackerId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="forbidMove" value="true" refParamName="" useRefParam="false" />
+        <bool name="forbidSkill" value="true" refParamName="" useRefParam="false" />
+        <bool name="forbidSkillAbort" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterSkill0" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterSkill1" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterSkill2" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterSkill3" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterSkill4" value="false" refParamName="" useRefParam="false" />
+        <bool name="abortFilterMove" value="false" refParamName="" useRefParam="false" />
+        <bool name="forbidMoveRotate" value="true" refParamName="" useRefParam="false" />
+        <bool name="delaySkillAbort" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimDuration0" eventType="PlayAnimDuration" guid="a816012a-e4d3-497f-97d3-f363c80f6f36" enabled="false" lod="0" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.917" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="b866f033-9134-47b3-a73f-aeb60a8c3417" status="true" />
+      <Event eventName="PlayAnimDuration" time="0.000" length="0.500" isDuration="true" guid="e471417f-ad83-4fdb-a672-2ddb631ed131">
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Hit" refParamName="" useRefParam="false" />
+        <int name="layer" value="1" refParamName="" useRefParam="false" />
+        <bool name="bLoop" value="false" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.100" refParamName="" useRefParam="false" />
+        <float name="startTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="endTime" value="99999.000" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="playNextAnim" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillFuncInstant0" eventType="SkillFuncInstant" guid="ca31d625-85a9-4374-8330-7df64d03e911" enabled="true" lod="0" useRefParam="false" refParamName="" r="1.000" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillFuncInstant" time="0.000" isDuration="false" guid="f4061c6c-4dce-405a-8cd5-1d496f07fba9">
+        <Enum name="SkillFuncType" value="1" refParamName="" useRefParam="false">
+          <uint name="物理伤害" />
+          <uint name="法术伤害" />
+          <uint name="真实伤害" />
+          <uint name="回复生命值" />
+          <uint name="增加攻击速度" />
+          <uint name="减少攻击速度" />
+          <uint name="增加移动速度" />
+          <uint name="减少移动速度" />
+          <uint name="提高攻击力" />
+          <uint name="降低攻击力" />
+          <uint name="吸血" />
+          <uint name="增加护甲" />
+          <uint name="减少护甲" />
+          <uint name="增加抗性" />
+          <uint name="减少抗性" />
+          <uint name="免疫效果" />
+          <uint name="减少技能CD" />
+          <uint name="增加法术强度" />
+          <uint name="减少法术强度" />
+          <uint name="增加暴击率" />
+          <uint name="减少暴击率" />
+          <uint name="增加最大生命" />
+          <uint name="减少最大生命" />
+          <uint name="增加物理穿透" />
+          <uint name="减少物理穿透" />
+          <uint name="增加法术穿透" />
+          <uint name="减少法术穿透" />
+          <uint name="护盾" />
+          <uint name="增加技能印记" />
+          <uint name="触发技能印记" />
+          <uint name="免疫伤害" />
+          <uint name="免疫控制" />
+          <uint name="迅速复活" />
+          <uint name="法球效果" />
+          <uint name="驱散效果" />
+          <uint name="物理吸血" />
+          <uint name="法术吸血" />
+          <uint name="伤害免疫率" />
+          <uint name="获取视野效果" />
+          <uint name="隐身效果" />
+          <uint name="伤害输出率效果" />
+          <uint name="韧性率效果" />
+          <uint name="冷却缩减效果" />
+          <uint name="抗暴率效果" />
+          <uint name="条件伤害输出率效果" />
+          <uint name="忽略RVO" />
+          <uint name="生命条件效果" />
+          <uint name="更换血条风格" />
+          <uint name="目标伤害加成效果" />
+          <uint name="击杀经验加成效果" />
+          <uint name="增加经验效果" />
+          <uint name="受控额外效果" />
+          <uint name="免疫暴击效果" />
+          <uint name="限制最大伤害效果" />
+          <uint name="免疫致命伤害效果" />
+        </Enum>
+      </Event>
+    </Track>
+  </Action>
+</Project>

@@ -1,0 +1,127 @@
+### tactics map config ###
+map_pos_center1=-9154,48,-19950
+map_pos_center2=-9235,48,-20031
+map_pos_boundary_up=-15530,48,-4727
+map_pos_boundary_down=-10971,48,-21767
+map_split_edge_length=1000
+map_view_distance=15000
+map_length=113000
+game_type=1v1
+map_type=view_map
+map_pos_center=0,0,0
+
+### tactics list ###
+<tactics_list>
+    CommonTactics:NoneAction;
+    AttackTarget:AtkSkill1;
+    AttackTarget:AtkSkill2;
+    AttackTarget:AtkSkill3;
+    AttackTarget:AtkSkill4;
+    AttackTarget:AtkHero;
+    AttackTarget:AtkCrystal;
+    AttackTarget:AtkTower;
+    AttackTarget:AtkSoldier;
+    AttackTarget:AtkMonster;
+    AttackTarget:AtkNorm;
+    multi_task_two_hand_action:TacticsMultiTaskTwoHandAction:AILab/ai_config/5v5/tactics/multi_task_model_config_file.txt;
+    TacticsAttackMonster;
+</tactics_list>
+label_type=multi_task_two_hand_action
+feature_type=img_vec
+task_type=multi_task
+feature_name_list=img_data;whole_map_data;vec_data
+feature_size_list=58621;20184;3220
+feature_name_list_in_one_frame=img_data;whole_map_data;vec_data
+feature_size_list_in_one_frame=58621;20184;3220
+prob_name_list=prob_0;prob_2;prob_3;prob_4;prob_5;prob_6;prob_7;prob_8
+shanxian_hero_list=182,112,171,174,144,126
+is_print_pos_label=1
+
+### tactics model config (img + vec feature) ###
+model_name=caffe
+model_struct_file=AILab/ai_config/5v5/tactics/model/luban_xl_atk.prototxt
+model_weight_file=AILab/ai_config/5v5/tactics/model/luban_xl_atk.caffemodel
+112_model_name=caffe
+112_model_struct_file=AILab/ai_config/5v5/tactics/model/luban_xl_atk.prototxt
+112_model_weight_file=AILab/ai_config/5v5/tactics/model/luban_xl_atk.caffemodel
+144_model_name=caffe
+144_model_struct_file=AILab/ai_config/5v5/tactics/model/cyj_sl_one_pub.prototxt
+144_model_weight_file=AILab/ai_config/5v5/tactics/model/cyj_sl_one_pub.caffemodel
+171_model_name=caffe
+171_model_struct_file=AILab/ai_config/5v5/tactics/model/multi_task_171_zhangfei_union.prototxt
+171_model_weight_file=AILab/ai_config/5v5/tactics/model/multi_task_171_zhangfei_union.caffemodel
+182_model_name=caffe
+182_model_struct_file=AILab/ai_config/5v5/tactics/model/ganjiang_strategy_v4_v3_3220.prototxt
+182_model_weight_file=AILab/ai_config/5v5/tactics/model/ganjiang_strategy_v4_v3_3220_2000000.caffemodel
+174_model_name=caffe
+174_model_struct_file=AILab/ai_config/5v5/tactics/model/yuji_strategy_v4_v3_3220.prototxt
+174_model_weight_file=AILab/ai_config/5v5/tactics/model/yuji_strategy_v4_v3_3220_2000000.caffemodel
+168_model_name=caffe
+168_model_struct_file=AILab/ai_config/5v5/tactics/model/niumo_union_v3220.prototxt
+168_model_weight_file=AILab/ai_config/5v5/tactics/model/niumo_union_v3220_v4_3_sec.caffemodel
+116_model_name=caffe
+116_model_struct_file=AILab/ai_config/5v5/tactics/model/multi_task_116_ake_union.prototxt
+116_model_weight_file=AILab/ai_config/5v5/tactics/model/multi_task_116_ake_union.caffemodel
+126_model_name=caffe
+126_model_struct_file=AILab/ai_config/5v5/tactics/model/xhd_union_v3220.prototxt
+126_model_weight_file=AILab/ai_config/5v5/tactics/model/xhd_union_v3220.caffemodel
+
+feature_file=AILab/ai_config/5v5/tactics/feature/feature_config_5v5_tuanzhan_two_hand_action_new_img_minimap.txt
+multi_sess_model_config_file=AILab/ai_config/5v5/tactics/multi_task_multi_sess_model_config.txt
+is_probability=0
+class_prob_min=0.0
+
+### hero action optimize config ###
+<action_opt_list>
+	136:WztActionOpt:AILab/ai_config/5v5/action_optimize/136_action_opt_config.txt
+	182:GjmyActionOpt:AILab/ai_config/5v5/action_optimize/182_action_opt_config.txt
+	112:LuBanActionOpt:AILab/ai_config/5v5/action_optimize/112_action_opt_config.txt
+	171:ZhangFeiActionOpt:AILab/ai_config/5v5/action_optimize/171_action_opt_config.txt
+</action_opt_list>
+
+<keep_distance_action_opt_list>
+	136:KeppDistanceActionOpt:AILab/ai_config/5v5/action_optimize/keep_distance_action_opt_config.txt
+	182:KeppDistanceActionOpt:AILab/ai_config/5v5/action_optimize/keep_distance_action_opt_config.txt
+</keep_distance_action_opt_list>
+
+### tactics attack monster config ###
+att_mst_dangerous_hp=100
+att_mst_dangerous_ep=80
+att_mst_dangerous_dist=150
+att_mst_search_range=100
+att_mst_min_soldier_dist=80
+att_mst_monster_around_dist=10
+BEHIND_USE_SKILL_2_DIS_BUFF_MIN=40
+BEHIND_USE_SKILL_2_DIS_BUFF_MAX=45
+AKE_SKILL_2_ATK_RANGE=35
+CHENGJI_ATK_HURT=800
+CHENGJI_ATK_RANGE=60
+CHENGJI_ATK_SMALL_MONSTER_FRAME=4500
+USE_SKILL_2_MONSTER_HP=1500
+FORCE_ATK_MONSTER_HP_RATE=0.1
+GIVE_BUFF_HP_RATE=0.3
+ATK_DRAGON_RETURN_HERO_HP_RATE=0.16
+ATK_DRAGON_RETURN_MONSTER_HP_RATE=0.1
+ATK_DRAGON_HERO_DIFF=2
+ATK_BIGDRAGON_DIS=55
+ATK_DARK_BIGDRAGON_DIS=55
+ATK_BARON_DIS=75
+CHECK_ATK_DRAGON=1
+
+use_topN_tactics=50
+check_norm_atk_usable=1
+use_game_assement=0
+game_assessment_file=AILab/ai_config/5v5/tactics/game_assessment_file.txt
+
+use_skill_ep_rate=0.4
+super_soldier_list=6014;6015;6023;6024;6085;6086;6088;6089
+
+ignore_soldier_ally_dis=70
+low_hp_soldier_hp=1000
+ally_atk_soldier_frame_diff=30
+
+ganjiang_not_use_nor_atk_frame=0
+
+use_action_opt=1
+use_distance_opt=0
+dump_feature=0

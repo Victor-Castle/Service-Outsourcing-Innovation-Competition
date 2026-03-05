@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="self" id="0" isTemp="false" />
+    <TemplateObject objectName="target" id="1" isTemp="false" />
+    <TemplateObject objectName="bullet" id="2" isTemp="true" />
+    <TemplateObject objectName="b1" id="3" isTemp="true" />
+  </TemplateObjectList>
+  <RefParamList>
+    <Vector3i name="targetdir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+    <Vector3i name="_BulletPos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+  </RefParamList>
+  <Action tag="" length="0.100" loop="false">
+    <Track trackName="GetLinkedActorTick0" eventType="GetLinkedActorTick" guid="224d8782-1280-4444-b41b-3a7cc5672bdd" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GetLinkedActorTick" time="0.000" isDuration="false" guid="6c0fc1fb-103e-4033-9407-10e064fca8ee">
+        <TemplateObject name="tempId" objectName="bullet" id="2" isTemp="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="srcId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bIsHostHeroGetCallActor" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsHostHeroGetMonster" value="false" refParamName="" useRefParam="false" />
+        <int name="monsterId" value="-1" refParamName="" useRefParam="false" />
+        <bool name="bDoesMonsterFollowSummonerHorizon" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsCallActorGetHostHero" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsMonsterGetHostHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIsGetSpecialHurtTarget" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsGetMoveToNearbyTargetActor" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsGetMoveToNearbySrcActor" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="GetLinkedActorTick0" eventType="GetLinkedActorTick" guid="d2f7e86b-53cb-49ff-a560-8678cd3a4009" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GetLinkedActorTick" time="0.000" isDuration="false" guid="0e9a630b-c072-4256-bf80-41329aaaf2df">
+        <TemplateObject name="tempId" objectName="b1" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="srcId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bIsHostHeroGetCallActor" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsHostHeroGetMonster" value="false" refParamName="" useRefParam="false" />
+        <int name="monsterId" value="-1" refParamName="" useRefParam="false" />
+        <bool name="bDoesMonsterFollowSummonerHorizon" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsCallActorGetHostHero" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsMonsterGetHostHero" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsGetSpecialHurtTarget" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIsGetMoveToNearbyTargetActor" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIsGetMoveToNearbySrcActor" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="消除bossbuf" eventType="SimpleSpawnBuffTick" guid="c37478fe-71bc-471c-a4c3-d23722276b21" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SimpleSpawnBuffTick" time="0.000" isDuration="false" guid="ac2e69f6-03a4-44b6-b332-5ab6516ca7c9">
+        <TemplateObject name="originatorId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="bullet" id="2" isTemp="true" refParamName="" useRefParam="false" />
+        <Array name="buffIds" refParamName="" useRefParam="false" type="int">
+          <int value="85101" />
+          <int value="85010" />
+        </Array>
+      </Event>
+    </Track>
+    <Track trackName="消除玩家减速" eventType="SimpleSpawnBuffTick" guid="723c4c60-a895-40a3-8e39-dae16323c31f" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SimpleSpawnBuffTick" time="0.000" isDuration="false" guid="7a9381c8-5c02-4922-ae2c-daf77a472fbf">
+        <TemplateObject name="originatorId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <Array name="buffIds" refParamName="" useRefParam="false" type="int">
+          <int value="85002" />
+        </Array>
+      </Event>
+    </Track>
+    <Track trackName="消除玩家减速" eventType="SimpleSpawnBuffTick" guid="9696811f-71e3-4706-87be-28bcc237fbd7" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SimpleSpawnBuffTick" time="0.000" isDuration="false" guid="86dd6b96-7179-4572-b83e-e248df15eb72">
+        <TemplateObject name="originatorId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="b1" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <Array name="buffIds" refParamName="" useRefParam="false" type="int">
+          <int value="85002" />
+        </Array>
+      </Event>
+    </Track>
+  </Action>
+</Project>

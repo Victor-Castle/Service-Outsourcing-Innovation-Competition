@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--EXPORTED BY TOOL, DON'T MODIFY IT!-->
+<!--Source File: WrapperAI\Hero\HeroRoundAI.xml-->
+<behavior name="WrapperAI/Hero/HeroRoundAI" agenttype="behaviac::ObjAgent" version="5">
+  <pars>
+    <par name="p_attackPathCurTargetPos" type="VInt3" value="{x=0;y=0;z=0;}" />
+    <par name="p_direction" type="VInt3" value="{x=0;y=0;z=0;}" />
+    <par name="p_selfID" type="uint" value="0" />
+  </pars>
+  <node class="Sequence" id="411">
+    <node class="Assignment" id="658">
+      <property CastRight="false" />
+      <property Opl="uint Self.behaviac::ObjAgent::p_selfID" />
+      <property Opr="Self.behaviac::ObjAgent::GetMyObjID()" />
+    </node>
+    <node class="Action" id="1035">
+      <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Idle&quot;,0.15,0,true)" />
+      <property ResultOption="BT_SUCCESS" />
+    </node>
+    <node class="DecoratorLoop" id="14">
+      <property Count="const int -1" />
+      <property DecorateWhenChildEnds="true" />
+      <property DoneWithinFrame="false" />
+      <node class="Sequence" id="69">
+        <node class="IfElse" id="205">
+          <node class="Condition" id="207">
+            <property Operator="Equal" />
+            <property Opl="Self.behaviac::ObjAgent::HasRoute()" />
+            <property Opr="const bool true" />
+          </node>
+          <node class="Noop" id="210" />
+          <node class="Sequence" id="211">
+            <node class="Action" id="597">
+              <property Method="Self.behaviac::ObjAgent::SelectNearestRoute()" />
+              <property ResultOption="BT_INVALID" />
+            </node>
+            <node class="Assignment" id="235">
+              <property CastRight="false" />
+              <property Opl="VInt3 Self.behaviac::ObjAgent::p_direction" />
+              <property Opr="Self.behaviac::ObjAgent::GetCurRouteLastForward()" />
+            </node>
+          </node>
+        </node>
+        <node class="SelectorLoop" id="1">
+          <node class="WithPrecondition" id="107">
+            <node class="Condition" id="108">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+              <property Opr="const CoreDef::ObjBehaviMode State_AutoAI" />
+            </node>
+            <node class="Sequence" id="135">
+              <node class="Assignment" id="136">
+                <property CastRight="false" />
+                <property Opl="VInt3 Self.behaviac::ObjAgent::p_attackPathCurTargetPos" />
+                <property Opr="Self.behaviac::ObjAgent::GetRouteCurWaypointPos()" />
+              </node>
+              <node class="IfElse" id="327">
+                <node class="Condition" id="328">
+                  <property Operator="Equal" />
+                  <property Opl="Self.behaviac::ObjAgent::IsCurWaypointEndPoint()" />
+                  <property Opr="const bool true" />
+                </node>
+                <node class="IfElse" id="335">
+                  <node class="Condition" id="336">
+                    <property Operator="Equal" />
+                    <property Opl="Self.behaviac::ObjAgent::IsDistanceToPosLessThanRange(VInt3 Self.behaviac::ObjAgent::p_attackPathCurTargetPos,600)" />
+                    <property Opr="const bool true" />
+                  </node>
+                  <node class="Sequence" id="337">
+                    <node class="Action" id="338">
+                      <property Method="Self.behaviac::ObjAgent::ResetRouteStartPoint()" />
+                      <property ResultOption="BT_INVALID" />
+                    </node>
+                    <node class="WaitFrames" id="445">
+                      <property Frames="const int 2" />
+                    </node>
+                  </node>
+                  <node class="Sequence" id="340">
+                    <node class="Action" id="444">
+                      <property Method="Self.behaviac::ObjAgent::AbortCurUseSkillByType(TYPE_MOVE)" />
+                      <property ResultOption="BT_INVALID" />
+                    </node>
+                    <node class="Action" id="342">
+                      <property Method="Self.behaviac::ObjAgent::RealMovePosition(VInt3 Self.behaviac::ObjAgent::p_attackPathCurTargetPos)" />
+                      <property ResultOption="BT_SUCCESS" />
+                    </node>
+                  </node>
+                </node>
+                <node class="Sequence" id="329">
+                  <node class="Action" id="447">
+                    <property Method="Self.behaviac::ObjAgent::AbortCurUseSkillByType(TYPE_MOVE)" />
+                    <property ResultOption="BT_INVALID" />
+                  </node>
+                  <node class="Action" id="138">
+                    <property Method="Self.behaviac::ObjAgent::RealMovePosition(VInt3 Self.behaviac::ObjAgent::p_attackPathCurTargetPos)" />
+                    <property ResultOption="BT_SUCCESS" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <node class="WithPrecondition" id="60">
+            <node class="Condition" id="61">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+              <property Opr="const CoreDef::ObjBehaviMode State_Idle" />
+            </node>
+            <node class="Action" id="64">
+              <property Method="Self.behaviac::ObjAgent::SetCurBehavior(State_AutoAI)" />
+              <property ResultOption="BT_SUCCESS" />
+            </node>
+          </node>
+          <node class="WithPrecondition" id="2">
+            <node class="Condition" id="3">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+              <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+            </node>
+            <node class="Sequence" id="59">
+              <node class="Selector" id="487">
+                <node class="Action" id="488">
+                  <property Method="Self.behaviac::ObjAgent::PlayDeadAgeAction()" />
+                  <property ResultOption="BT_INVALID" />
+                </node>
+                <node class="Action" id="4">
+                  <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Dead&quot;,0.15,5,false)" />
+                  <property ResultOption="BT_SUCCESS" />
+                </node>
+              </node>
+              <node class="DecoratorLoop" id="65">
+                <property Count="const int -1" />
+                <property DecorateWhenChildEnds="true" />
+                <property DoneWithinFrame="false" />
+                <node class="Noop" id="66" />
+              </node>
+            </node>
+          </node>
+          <node class="WithPrecondition" id="450">
+            <node class="Condition" id="454">
+              <property Operator="Equal" />
+              <property Opl="Self.behaviac::ObjAgent::GetCurBehavior()" />
+              <property Opr="const CoreDef::ObjBehaviMode State_GameOver" />
+            </node>
+            <node class="IfElse" id="0">
+              <node class="Condition" id="5">
+                <property Operator="Equal" />
+                <property Opl="Self.behaviac::ObjAgent::GetPreBehavior()" />
+                <property Opr="const CoreDef::ObjBehaviMode State_Dead" />
+              </node>
+              <node class="DecoratorLoop" id="6">
+                <property Count="const int -1" />
+                <property DecorateWhenChildEnds="true" />
+                <property DoneWithinFrame="false" />
+                <node class="Noop" id="7" />
+              </node>
+              <node class="Sequence" id="455">
+                <node class="Action" id="456">
+                  <property Method="Self.behaviac::ObjAgent::PlayAnimation(&quot;Idle&quot;,0.15,0,false)" />
+                  <property ResultOption="BT_SUCCESS" />
+                </node>
+                <node class="DecoratorLoop" id="457">
+                  <property Count="const int -1" />
+                  <property DecorateWhenChildEnds="true" />
+                  <property DoneWithinFrame="false" />
+                  <node class="Noop" id="458" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</behavior>

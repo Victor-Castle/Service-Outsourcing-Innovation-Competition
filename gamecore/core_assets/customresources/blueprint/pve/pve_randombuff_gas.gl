@@ -1,0 +1,2763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Root Type="BluePrint.GraphLogic.Core.GraphLogicGraph" id="d536547e-7eaf-4159-9867-b0a67e86a13e">
+  <Nodes>
+    <Node Type="BluePrint.GraphLogic.SGame.GameFightStartEventNode">
+      <id>3406ea09-b282-4a94-9629-e5cdd81b5c29</id>
+      <nodeName>开始战斗</nodeName>
+      <canvasRect>{X=-878.0199,Y=129.2221,Width=195,Height=110}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.EventNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>1</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Triggered</FieldName>
+          <id>d03d713c-3785-4243-80fe-42162cc144f2</id>
+          <slotName>触发</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>触发</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>9278a95e-b999-472a-a41a-5a07ff1cce40</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>PauseEvent</FieldName>
+          <id>69001953-fccf-43c4-8147-c07d2238864c</id>
+          <slotName>停止</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>停止</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>RestartEvent</FieldName>
+          <id>c741dbc8-49fa-403f-9dd4-4d873d7c10b8</id>
+          <slotName>重启</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>重启</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>GameFightStartEventNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.ActorRootArrayNode">
+      <id>4975fef5-590c-4bbc-9688-13a07fd547dc</id>
+      <nodeName>数组变量</nodeName>
+      <canvasRect>{X=974.5,Y=342.7739,Width=180,Height=35}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Core.NodeTypeAttribute</NodeAttrType>
+      <GenericFlag>66</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.ActorRoot]</FieldType>
+          <FieldName>OutputValue</FieldName>
+          <id>784f2a4c-52fc-429c-b924-0651a074269c</id>
+          <slotName>值</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.ActorRoot, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>值</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>92ad012c-7b24-4850-94a1-0fe5e3600d7e</Connection>
+            <Connection>5a9a9e61-3d0d-4bd6-9e36-b185883c1f76</Connection>
+            <Connection>ba44629f-80e4-4193-9815-03fa47581d58</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>ActorRootArrayNode</CppType>
+      <VariableName>heros</VariableName>
+      <DefaultValue />
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GetAllHerosNode">
+      <id>22c6ef59-6819-4a45-9a61-afdfdc0fe4de</id>
+      <nodeName>提取所有英雄</nodeName>
+      <canvasRect>{X=539.822,Y=144.4286,Width=345,Height=110}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>133f8644-894d-4c00-b1e7-3cc7160e04c8</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>f8f813aa-b2ab-4e50-a135-197053b5ffe6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>dca9bfe2-096e-4f73-8888-d728c58f71f8</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>81a28917-c492-47b6-b5ee-759bb10c198a</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.ActorRoot]</FieldType>
+          <FieldName>HerosStore</FieldName>
+          <SlotValue></SlotValue>
+          <id>098cba88-20ab-4706-89eb-2e914598b80d</id>
+          <slotName>ObjectsStore</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.ActorRoot, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>ObjectsStore</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>92ad012c-7b24-4850-94a1-0fe5e3600d7e</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>GetAllHerosNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.UnityObjectBinderNode">
+      <id>101fe6a6-7c77-47fc-8f85-f6523c0c6148</id>
+      <nodeName>UnityObject的Binder节点</nodeName>
+      <canvasRect>{X=-342,Y=456,Width=285,Height=110}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Core.NodeTypeAttribute</NodeAttrType>
+      <GenericFlag>129</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>BindTarget</FieldName>
+          <id>c93fcf6d-d204-49be-a399-6e500ed93192</id>
+          <slotName>BindTarget</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>BindTarget</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>e45738ca-e06d-46e3-9b7b-476ceb207275</Connection>
+            <Connection>bf5ab56f-582b-4425-8810-6f7140b2f65c</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>UnityObjectBinderNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.BuffActionNode">
+      <id>5b884dfb-f9ed-47be-bbab-9bf02d128b3a</id>
+      <nodeName>加减Buff</nodeName>
+      <canvasRect>{X=1986.667,Y=97.16668,Width=270,Height=290}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>1d0f5581-8c52-45b2-b2d0-d546c43398c7</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>7323089b-b610-482e-9e36-6314ec21686b</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>actor</FieldName>
+          <SlotValue></SlotValue>
+          <id>3dea66eb-25b6-4cd5-bd37-58c28213c0ad</id>
+          <slotName>目标Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>0d895d86-60d0-4f71-a009-e152859e412d</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>srcActor</FieldName>
+          <SlotValue></SlotValue>
+          <id>5dd39ae1-07e9-4a79-b678-e480460ead2c</id>
+          <slotName>源Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>源Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>addOrRemove</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>80a36eb8-0b91-411a-a6b5-ff186227a1fa</id>
+          <slotName>加/减</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>加/减</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>ignoreDead</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>09979e14-4405-4e12-a3aa-f2491c4eb5c2</id>
+          <slotName>忽略死亡</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>忽略死亡</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId1</FieldName>
+          <SlotValue>500995</SlotValue>
+          <id>a42a557c-65fc-4be2-8b03-14548a194cf8</id>
+          <slotName>buffId1</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId1</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId2</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>a883c83e-5403-4afa-acd6-9cbbb34187a9</id>
+          <slotName>buffId2</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId2</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId3</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>b9309775-0c5a-48c0-846e-d0f342cbf42b</id>
+          <slotName>buffId3</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId3</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>57497f21-e447-4268-8e34-96e00dd770b1</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>BuffActionNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.FilterLevelDynamicHeroNode">
+      <id>44157af9-e5c4-4a41-9d16-8fc22fc0e0b1</id>
+      <nodeName>过滤关卡动态英雄</nodeName>
+      <canvasRect>{X=1030.5,Y=115.5,Width=225,Height=110}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>0e17b6e2-9a5d-4a22-b797-a81eac840f5b</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>81a28917-c492-47b6-b5ee-759bb10c198a</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>0baeb19c-d041-4202-b32e-579e8b203d5f</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>5d48f093-caea-4176-a5b9-41e0e709517b</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.ActorRoot]</FieldType>
+          <FieldName>actors</FieldName>
+          <SlotValue></SlotValue>
+          <id>160ba8db-e76f-4dd0-9057-a02430a3314e</id>
+          <slotName>角色数组</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.ActorRoot, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>角色数组</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>5a9a9e61-3d0d-4bd6-9e36-b185883c1f76</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>FilterLevelDynamicHeroNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.IsAffixExist">
+      <id>88c2e435-7511-43bf-a72c-9b11989276e5</id>
+      <nodeName>判断词缀是否存在</nodeName>
+      <canvasRect>{X=-109.4404,Y=123.8987,Width=255,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>665c10ef-e1a6-4fbd-ace4-c18deb27af7e</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>6ce1f4e5-e41b-44f3-b1a6-5736d587ba16</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>2a7087c0-16d1-4d96-b463-ff5fd7347050</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>ebe4aefa-7501-4804-b0e6-a242ee904f48</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>affixType</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>cd333440-37e8-4226-aec3-87a3bcc90337</id>
+          <slotName>词缀类型</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>词缀类型</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>affixIndex</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>5c064edf-8844-4324-a4c7-1725fda8aaa7</id>
+          <slotName>词缀索引</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>词缀索引</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>exist</FieldName>
+          <id>ac6ec398-d47a-4a02-b9ba-aa94af159399</id>
+          <slotName>是否存在</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>是否存在</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>3f89b5bb-e834-4c8d-967f-d1a86f3070bf</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>IsAffixExist</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SwitchNode">
+      <id>d203fcc7-7d91-4683-a8a9-22e8db125bbb</id>
+      <nodeName>IfElse</nodeName>
+      <canvasRect>{X=277.6548,Y=136.0099,Width=180,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>2b679839-1773-48ae-8c02-bf9fd0eca7e5</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>ebe4aefa-7501-4804-b0e6-a242ee904f48</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bCondition</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>b66617bc-da03-4a31-90d9-2f1f3626cef7</id>
+          <slotName>条件</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>条件</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>3f89b5bb-e834-4c8d-967f-d1a86f3070bf</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesControl</FieldName>
+          <id>def4c4fe-00ca-4fa3-8d4f-e5358d5ef623</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>f8f813aa-b2ab-4e50-a135-197053b5ffe6</Connection>
+            <Connection>5428e31d-f1c1-48a9-982a-99df11de0b83</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoControl</FieldName>
+          <id>785a3979-53d1-4646-b3a3-b29d4d371b9e</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>ab4c369f-3b8f-4478-83d8-dcf95a0bf6cc</Connection>
+            <Connection>69e76eab-0d17-4ac0-a4df-dff4cffa9488</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>SwitchNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.ActorRootArrayForeachLoopNode">
+      <id>c539bab1-1e4f-42c5-aa01-6aa6d1f3a1f7</id>
+      <nodeName>循环</nodeName>
+      <canvasRect>{X=1448.5,Y=116,Width=330,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>StartLoop</FieldName>
+          <id>eebe1c15-2356-4881-8cff-ae6ac46705f2</id>
+          <slotName>开始</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>开始</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>5d48f093-caea-4176-a5b9-41e0e709517b</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>bBreakLoop</FieldName>
+          <id>0370f9f0-aff3-49c4-a9ca-09ff736fd4c1</id>
+          <slotName>BreakLoop</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>BreakLoop</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.ActorRoot]</FieldType>
+          <FieldName>InputArray</FieldName>
+          <SlotValue></SlotValue>
+          <id>a42f689a-07e1-44c3-b683-aaf60d7c0d52</id>
+          <slotName>目标数组</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.ActorRoot, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标数组</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>ba44629f-80e4-4193-9815-03fa47581d58</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopBody</FieldName>
+          <id>4c1ca8fe-af9d-4fd6-b8d2-cf56bf2672d8</id>
+          <slotName>LoopBody</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>LoopBody</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>7323089b-b610-482e-9e36-6314ec21686b</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>ArrayElement</FieldName>
+          <id>958dc1f7-ef16-4a92-b981-f911758e6135</id>
+          <slotName>ArrayElement</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayElement</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>0d895d86-60d0-4f71-a009-e152859e412d</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>ArrayIndex</FieldName>
+          <id>96419837-88ac-4136-908f-9041ca231d33</id>
+          <slotName>ArrayIndex</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayIndex</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopCompeleted</FieldName>
+          <id>af1e595f-b051-4875-b4c0-5609a67fead9</id>
+          <slotName>Completed</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>Completed</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>ActorRootArrayForeachLoopNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.ActorReviveEventNode">
+      <id>55421684-873e-4fd0-96bc-966aad061dcc</id>
+      <nodeName>复活事件</nodeName>
+      <canvasRect>{X=450.6666,Y=-262.6667,Width=375,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.EventNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>1</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>RestartEvent</FieldName>
+          <id>b537b2c5-fb46-474f-a740-9d6ddc3ce1ec</id>
+          <slotName>重启</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>重启</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>BindActor</FieldName>
+          <SlotValue></SlotValue>
+          <id>1328b317-3ef9-4522-a2f8-192348a53cb9</id>
+          <slotName>BindActor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>BindActor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Triggered</FieldName>
+          <id>9febda9e-87ff-46f9-b17f-a0b2db03317c</id>
+          <slotName>Trigger</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>Trigger</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>b3ed8008-7b83-4b9b-9e2a-d94c2db3e353</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Src</FieldName>
+          <id>5fb48854-15b7-40fd-8887-c430f7d5e565</id>
+          <slotName>复活源</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>复活源</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>6b1e33ca-7164-4d72-984e-9435ae924db1</Connection>
+            <Connection>6178023d-ed2a-44c7-a2eb-de73c4e94782</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bImmediateRevive</FieldName>
+          <id>9d705300-6dd1-4455-8cab-5b8d08c9ca93</id>
+          <slotName>立即复活</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>立即复活</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Atker</FieldName>
+          <id>54c59643-3d04-4ad2-801a-424d2e74ff80</id>
+          <slotName>攻击者</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>攻击者</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>PauseEvent</FieldName>
+          <id>676a500e-eb5c-46a9-8bd4-10970e286bd1</id>
+          <slotName>停止</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>停止</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>ab4c369f-3b8f-4478-83d8-dcf95a0bf6cc</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>ActorReviveEventNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.IsHeroNode">
+      <id>714183eb-6ec8-458c-aef1-5f2065479fe3</id>
+      <nodeName>是否是英雄</nodeName>
+      <canvasRect>{X=1051.25,Y=-479.5833,Width=240,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>002c6a98-6b94-45f0-b41b-95007620f262</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>4b4f130a-5072-4b48-9095-11b54ba9ec17</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>46d1d4b8-f74d-4ade-ab64-57459b3032a4</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>0b65f62d-bea7-4cd3-8330-058ad00b28f6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Actor</FieldName>
+          <SlotValue></SlotValue>
+          <id>aee094b2-fd86-443a-904e-5e470b9d7b79</id>
+          <slotName>Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>8876958e-59ba-4989-b2c5-91ae08d125e3</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bResult</FieldName>
+          <id>f72f7cb8-88e7-45a3-ad4f-608bcdb2dfef</id>
+          <slotName>结果</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>结果</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>b5d36dd6-3f63-4f6c-a000-c0eb2c578c52</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>IsHeroNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SwitchNode">
+      <id>ac134fbb-44f5-44fc-959c-927bcda52865</id>
+      <nodeName>IfElse</nodeName>
+      <canvasRect>{X=1437.5,Y=-466.25,Width=180,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>9c5d889b-120a-4716-90c6-af019412ed3b</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>0b65f62d-bea7-4cd3-8330-058ad00b28f6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bCondition</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>62fec3c8-0a98-40ac-a6ba-993214749ae7</id>
+          <slotName>条件</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>条件</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>b5d36dd6-3f63-4f6c-a000-c0eb2c578c52</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesControl</FieldName>
+          <id>38b43bd1-e343-4aad-8c0f-cd96a672d55a</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>df5a7014-89ae-4301-8abd-11ecb3bab503</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoControl</FieldName>
+          <id>700a3daa-a9a3-4796-a29f-4452567dc685</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SwitchNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.IsHeroNode">
+      <id>0d599460-308b-4e64-b524-1067a49f7144</id>
+      <nodeName>是否是英雄</nodeName>
+      <canvasRect>{X=1077.75,Y=-128.5416,Width=240,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>0745373f-885f-4e34-8142-615698e23147</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>b3ed8008-7b83-4b9b-9e2a-d94c2db3e353</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>b9953195-6346-434b-9440-85fe15313e93</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>ee9fdd7f-a940-4a00-928d-f5e7c3ec38f0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Actor</FieldName>
+          <SlotValue></SlotValue>
+          <id>0380708b-7735-4d3b-845d-bf1f745868d0</id>
+          <slotName>Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>6b1e33ca-7164-4d72-984e-9435ae924db1</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bResult</FieldName>
+          <id>70572d42-13ae-4502-a6de-2fc9ca674f1a</id>
+          <slotName>结果</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>结果</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>3d715a9f-8d64-48dc-a079-527966ccf594</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>IsHeroNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SwitchNode">
+      <id>9db8440f-c6dd-4ce4-9afd-1af2cf3bc8c1</id>
+      <nodeName>IfElse</nodeName>
+      <canvasRect>{X=1435.25,Y=-73.95836,Width=180,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>3eefc027-6095-44fc-969f-7d55ed48a3a4</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>ee9fdd7f-a940-4a00-928d-f5e7c3ec38f0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bCondition</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>cb29a4f9-f190-47ff-927b-a7362add1a89</id>
+          <slotName>条件</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>条件</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>3d715a9f-8d64-48dc-a079-527966ccf594</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesControl</FieldName>
+          <id>fd9a7015-7ea8-4413-9cce-5ff59441d0d7</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>bda00e66-c012-41df-a9d1-55e7a2462482</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoControl</FieldName>
+          <id>ae2dec3f-35aa-44ba-a247-635793cf0779</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SwitchNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.BuffActionNode">
+      <id>6cefc230-7eeb-4914-b31e-3e78d1200655</id>
+      <nodeName>加减Buff</nodeName>
+      <canvasRect>{X=1859.5,Y=-556,Width=270,Height=290}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>d4223675-8d19-4b25-aa13-3beaf1a0670c</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>df5a7014-89ae-4301-8abd-11ecb3bab503</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>actor</FieldName>
+          <SlotValue></SlotValue>
+          <id>e9fa80a8-fe24-4a65-8084-8711e73dc2ff</id>
+          <slotName>目标Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>a580b97d-0fb7-4cec-abcf-00481f2cbe73</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>srcActor</FieldName>
+          <SlotValue></SlotValue>
+          <id>28df4496-620a-45ee-8cb0-99ac51f837d4</id>
+          <slotName>源Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>源Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>addOrRemove</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>ccee2a7d-a44d-4556-8afa-6399fb02666b</id>
+          <slotName>加/减</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>加/减</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>ignoreDead</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>6b5ef9be-92e5-49d7-95a6-5f69366a9922</id>
+          <slotName>忽略死亡</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>忽略死亡</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId1</FieldName>
+          <SlotValue>500995</SlotValue>
+          <id>b1ce9160-fcd3-411e-ac48-4653f3f4bc4d</id>
+          <slotName>buffId1</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId1</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId2</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>41872eec-07cf-4704-a089-b02847dd9413</id>
+          <slotName>buffId2</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId2</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId3</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>b8b86047-9055-4e28-8271-b59ded5b091d</id>
+          <slotName>buffId3</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId3</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>b9cb05a5-e0aa-464a-b923-f4461ec4dc0b</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>BuffActionNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.BuffActionNode">
+      <id>7d9d7d33-a0ad-4a40-a8a7-bf0ca734edfe</id>
+      <nodeName>加减Buff</nodeName>
+      <canvasRect>{X=1856.75,Y=-226.25,Width=270,Height=290}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>433efc3f-bc9a-4eaf-b7ea-91cc6cd8890b</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>bda00e66-c012-41df-a9d1-55e7a2462482</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>actor</FieldName>
+          <SlotValue></SlotValue>
+          <id>e9199e38-5c0e-491e-a70b-9edbdb1e5cf8</id>
+          <slotName>目标Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>6178023d-ed2a-44c7-a2eb-de73c4e94782</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>srcActor</FieldName>
+          <SlotValue></SlotValue>
+          <id>5764c240-a8ba-4716-ae22-f5b6a0cdef98</id>
+          <slotName>源Actor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>源Actor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>addOrRemove</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>1007e0b1-01d0-46cb-9021-8df62ec1cc78</id>
+          <slotName>加/减</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>加/减</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>ignoreDead</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>40d0c495-224b-4c02-b65a-74fd3f2ca6f6</id>
+          <slotName>忽略死亡</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>忽略死亡</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId1</FieldName>
+          <SlotValue>500995</SlotValue>
+          <id>43c80605-3663-4077-94be-99e6c1449b32</id>
+          <slotName>buffId1</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId1</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId2</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>76f7fc66-c942-424d-9689-09a021f21ad8</id>
+          <slotName>buffId2</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId2</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>buffId3</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>7a35a279-b0e6-492b-bdba-256e386987c1</id>
+          <slotName>buffId3</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>buffId3</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>86b69c03-13a1-4eef-82f6-c5bfaafd9c9c</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>BuffActionNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.ActorDyingReviveEventNode">
+      <id>882f60c1-76ad-41f2-af3b-132da49ba061</id>
+      <nodeName>濒死复活事件</nodeName>
+      <canvasRect>{X=392.25,Y=-576.25,Width=375,Height=170}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.EventNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>1</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Triggered</FieldName>
+          <id>ed43fddd-f3a8-43c1-8233-6491fdfe1328</id>
+          <slotName>Trigger</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>Trigger</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>4b4f130a-5072-4b48-9095-11b54ba9ec17</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>BindActor</FieldName>
+          <SlotValue></SlotValue>
+          <id>e8534f3f-4d28-4afd-b939-0d6c33cd1016</id>
+          <slotName>BindActor</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>BindActor</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Src</FieldName>
+          <id>e3a43c81-8682-4a19-8c2e-b5e72fcb2764</id>
+          <slotName>复活源</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>复活源</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>8876958e-59ba-4989-b2c5-91ae08d125e3</Connection>
+            <Connection>a580b97d-0fb7-4cec-abcf-00481f2cbe73</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ActorRoot</FieldType>
+          <FieldName>Helper</FieldName>
+          <id>c2fc5d96-0d6c-4dec-b179-f7e5148c797e</id>
+          <slotName>救助者</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ActorRoot</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>救助者</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>PauseEvent</FieldName>
+          <id>a8e5aee7-1d77-4a61-b5bb-e62365be6938</id>
+          <slotName>停止</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>停止</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>69e76eab-0d17-4ac0-a4df-dff4cffa9488</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>RestartEvent</FieldName>
+          <id>507d073c-1f22-4812-a870-685c92731530</id>
+          <slotName>重启</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>重启</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>ActorDyingReviveEventNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GetParamConfigUnityObject">
+      <id>8da7c552-1e10-461f-9aa0-0e741b9a9196</id>
+      <nodeName>提取配置参数UnityObject</nodeName>
+      <canvasRect>{X=729.5,Y=521.7501,Width=225,Height=170}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>920f340a-ae4f-415b-bf91-4ba7387c11e3</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>5428e31d-f1c1-48a9-982a-99df11de0b83</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>dea47d0d-3598-4a4e-a9f5-3019922a8b95</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>efacc72d-afac-4a98-a675-14ad4cbd04fd</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>obj</FieldName>
+          <SlotValue></SlotValue>
+          <id>653ff3d0-3991-404e-8966-35898c047938</id>
+          <slotName>所属对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>所属对象</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>e45738ca-e06d-46e3-9b7b-476ceb207275</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>name</FieldName>
+          <SlotValue>Gas</SlotValue>
+          <id>e7e370d1-9ca0-42db-83d3-50579be50529</id>
+          <slotName>变量名</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>变量名</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>succ</FieldName>
+          <id>ff179f96-0672-4b40-bd0c-a0e79d2d1f44</id>
+          <slotName>成功</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>成功</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>value</FieldName>
+          <id>f0fd0cdf-0daa-482c-a136-ee0dd2005ebe</id>
+          <slotName>值</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>值</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>f238d950-464e-44dc-bc91-a4f29e18b795</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>GetParamConfigUnityObject</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.UnityObjectArrayForeachLoopNode">
+      <id>0fd9e130-a5a9-4eb0-b86f-dc3e81e4750c</id>
+      <nodeName>循环</nodeName>
+      <canvasRect>{X=1496,Y=525,Width=330,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>StartLoop</FieldName>
+          <id>0b9e2a29-4b1c-443c-bfa2-88fdde1b646f</id>
+          <slotName>开始</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>开始</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>590d2fd2-b6fa-4012-8d34-d839bf6ee090</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>bBreakLoop</FieldName>
+          <id>96658665-133d-4969-920e-3818c7954201</id>
+          <slotName>BreakLoop</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>BreakLoop</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>InputArray</FieldName>
+          <SlotValue></SlotValue>
+          <id>159f8422-d790-49a9-941c-e9964accb4cb</id>
+          <slotName>目标数组</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标数组</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>f3b083c3-73f6-474f-af70-11fa4638d458</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopBody</FieldName>
+          <id>4db9a7ea-5863-458f-8460-e0989cadde27</id>
+          <slotName>LoopBody</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>LoopBody</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>20f3d5fc-da8a-46f1-87eb-99c390d37231</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>ArrayElement</FieldName>
+          <id>3b2fa334-fcbd-4bf2-9aef-294bff9c0c6d</id>
+          <slotName>ArrayElement</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayElement</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>25304f55-32b2-420a-bde2-c2f059cd9f9e</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>ArrayIndex</FieldName>
+          <id>bceef9c9-2456-45b5-bf1c-c0935988e528</id>
+          <slotName>ArrayIndex</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayIndex</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopCompeleted</FieldName>
+          <id>b345e66b-e376-4fb6-a006-da9ef116b438</id>
+          <slotName>Completed</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>Completed</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>UnityObjectArrayForeachLoopNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GetGameObjectNode">
+      <id>61d089a2-0aac-442a-9156-23376ca97ee3</id>
+      <nodeName>提取UnityObjectSet中的UnityObject</nodeName>
+      <canvasRect>{X=1076,Y=506,Width=345,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>1af4b0f0-19aa-4423-bfe4-8e4771811038</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>efacc72d-afac-4a98-a675-14ad4cbd04fd</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>7f01d3f1-fe33-4a1d-8863-62ab5cbd7a19</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>590d2fd2-b6fa-4012-8d34-d839bf6ee090</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>ObjectsStore</FieldName>
+          <SlotValue></SlotValue>
+          <id>f8b13fc1-e55d-41c0-ac6c-a8b6e5437fe0</id>
+          <slotName>ObjectsStore</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>ObjectsStore</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>22cac0a2-91b7-4fdb-8106-1c86678f5955</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>hostObject</FieldName>
+          <SlotValue></SlotValue>
+          <id>633b866a-b3b9-4e4b-9e4b-94ed362c55ac</id>
+          <slotName>Host</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>Host</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>f238d950-464e-44dc-bc91-a4f29e18b795</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>GetGameObjectNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.UnityObjectArrayNode">
+      <id>83a22996-f48e-4ee6-80d7-fae6c7a56c0f</id>
+      <nodeName>数组变量</nodeName>
+      <canvasRect>{X=718,Y=806,Width=180,Height=35}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Core.NodeTypeAttribute</NodeAttrType>
+      <GenericFlag>66</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>OutputValue</FieldName>
+          <id>7aa99797-7efc-41e2-835f-2f19b374bba0</id>
+          <slotName>值</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>值</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>22cac0a2-91b7-4fdb-8106-1c86678f5955</Connection>
+            <Connection>f3b083c3-73f6-474f-af70-11fa4638d458</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>UnityObjectArrayNode</CppType>
+      <VariableName>Gas_Group</VariableName>
+      <DefaultValue />
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.TriggerParticleStartNode">
+      <id>d7c751dd-8eca-48b4-b156-b6d64b76d420</id>
+      <nodeName>产生特效</nodeName>
+      <canvasRect>{X=2034,Y=539,Width=300,Height=260}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>4038e56e-766a-4fd8-a5fe-5d5479ca4389</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>20f3d5fc-da8a-46f1-87eb-99c390d37231</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>4a00ad92-8464-4d08-9c13-b1451285b55c</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>resourceName</FieldName>
+          <SlotValue>Prefab_Skill_Effects/Common_Effects/PVE_zhaohuanshi/duqiqiang_loop</SlotValue>
+          <id>a265fbba-3f0d-43bc-8e68-b1cbb2fb0f9f</id>
+          <slotName>名字</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>名字</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>targetObject</FieldName>
+          <SlotValue></SlotValue>
+          <id>e0468d6c-4cc9-4335-9b8f-a7a9e1ac6a65</id>
+          <slotName>父对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>父对象</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>25304f55-32b2-420a-bde2-c2f059cd9f9e</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>bindPosOffset</FieldName>
+          <SlotValue>0,0,0</SlotValue>
+          <id>b8ef2343-0877-4649-9157-71de3850ba3e</id>
+          <slotName>相对平移量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>相对平移量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>bindRotOffset</FieldName>
+          <SlotValue>0,0,0</SlotValue>
+          <id>7a38cd1e-4f20-474d-adda-914c1a118751</id>
+          <slotName>相对旋转量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>相对旋转量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>scaling</FieldName>
+          <SlotValue>1000,1000,1000</SlotValue>
+          <id>71ec3793-db3e-4546-8535-006dcb46afe8</id>
+          <slotName>特效缩放量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>特效缩放量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>particleObject</FieldName>
+          <id>84fe13f8-f93d-4944-b634-e90af6dacecc</id>
+          <slotName>特效对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>特效对象</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>useModelLod</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>0bc6afa4-55b8-4125-8b15-983e949574d0</id>
+          <slotName>使用模型LOD</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>使用模型LOD</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>TriggerParticleStartNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GetParamConfigUnityObject">
+      <id>3a0d503a-1cc8-4bfc-bd04-e34c53cc9806</id>
+      <nodeName>提取配置参数UnityObject</nodeName>
+      <canvasRect>{X=732.1666,Y=993.2501,Width=225,Height=170}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>35ba7096-b37e-43f1-8c2a-9bfacf9ce150</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>d518d899-3f5a-4229-b66f-3579232f2b6c</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>ee29c3c5-1b19-415f-bda8-036c5010d930</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>d5da93f8-3261-42c5-b392-9e1117efc045</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>obj</FieldName>
+          <SlotValue></SlotValue>
+          <id>aaf20361-415c-48e4-9ebd-2555a0ccf696</id>
+          <slotName>所属对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>所属对象</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>bf5ab56f-582b-4425-8810-6f7140b2f65c</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>name</FieldName>
+          <SlotValue>UGgas</SlotValue>
+          <id>0dfba2ed-1b06-4f55-bbc9-86ae72819e8b</id>
+          <slotName>变量名</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>变量名</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>succ</FieldName>
+          <id>a2280b18-8d02-4f17-a525-ee460f24d70d</id>
+          <slotName>成功</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>成功</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>value</FieldName>
+          <id>1cbe04e5-0c87-4811-b0bf-45cc48941f3c</id>
+          <slotName>值</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>值</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>596ab0f9-353f-4b09-aa87-c8ec57fcf32f</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>GetParamConfigUnityObject</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.UnityObjectArrayForeachLoopNode">
+      <id>a53a10ea-8f0f-4bbe-a4d9-52cbe7b308fd</id>
+      <nodeName>循环</nodeName>
+      <canvasRect>{X=1498.667,Y=996.4999,Width=330,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>StartLoop</FieldName>
+          <id>0ee795cf-48d5-4823-99e9-202d01c145a2</id>
+          <slotName>开始</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>开始</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>a6165228-570b-4ccc-be32-8cc5e35b5ea0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>bBreakLoop</FieldName>
+          <id>20bda220-e1ae-467b-aa04-49c6bab8f2ff</id>
+          <slotName>BreakLoop</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>BreakLoop</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>InputArray</FieldName>
+          <SlotValue></SlotValue>
+          <id>314f078e-bfc1-457d-a452-91dc10e3d8ce</id>
+          <slotName>目标数组</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>目标数组</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>74f8967c-7d90-4045-94f4-450e2915aae6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopBody</FieldName>
+          <id>65fa1ab7-ad99-40d2-aabe-596b97bff597</id>
+          <slotName>LoopBody</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>LoopBody</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>46c54e0a-4c85-4940-a8ae-a477cf6909d1</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>ArrayElement</FieldName>
+          <id>4639f7be-2600-4006-a95d-fad599fbe915</id>
+          <slotName>ArrayElement</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayElement</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>aad4d383-b518-4a23-be65-ed2f5389dcb0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>ArrayIndex</FieldName>
+          <id>79302da1-aab3-4261-8a2e-8006bcf3a32a</id>
+          <slotName>ArrayIndex</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>ArrayIndex</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>LoopCompeleted</FieldName>
+          <id>3dd3d6af-27e6-479f-a117-c668d138d9c4</id>
+          <slotName>Completed</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>Completed</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>UnityObjectArrayForeachLoopNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GetGameObjectNode">
+      <id>2dd140ce-8ab9-4c8e-9113-82d3bd61cae6</id>
+      <nodeName>提取UnityObjectSet中的UnityObject</nodeName>
+      <canvasRect>{X=1078.667,Y=976.2499,Width=345,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>f12ec8f5-716d-46cb-bc58-40b80363d62d</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>d5da93f8-3261-42c5-b392-9e1117efc045</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>874def16-a9c8-44ca-ac82-759fc8c98754</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>a6165228-570b-4ccc-be32-8cc5e35b5ea0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>ObjectsStore</FieldName>
+          <SlotValue></SlotValue>
+          <id>8ce0ca29-553e-4f9d-9b42-b38d13e28d9a</id>
+          <slotName>ObjectsStore</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>ObjectsStore</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>b2e96ec9-6eff-4a1a-9687-018f43ee062f</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>hostObject</FieldName>
+          <SlotValue></SlotValue>
+          <id>620d4309-151c-42c5-8a98-3e70d4cfefa2</id>
+          <slotName>Host</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>Host</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>596ab0f9-353f-4b09-aa87-c8ec57fcf32f</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>GetGameObjectNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.UnityObjectArrayNode">
+      <id>e5a9b2eb-2a89-4b6a-a2da-2e32c98b626b</id>
+      <nodeName>数组变量</nodeName>
+      <canvasRect>{X=720.6666,Y=1277.5,Width=180,Height=35}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Core.NodeTypeAttribute</NodeAttrType>
+      <GenericFlag>66</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Collections.Generic.List`1[BluePrint.GraphLogic.SGame.UnityObject]</FieldType>
+          <FieldName>OutputValue</FieldName>
+          <id>edf39906-1e67-4f9d-bc72-66f9205b9473</id>
+          <slotName>值</slotName>
+          <slotType>System.Collections.Generic.List`1[[BluePrint.GraphLogic.SGame.UnityObject, BluePrint.GraphLogic.SGame, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>值</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>b2e96ec9-6eff-4a1a-9687-018f43ee062f</Connection>
+            <Connection>74f8967c-7d90-4045-94f4-450e2915aae6</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>UnityObjectArrayNode</CppType>
+      <VariableName>UG_Gas_Group</VariableName>
+      <DefaultValue />
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.TriggerParticleStartNode">
+      <id>ae32b136-d923-4c08-b28c-cd4fe791f28b</id>
+      <nodeName>产生特效</nodeName>
+      <canvasRect>{X=2036.667,Y=1010.5,Width=300,Height=260}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>2276debc-5d46-4b80-8879-cbd0eab0d59e</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>46c54e0a-4c85-4940-a8ae-a477cf6909d1</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>01ff7ea0-a2c9-4872-8a91-d84a341e231b</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>resourceName</FieldName>
+          <SlotValue>Prefab_Skill_Effects/Common_Effects/PVE_zhaohuanshi/duqiqiang_loop</SlotValue>
+          <id>c5d5f6a3-e818-4e92-ad86-a010a7a2719c</id>
+          <slotName>名字</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>名字</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>targetObject</FieldName>
+          <SlotValue></SlotValue>
+          <id>665906e0-cb37-4599-a9c7-a18b08b03036</id>
+          <slotName>父对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>父对象</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>aad4d383-b518-4a23-be65-ed2f5389dcb0</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>bindPosOffset</FieldName>
+          <SlotValue>0,0,0</SlotValue>
+          <id>6566f5e1-67d2-49fb-a4e4-d39673fbf078</id>
+          <slotName>相对平移量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>相对平移量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>bindRotOffset</FieldName>
+          <SlotValue>0,0,0</SlotValue>
+          <id>245e70f8-07fc-4a1b-820a-c76e2cfe7082</id>
+          <slotName>相对旋转量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>相对旋转量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>scaling</FieldName>
+          <SlotValue>1000,1000,1000</SlotValue>
+          <id>d21975aa-c2a7-4d80-b540-09de59afa15e</id>
+          <slotName>特效缩放量</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>特效缩放量</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>particleObject</FieldName>
+          <id>6adde529-6bef-4bba-b03e-8a1ae3705380</id>
+          <slotName>特效对象</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>特效对象</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>useModelLod</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>500beee3-c6d1-4b33-8b16-cc94db971de6</id>
+          <slotName>使用模型LOD</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>使用模型LOD</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>TriggerParticleStartNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.GraphLoghicCommonEvt">
+      <id>a1639258-929c-4139-8fa4-73b72ac1f8e6</id>
+      <nodeName>蓝图通用事件</nodeName>
+      <canvasRect>{X=-1105.464,Y=838.0001,Width=345,Height=380}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.EventNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>1</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Triggered</FieldName>
+          <id>545bffc1-cc06-4a04-b167-02ff52775cab</id>
+          <slotName>触发</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>触发</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>30f9e1fb-d90a-44bf-b34b-60495e9ed362</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>name</FieldName>
+          <id>d9029fd3-925e-41de-bc98-7a177ed09c5c</id>
+          <slotName>名字</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>名字</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>27e37041-0365-4c97-ad6a-986e6bd23164</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>objParam</FieldName>
+          <id>ff7960ca-5db6-4edf-ac09-878b2f205312</id>
+          <slotName>objParam</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>intParam1</FieldName>
+          <id>a07cb28a-204d-42e6-b2e2-75a39283b7c1</id>
+          <slotName>intParam1</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>intParam2</FieldName>
+          <id>6f404f86-b5c0-4f45-8f5c-96e1c08f715e</id>
+          <slotName>intParam2</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>vint3param1</FieldName>
+          <id>fa01c637-36af-479d-88ab-39e4f0aec444</id>
+          <slotName>vint3param1</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>vint3param2</FieldName>
+          <id>b0af95ee-3baa-497d-a70d-e5d5ea183702</id>
+          <slotName>vint3param2</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bparam1</FieldName>
+          <id>a5947242-fcbb-489b-9e74-eee01b8eb0ae</id>
+          <slotName>bparam1</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bparam2</FieldName>
+          <id>a5ad6fe8-ea0c-44cd-b03d-8af41a806c9b</id>
+          <slotName>bparam2</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.ShapeTrigger</FieldType>
+          <FieldName>shapeTrigger</FieldName>
+          <id>f23bcf03-b622-4e94-89d7-bf6f5c84ca91</id>
+          <slotName>shapeTrigger</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.ShapeTrigger</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName></AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>PauseEvent</FieldName>
+          <id>a51d5e46-65ab-48f3-8b49-8f9b4272c3b5</id>
+          <slotName>停止</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>停止</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>RestartEvent</FieldName>
+          <id>7be47d49-2e3e-44f7-8e35-118ac7e064b5</id>
+          <slotName>重启</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>重启</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>GraphLoghicCommonEvt</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.StringEqualCompareNode">
+      <id>e5681937-18af-447f-b125-dcf353281009</id>
+      <nodeName>String等于</nodeName>
+      <canvasRect>{X=-400.7855,Y=1062.607,Width=225,Height=110}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FunctionNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>4</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>CompareParam0</FieldName>
+          <SlotValue></SlotValue>
+          <id>766f7fd3-6380-41b1-a8b0-cfc97bbd772e</id>
+          <slotName>字符串1</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>字符串1</AttrName>
+          <AttrFlag>10</AttrFlag>
+          <Connections>
+            <Connection>27e37041-0365-4c97-ad6a-986e6bd23164</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>CompareParam1</FieldName>
+          <SlotValue>UGgas</SlotValue>
+          <id>f65a2eb9-9016-4c54-8be5-be802c552b53</id>
+          <slotName>字符串2</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>字符串2</AttrName>
+          <AttrFlag>10</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bEqual</FieldName>
+          <id>651784b8-2e00-4819-9e09-2abcf39354bf</id>
+          <slotName>结果</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>结果</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>cfa8ec27-9980-4205-a1b8-33379153757e</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>StringEqualCompareNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SwitchNode">
+      <id>ce1412c4-57e8-4e64-9e1f-dfcf3849963d</id>
+      <nodeName>IfElse</nodeName>
+      <canvasRect>{X=394.4645,Y=954.3571,Width=180,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>c72e407f-0dfd-4738-be91-b75fce094d43</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>7c6e21b8-c9cb-4480-9930-2b03520613d4</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bCondition</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>9cc7aa7b-cabc-4e9f-b9ea-7400c42d3eca</id>
+          <slotName>条件</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>条件</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>cfa8ec27-9980-4205-a1b8-33379153757e</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesControl</FieldName>
+          <id>254c1320-bbe2-45f3-b845-c6cf56e478e0</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>d518d899-3f5a-4229-b66f-3579232f2b6c</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoControl</FieldName>
+          <id>1428dbbf-2818-4381-b134-662e52afdc81</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SwitchNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SwitchNode">
+      <id>bc0ec703-798b-477f-9b8d-e22b02515999</id>
+      <nodeName>IfElse</nodeName>
+      <canvasRect>{X=-172.7858,Y=833.7222,Width=180,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Trigger</FieldName>
+          <id>68e94561-2d65-4207-bdcc-47206ff0bfd6</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>3c36009d-35a5-422a-b631-912a6efa72c6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>bCondition</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>1d78c423-2310-47e0-9eaf-dcc393964107</id>
+          <slotName>条件</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>条件</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>07c4c79b-59fb-4e11-8ed9-dedc57b79ca8</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesControl</FieldName>
+          <id>fd687247-b219-4bbf-ae09-ef7c81c80c18</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>7c6e21b8-c9cb-4480-9930-2b03520613d4</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoControl</FieldName>
+          <id>4d8ee08d-c857-4833-8984-9f0e17b79a5a</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SwitchNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.IsAffixExist">
+      <id>8029bfbc-2d90-4703-80ce-68a17afc788a</id>
+      <nodeName>判断词缀是否存在</nodeName>
+      <canvasRect>{X=-553.2143,Y=808.2778,Width=255,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>cc429385-ec6c-4d07-bf16-4683de6e5321</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>30f9e1fb-d90a-44bf-b34b-60495e9ed362</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>fa67a190-ed2b-480b-91fa-5b9197187bc6</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>3c36009d-35a5-422a-b631-912a6efa72c6</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>affixType</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>9c1ad854-da94-40aa-87e3-cea7d5407873</id>
+          <slotName>词缀类型</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>词缀类型</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>affixIndex</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>45ba93a5-72a0-427c-acc6-e2b9816ec08f</id>
+          <slotName>词缀索引</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>词缀索引</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Boolean</FieldType>
+          <FieldName>exist</FieldName>
+          <id>73b23e74-184d-40c2-8e1b-27a55e1954b6</id>
+          <slotName>是否存在</slotName>
+          <slotType>System.Boolean</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>是否存在</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>07c4c79b-59fb-4e11-8ed9-dedc57b79ca8</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>IsAffixExist</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.SetTimerEventNode">
+      <id>585feed7-7b34-41ff-b068-c8da8a5a8688</id>
+      <nodeName>定时器</nodeName>
+      <canvasRect>{X=-480,Y=126,Width=285,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>SetTimer</FieldName>
+          <id>db35291b-e3b4-4317-aded-1d4de2ad0d8d</id>
+          <slotName>设置</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>设置</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>9278a95e-b999-472a-a41a-5a07ff1cce40</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>EndTimer</FieldName>
+          <id>c5c393d2-2497-43d2-a393-57d66abb4963</id>
+          <slotName>结束</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>结束</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Triggered</FieldName>
+          <id>4c88381d-d9a9-4fe5-bfdb-664d6b8a3811</id>
+          <slotName>触发</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>触发</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>6ce1f4e5-e41b-44f3-b1a6-5736d587ba16</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>Duration</FieldName>
+          <SlotValue>1000</SlotValue>
+          <id>b2cc4281-6ec3-465a-9f36-36fcc2d96cf2</id>
+          <slotName>间隔时间</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>间隔时间</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>LoopCnt</FieldName>
+          <SlotValue>1</SlotValue>
+          <id>df364421-55c9-473e-bd02-20ee5d67dcc9</id>
+          <slotName>循环次数</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>循环次数</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>RandomSpan</FieldName>
+          <SlotValue>0</SlotValue>
+          <id>29135fc8-ff78-4ddf-bd03-294197dd7a51</id>
+          <slotName>间隔时间随机范围</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>间隔时间随机范围</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SetTimerEventNode</CppType>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <id>92ad012c-7b24-4850-94a1-0fe5e3600d7e</id>
+      <StartGuid>784f2a4c-52fc-429c-b924-0651a074269c</StartGuid>
+      <EndGuid>098cba88-20ab-4706-89eb-2e914598b80d</EndGuid>
+    </Connection>
+    <Connection>
+      <id>5a9a9e61-3d0d-4bd6-9e36-b185883c1f76</id>
+      <StartGuid>784f2a4c-52fc-429c-b924-0651a074269c</StartGuid>
+      <EndGuid>160ba8db-e76f-4dd0-9057-a02430a3314e</EndGuid>
+    </Connection>
+    <Connection>
+      <id>81a28917-c492-47b6-b5ee-759bb10c198a</id>
+      <StartGuid>dca9bfe2-096e-4f73-8888-d728c58f71f8</StartGuid>
+      <EndGuid>0e17b6e2-9a5d-4a22-b797-a81eac840f5b</EndGuid>
+    </Connection>
+    <Connection>
+      <id>ebe4aefa-7501-4804-b0e6-a242ee904f48</id>
+      <StartGuid>2a7087c0-16d1-4d96-b463-ff5fd7347050</StartGuid>
+      <EndGuid>2b679839-1773-48ae-8c02-bf9fd0eca7e5</EndGuid>
+    </Connection>
+    <Connection>
+      <id>3f89b5bb-e834-4c8d-967f-d1a86f3070bf</id>
+      <StartGuid>ac6ec398-d47a-4a02-b9ba-aa94af159399</StartGuid>
+      <EndGuid>b66617bc-da03-4a31-90d9-2f1f3626cef7</EndGuid>
+    </Connection>
+    <Connection>
+      <id>f8f813aa-b2ab-4e50-a135-197053b5ffe6</id>
+      <StartGuid>def4c4fe-00ca-4fa3-8d4f-e5358d5ef623</StartGuid>
+      <EndGuid>133f8644-894d-4c00-b1e7-3cc7160e04c8</EndGuid>
+    </Connection>
+    <Connection>
+      <id>ba44629f-80e4-4193-9815-03fa47581d58</id>
+      <StartGuid>784f2a4c-52fc-429c-b924-0651a074269c</StartGuid>
+      <EndGuid>a42f689a-07e1-44c3-b683-aaf60d7c0d52</EndGuid>
+    </Connection>
+    <Connection>
+      <id>5d48f093-caea-4176-a5b9-41e0e709517b</id>
+      <StartGuid>0baeb19c-d041-4202-b32e-579e8b203d5f</StartGuid>
+      <EndGuid>eebe1c15-2356-4881-8cff-ae6ac46705f2</EndGuid>
+    </Connection>
+    <Connection>
+      <id>7323089b-b610-482e-9e36-6314ec21686b</id>
+      <StartGuid>4c1ca8fe-af9d-4fd6-b8d2-cf56bf2672d8</StartGuid>
+      <EndGuid>1d0f5581-8c52-45b2-b2d0-d546c43398c7</EndGuid>
+    </Connection>
+    <Connection>
+      <id>0d895d86-60d0-4f71-a009-e152859e412d</id>
+      <StartGuid>958dc1f7-ef16-4a92-b981-f911758e6135</StartGuid>
+      <EndGuid>3dea66eb-25b6-4cd5-bd37-58c28213c0ad</EndGuid>
+    </Connection>
+    <Connection>
+      <id>b5d36dd6-3f63-4f6c-a000-c0eb2c578c52</id>
+      <StartGuid>f72f7cb8-88e7-45a3-ad4f-608bcdb2dfef</StartGuid>
+      <EndGuid>62fec3c8-0a98-40ac-a6ba-993214749ae7</EndGuid>
+    </Connection>
+    <Connection>
+      <id>0b65f62d-bea7-4cd3-8330-058ad00b28f6</id>
+      <StartGuid>46d1d4b8-f74d-4ade-ab64-57459b3032a4</StartGuid>
+      <EndGuid>9c5d889b-120a-4716-90c6-af019412ed3b</EndGuid>
+    </Connection>
+    <Connection>
+      <id>ee9fdd7f-a940-4a00-928d-f5e7c3ec38f0</id>
+      <StartGuid>b9953195-6346-434b-9440-85fe15313e93</StartGuid>
+      <EndGuid>3eefc027-6095-44fc-969f-7d55ed48a3a4</EndGuid>
+    </Connection>
+    <Connection>
+      <id>3d715a9f-8d64-48dc-a079-527966ccf594</id>
+      <StartGuid>70572d42-13ae-4502-a6de-2fc9ca674f1a</StartGuid>
+      <EndGuid>cb29a4f9-f190-47ff-927b-a7362add1a89</EndGuid>
+    </Connection>
+    <Connection>
+      <id>b3ed8008-7b83-4b9b-9e2a-d94c2db3e353</id>
+      <StartGuid>9febda9e-87ff-46f9-b17f-a0b2db03317c</StartGuid>
+      <EndGuid>0745373f-885f-4e34-8142-615698e23147</EndGuid>
+    </Connection>
+    <Connection>
+      <id>6b1e33ca-7164-4d72-984e-9435ae924db1</id>
+      <StartGuid>5fb48854-15b7-40fd-8887-c430f7d5e565</StartGuid>
+      <EndGuid>0380708b-7735-4d3b-845d-bf1f745868d0</EndGuid>
+    </Connection>
+    <Connection>
+      <id>df5a7014-89ae-4301-8abd-11ecb3bab503</id>
+      <StartGuid>38b43bd1-e343-4aad-8c0f-cd96a672d55a</StartGuid>
+      <EndGuid>d4223675-8d19-4b25-aa13-3beaf1a0670c</EndGuid>
+    </Connection>
+    <Connection>
+      <id>6178023d-ed2a-44c7-a2eb-de73c4e94782</id>
+      <StartGuid>5fb48854-15b7-40fd-8887-c430f7d5e565</StartGuid>
+      <EndGuid>e9199e38-5c0e-491e-a70b-9edbdb1e5cf8</EndGuid>
+    </Connection>
+    <Connection>
+      <id>bda00e66-c012-41df-a9d1-55e7a2462482</id>
+      <StartGuid>fd9a7015-7ea8-4413-9cce-5ff59441d0d7</StartGuid>
+      <EndGuid>433efc3f-bc9a-4eaf-b7ea-91cc6cd8890b</EndGuid>
+    </Connection>
+    <Connection>
+      <id>8876958e-59ba-4989-b2c5-91ae08d125e3</id>
+      <StartGuid>e3a43c81-8682-4a19-8c2e-b5e72fcb2764</StartGuid>
+      <EndGuid>aee094b2-fd86-443a-904e-5e470b9d7b79</EndGuid>
+    </Connection>
+    <Connection>
+      <id>4b4f130a-5072-4b48-9095-11b54ba9ec17</id>
+      <StartGuid>ed43fddd-f3a8-43c1-8233-6491fdfe1328</StartGuid>
+      <EndGuid>002c6a98-6b94-45f0-b41b-95007620f262</EndGuid>
+    </Connection>
+    <Connection>
+      <id>a580b97d-0fb7-4cec-abcf-00481f2cbe73</id>
+      <StartGuid>e3a43c81-8682-4a19-8c2e-b5e72fcb2764</StartGuid>
+      <EndGuid>e9fa80a8-fe24-4a65-8084-8711e73dc2ff</EndGuid>
+    </Connection>
+    <Connection>
+      <id>e45738ca-e06d-46e3-9b7b-476ceb207275</id>
+      <StartGuid>c93fcf6d-d204-49be-a399-6e500ed93192</StartGuid>
+      <EndGuid>653ff3d0-3991-404e-8966-35898c047938</EndGuid>
+    </Connection>
+    <Connection>
+      <id>5428e31d-f1c1-48a9-982a-99df11de0b83</id>
+      <StartGuid>def4c4fe-00ca-4fa3-8d4f-e5358d5ef623</StartGuid>
+      <EndGuid>920f340a-ae4f-415b-bf91-4ba7387c11e3</EndGuid>
+    </Connection>
+    <Connection>
+      <id>efacc72d-afac-4a98-a675-14ad4cbd04fd</id>
+      <StartGuid>dea47d0d-3598-4a4e-a9f5-3019922a8b95</StartGuid>
+      <EndGuid>1af4b0f0-19aa-4423-bfe4-8e4771811038</EndGuid>
+    </Connection>
+    <Connection>
+      <id>22cac0a2-91b7-4fdb-8106-1c86678f5955</id>
+      <StartGuid>7aa99797-7efc-41e2-835f-2f19b374bba0</StartGuid>
+      <EndGuid>f8b13fc1-e55d-41c0-ac6c-a8b6e5437fe0</EndGuid>
+    </Connection>
+    <Connection>
+      <id>f238d950-464e-44dc-bc91-a4f29e18b795</id>
+      <StartGuid>f0fd0cdf-0daa-482c-a136-ee0dd2005ebe</StartGuid>
+      <EndGuid>633b866a-b3b9-4e4b-9e4b-94ed362c55ac</EndGuid>
+    </Connection>
+    <Connection>
+      <id>f3b083c3-73f6-474f-af70-11fa4638d458</id>
+      <StartGuid>7aa99797-7efc-41e2-835f-2f19b374bba0</StartGuid>
+      <EndGuid>159f8422-d790-49a9-941c-e9964accb4cb</EndGuid>
+    </Connection>
+    <Connection>
+      <id>590d2fd2-b6fa-4012-8d34-d839bf6ee090</id>
+      <StartGuid>7f01d3f1-fe33-4a1d-8863-62ab5cbd7a19</StartGuid>
+      <EndGuid>0b9e2a29-4b1c-443c-bfa2-88fdde1b646f</EndGuid>
+    </Connection>
+    <Connection>
+      <id>25304f55-32b2-420a-bde2-c2f059cd9f9e</id>
+      <StartGuid>3b2fa334-fcbd-4bf2-9aef-294bff9c0c6d</StartGuid>
+      <EndGuid>e0468d6c-4cc9-4335-9b8f-a7a9e1ac6a65</EndGuid>
+    </Connection>
+    <Connection>
+      <id>20f3d5fc-da8a-46f1-87eb-99c390d37231</id>
+      <StartGuid>4db9a7ea-5863-458f-8460-e0989cadde27</StartGuid>
+      <EndGuid>4038e56e-766a-4fd8-a5fe-5d5479ca4389</EndGuid>
+    </Connection>
+    <Connection>
+      <id>ab4c369f-3b8f-4478-83d8-dcf95a0bf6cc</id>
+      <StartGuid>785a3979-53d1-4646-b3a3-b29d4d371b9e</StartGuid>
+      <EndGuid>676a500e-eb5c-46a9-8bd4-10970e286bd1</EndGuid>
+    </Connection>
+    <Connection>
+      <id>69e76eab-0d17-4ac0-a4df-dff4cffa9488</id>
+      <StartGuid>785a3979-53d1-4646-b3a3-b29d4d371b9e</StartGuid>
+      <EndGuid>a8e5aee7-1d77-4a61-b5bb-e62365be6938</EndGuid>
+    </Connection>
+    <Connection>
+      <id>d5da93f8-3261-42c5-b392-9e1117efc045</id>
+      <StartGuid>ee29c3c5-1b19-415f-bda8-036c5010d930</StartGuid>
+      <EndGuid>f12ec8f5-716d-46cb-bc58-40b80363d62d</EndGuid>
+    </Connection>
+    <Connection>
+      <id>596ab0f9-353f-4b09-aa87-c8ec57fcf32f</id>
+      <StartGuid>1cbe04e5-0c87-4811-b0bf-45cc48941f3c</StartGuid>
+      <EndGuid>620d4309-151c-42c5-8a98-3e70d4cfefa2</EndGuid>
+    </Connection>
+    <Connection>
+      <id>46c54e0a-4c85-4940-a8ae-a477cf6909d1</id>
+      <StartGuid>65fa1ab7-ad99-40d2-aabe-596b97bff597</StartGuid>
+      <EndGuid>2276debc-5d46-4b80-8879-cbd0eab0d59e</EndGuid>
+    </Connection>
+    <Connection>
+      <id>aad4d383-b518-4a23-be65-ed2f5389dcb0</id>
+      <StartGuid>4639f7be-2600-4006-a95d-fad599fbe915</StartGuid>
+      <EndGuid>665906e0-cb37-4599-a9c7-a18b08b03036</EndGuid>
+    </Connection>
+    <Connection>
+      <id>a6165228-570b-4ccc-be32-8cc5e35b5ea0</id>
+      <StartGuid>874def16-a9c8-44ca-ac82-759fc8c98754</StartGuid>
+      <EndGuid>0ee795cf-48d5-4823-99e9-202d01c145a2</EndGuid>
+    </Connection>
+    <Connection>
+      <id>b2e96ec9-6eff-4a1a-9687-018f43ee062f</id>
+      <StartGuid>edf39906-1e67-4f9d-bc72-66f9205b9473</StartGuid>
+      <EndGuid>8ce0ca29-553e-4f9d-9b42-b38d13e28d9a</EndGuid>
+    </Connection>
+    <Connection>
+      <id>74f8967c-7d90-4045-94f4-450e2915aae6</id>
+      <StartGuid>edf39906-1e67-4f9d-bc72-66f9205b9473</StartGuid>
+      <EndGuid>314f078e-bfc1-457d-a452-91dc10e3d8ce</EndGuid>
+    </Connection>
+    <Connection>
+      <id>bf5ab56f-582b-4425-8810-6f7140b2f65c</id>
+      <StartGuid>c93fcf6d-d204-49be-a399-6e500ed93192</StartGuid>
+      <EndGuid>aaf20361-415c-48e4-9ebd-2555a0ccf696</EndGuid>
+    </Connection>
+    <Connection>
+      <id>27e37041-0365-4c97-ad6a-986e6bd23164</id>
+      <StartGuid>d9029fd3-925e-41de-bc98-7a177ed09c5c</StartGuid>
+      <EndGuid>766f7fd3-6380-41b1-a8b0-cfc97bbd772e</EndGuid>
+    </Connection>
+    <Connection>
+      <id>cfa8ec27-9980-4205-a1b8-33379153757e</id>
+      <StartGuid>651784b8-2e00-4819-9e09-2abcf39354bf</StartGuid>
+      <EndGuid>9cc7aa7b-cabc-4e9f-b9ea-7400c42d3eca</EndGuid>
+    </Connection>
+    <Connection>
+      <id>d518d899-3f5a-4229-b66f-3579232f2b6c</id>
+      <StartGuid>254c1320-bbe2-45f3-b845-c6cf56e478e0</StartGuid>
+      <EndGuid>35ba7096-b37e-43f1-8c2a-9bfacf9ce150</EndGuid>
+    </Connection>
+    <Connection>
+      <id>3c36009d-35a5-422a-b631-912a6efa72c6</id>
+      <StartGuid>fa67a190-ed2b-480b-91fa-5b9197187bc6</StartGuid>
+      <EndGuid>68e94561-2d65-4207-bdcc-47206ff0bfd6</EndGuid>
+    </Connection>
+    <Connection>
+      <id>07c4c79b-59fb-4e11-8ed9-dedc57b79ca8</id>
+      <StartGuid>73b23e74-184d-40c2-8e1b-27a55e1954b6</StartGuid>
+      <EndGuid>1d78c423-2310-47e0-9eaf-dcc393964107</EndGuid>
+    </Connection>
+    <Connection>
+      <id>30f9e1fb-d90a-44bf-b34b-60495e9ed362</id>
+      <StartGuid>545bffc1-cc06-4a04-b167-02ff52775cab</StartGuid>
+      <EndGuid>cc429385-ec6c-4d07-bf16-4683de6e5321</EndGuid>
+    </Connection>
+    <Connection>
+      <id>7c6e21b8-c9cb-4480-9930-2b03520613d4</id>
+      <StartGuid>fd687247-b219-4bbf-ae09-ef7c81c80c18</StartGuid>
+      <EndGuid>c72e407f-0dfd-4738-be91-b75fce094d43</EndGuid>
+    </Connection>
+    <Connection>
+      <id>9278a95e-b999-472a-a41a-5a07ff1cce40</id>
+      <StartGuid>d03d713c-3785-4243-80fe-42162cc144f2</StartGuid>
+      <EndGuid>db35291b-e3b4-4317-aded-1d4de2ad0d8d</EndGuid>
+    </Connection>
+    <Connection>
+      <id>6ce1f4e5-e41b-44f3-b1a6-5736d587ba16</id>
+      <StartGuid>4c88381d-d9a9-4fe5-bfdb-664d6b8a3811</StartGuid>
+      <EndGuid>665c10ef-e1a6-4fbd-ace4-c18deb27af7e</EndGuid>
+    </Connection>
+  </Connections>
+  <Comments />
+</Root>

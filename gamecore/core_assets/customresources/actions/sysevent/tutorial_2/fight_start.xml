@@ -1,0 +1,871 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="src" id="0" isTemp="false" />
+    <TemplateObject objectName="atker" id="1" isTemp="false" />
+    <TemplateObject objectName="Start_Camera" id="2" isTemp="false" />
+    <TemplateObject objectName="MainCamera" id="3" isTemp="false" />
+    <TemplateObject objectName="offset" id="4" isTemp="false" />
+    <TemplateObject objectName="dest" id="5" isTemp="false" />
+    <TemplateObject objectName="point" id="6" isTemp="false" />
+    <TemplateObject objectName="Tower_A" id="7" isTemp="false" />
+    <TemplateObject objectName="Tower_B" id="8" isTemp="false" />
+    <TemplateObject objectName="Line" id="9" isTemp="false" />
+    <TemplateObject objectName="Monster" id="10" isTemp="false" />
+    <TemplateObject objectName="Dragon" id="11" isTemp="false" />
+    <TemplateObject objectName="Wall" id="12" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="45.000" loop="false">
+    <Track trackName="EnableSoldierLineTick0" eventType="EnableSoldierLineTick" guid="b36f8e57-6e15-4bc0-8dad-9c892fdbc17b" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="EnableSoldierLineTick" time="0.000" isDuration="false" guid="1692b9f5-ebda-4fdf-a8d5-5781b28c943e">
+        <bool name="bEnable" value="false" refParamName="" useRefParam="false" />
+        <int name="SoldierWaveId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ShowCommonGuideUIFormTick0" eventType="ShowCommonGuideUIFormTick" guid="de0c8c5d-7ba9-45a3-ae9a-034e71648f8a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ShowCommonGuideUIFormTick" time="0.000" isDuration="false" guid="f2f8bd37-4d45-44ed-85f9-3299d046e330">
+        <String name="formName" value="UGUI/Form/System/Newbie/Form_Intro" refParamName="" useRefParam="false" />
+        <String name="formTitle" value="" refParamName="" useRefParam="false" />
+        <Array name="contentType" refParamName="" useRefParam="false" type="int">
+          <int value="0" />
+        </Array>
+        <Array name="content" refParamName="" useRefParam="false" type="String">
+          <String value="Form_Intro_2_1_3_" />
+        </Array>
+        <Array name="PreLoadRes" refParamName="" useRefParam="false" type="String" />
+        <int name="delayShowInteractable" value="5" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="GuidePathIndicatorTick0" eventType="GuidePathIndicatorTick" guid="10a2c3ab-cbd6-4004-a5ef-bbc0a0a87328" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GuidePathIndicatorTick" time="42.400" isDuration="false" guid="6804be76-40a0-4c94-bcab-838e5d1e23f5">
+        <TemplateObject name="srcId" objectName="src" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="atkerId" objectName="atker" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="destId" objectName="dest" id="5" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="TargetPos" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="bPlay" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TipProcessorTick1" eventType="TipProcessorTick" guid="6067a03a-4830-4728-822c-30173779bdd6" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TipProcessorTick" time="42.400" isDuration="false" guid="6ab7f01c-8349-4b7c-b24a-5ec8c035de55">
+        <int name="GuideTipId" value="30007" refParamName="" useRefParam="false" />
+        <bool name="bPlayTip" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility0" eventType="SetVisibility" guid="1bf5e361-2330-4afc-95fd-2bd4c733c9ec" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="b290fcc4-b339-4a4b-974e-3da4e888518f">
+        <TemplateObject name="targetId" objectName="point" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="42.400" isDuration="false" guid="fed5981d-c5f5-461d-80d9-fc88f692eaa9">
+        <TemplateObject name="targetId" objectName="point" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="TeamMemberBuffTick0" eventType="TeamMemberBuffTick" guid="95e0df8c-daad-46da-897e-3fcfd0059707" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeamMemberBuffTick" time="6.140" isDuration="false" guid="170fdf12-758b-4607-972b-a4a5e7accfc9">
+        <bool name="bPlayer1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer3" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer4" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayer5" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTeammate1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate3" value="true" refParamName="" useRefParam="false" />
+        <int name="BuffID" value="90101" refParamName="" useRefParam="false" />
+        <bool name="bSkipDead" value="true" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="2" refParamName="" useRefParam="false">
+          <uint name="中立" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="所有阵营" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick0" eventType="SkillHudCtrlTick" guid="a95ef0b0-9a20-490e-a9bc-719fa7848aff" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="42.000" isDuration="false" guid="b5b21294-027a-4681-a877-1aec70723cc7">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="true" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="true" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="true" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="4" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="SkillHudCtrlTick" time="42.400" isDuration="false" guid="a5cf2f48-0972-4e31-b908-ac02985673bd">
+        <bool name="bSkillSlot" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="0" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="true" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SwitchCameraDuration0" eventType="SwitchCameraDuration" guid="a163b623-4013-4ccf-9362-fbf639102670" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SwitchCameraDuration" time="0.154" length="2.000" isDuration="true" guid="c53333b0-0a98-4bd1-a92c-d4561633fcbc">
+        <TemplateObject name="cameraId" objectName="Start_Camera" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="2000" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="SwitchCameraDuration" time="41.804" length="0.091" isDuration="true" guid="935e3b2f-a51f-4035-9746-8099c2986c9d">
+        <TemplateObject name="cameraId" objectName="MainCamera" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="1" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ModifyTransform0" eventType="ModifyTransform" guid="87732eac-9dd6-4677-85d1-f7b594dc2810" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ModifyTransform" time="0.060" isDuration="false" guid="942707e7-335e-47f0-916c-76677c065df9">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-63.700" y="60.000" z="-1.800" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="false" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="2.689" isDuration="false" guid="34dd5ffb-b4be-4d1b-be25-9954188c84d2">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-63.700" y="60.000" z="-1.800" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="false" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="4.183" isDuration="false" guid="3ea729ef-e8a8-4224-b752-c70787ba2abf">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-32.680" y="60.000" z="-13.110" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="7.116" isDuration="false" guid="9f3b436f-76f3-4cae-8afa-8923de325454">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-32.680" y="60.000" z="-13.110" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="8.558" isDuration="false" guid="4a41496a-8e75-45ae-8a10-7f41d3092fbb">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="32.900" y="60.000" z="-13.100" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="12.434" isDuration="false" guid="d4cd8979-af93-4072-a112-f9b1b1286ddf">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="32.900" y="60.000" z="-13.100" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="13.692" isDuration="false" guid="e18fdc07-f44e-43cf-9f32-959e4e25d788">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="0.000" y="60.000" z="-13.000" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="16.624" isDuration="false" guid="d53c1a8d-199d-4c78-8f35-a374fb1d143a">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="0.000" y="60.000" z="-13.000" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="17.864" isDuration="false" guid="106034de-6889-41cc-b142-766ed529bf45">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-0.200" y="60.000" z="2.900" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="22.935" isDuration="false" guid="893cf9a7-eec2-400e-9f54-dbce0009ea18">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-0.200" y="60.000" z="2.900" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="24.667" isDuration="false" guid="cb7a8d74-4011-46cc-ac6a-70b559350621">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-22.800" y="60.000" z="-37.700" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="29.746" isDuration="false" guid="ab5d9c68-d888-47ae-bf2e-ef09d8cdc967">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-22.800" y="60.000" z="-37.700" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="31.396" isDuration="false" guid="dcc78595-40c4-4e33-bf72-26b9a85ac8da">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="0.000" y="60.000" z="-38.700" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="36.300" isDuration="false" guid="eaf9b29e-bc25-4f84-a22c-44abda671f47">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="0.000" y="60.000" z="-38.700" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="38.123" isDuration="false" guid="53b99961-c8ab-46df-82e9-cad16fdedfc4">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-63.500" y="60.000" z="-0.900" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="true" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="-10.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="40.265" isDuration="false" guid="fc2a577f-ccaa-4d1e-b4f8-fa81d6221056">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-63.500" y="60.000" z="-0.900" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="true" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="false" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="72.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ModifyTransform" time="41.736" isDuration="false" guid="847399ba-1e06-4dfa-8644-ca75529fd17f">
+        <TemplateObject name="targetId" objectName="offset" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="fromId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="toId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <bool name="normalizedRelative" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentTranslation" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="translation" x="-63.700" y="16.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="enableRotation" value="true" refParamName="" useRefParam="false" />
+        <bool name="currentRotation" value="false" refParamName="" useRefParam="false" />
+        <EulerAngle name="rotation" x="44.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="enableScaling" value="false" refParamName="" useRefParam="false" />
+        <bool name="currentScaling" value="false" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="cubic" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TipProcessorDura0" eventType="TipProcessorDura" guid="75de5c96-45a5-4ce1-a99b-7a620f0be8bb" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TipProcessorDura" time="4.266" length="2.800" isDuration="true" guid="63b83a05-f2cc-4284-8bd0-5879ede1984e">
+        <int name="GuideTipId" value="30002" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="8.673" length="3.713" isDuration="true" guid="ad998f9f-def4-4b67-86a4-311f50335a2b">
+        <int name="GuideTipId" value="30005" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="13.797" length="2.800" isDuration="true" guid="5093701f-e5ad-492d-b007-e42ef93c9681">
+        <int name="GuideTipId" value="30015" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="17.903" length="5.000" isDuration="true" guid="186fb255-d3ee-4913-8842-43f4c5585741">
+        <int name="GuideTipId" value="30022" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="24.704" length="5.000" isDuration="true" guid="2d8ccfd8-3e18-4757-af93-299367c7cc5b">
+        <int name="GuideTipId" value="30023" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="31.460" length="4.839" isDuration="true" guid="47f36203-c6d9-4fd2-91fe-854ac0146bb8">
+        <int name="GuideTipId" value="30004" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="38.169" length="2.043" isDuration="true" guid="962b9c16-f1fd-4949-bcfe-1084c2e5f1b7">
+        <int name="GuideTipId" value="30016" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="TipProcessorDura" time="42.091" length="0.094" isDuration="true" guid="c0458edd-77c8-4429-a453-83d71127f786">
+        <int name="GuideTipId" value="30025" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="Tower_A" eventType="SetVisibility" guid="763b92af-b9a1-4d98-8b9b-272b2a5ef122" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="5eef0ff3-09a4-4ecc-8c60-433e7abc119d">
+        <TemplateObject name="targetId" objectName="Tower_A" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="4.203" isDuration="false" guid="c6189c40-bb9f-4db6-b89b-a668073a38c8">
+        <TemplateObject name="targetId" objectName="Tower_A" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="7.055" isDuration="false" guid="f0a036c6-e1a6-4288-b7cb-a0cceda09aa8">
+        <TemplateObject name="targetId" objectName="Tower_A" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="Tower_B" eventType="SetVisibility" guid="9617ae92-c501-48c6-b2cd-043df69a5d3c" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="e9d9f6d6-5bb2-4b9e-8b2f-e615f903e05c">
+        <TemplateObject name="targetId" objectName="Tower_B" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="8.709" isDuration="false" guid="be139708-dfee-466b-a7b9-4732ce4bc247">
+        <TemplateObject name="targetId" objectName="Tower_B" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="12.321" isDuration="false" guid="5cc80fb6-acc8-4e8b-ba00-e7cb9f9e3abf">
+        <TemplateObject name="targetId" objectName="Tower_B" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="42.700" isDuration="false" guid="27b5c127-4085-41c9-8a0d-9f2e0c431884">
+        <TemplateObject name="targetId" objectName="Tower_B" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="Line" eventType="SetVisibility" guid="1669e40f-0241-4058-bbe5-45298fc38742" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="1e7e95ae-e667-4eed-91af-8a084246adbe">
+        <TemplateObject name="targetId" objectName="Line" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="13.811" isDuration="false" guid="6160e4b1-f0aa-4428-bd67-fbba15123363">
+        <TemplateObject name="targetId" objectName="Line" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="16.560" isDuration="false" guid="a5cabad0-e6b3-4e97-9c88-af0f04cf712f">
+        <TemplateObject name="targetId" objectName="Line" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="Monster" eventType="SetVisibility" guid="afe224bd-c334-4d85-b21a-33da0a2eeff6" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="d0257ba7-1c77-47c2-b753-95f6afe66c46">
+        <TemplateObject name="targetId" objectName="Monster" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="24.755" isDuration="false" guid="404a7ec5-ea81-46a1-a6be-ac067d5a1b45">
+        <TemplateObject name="targetId" objectName="Monster" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="29.660" isDuration="false" guid="f09685df-51d5-43dc-b98f-5eda070680e9">
+        <TemplateObject name="targetId" objectName="Monster" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="Dragon" eventType="SetVisibility" guid="2d4c3663-f4b9-4c75-b696-bed4896a0a29" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="a3986e48-d652-4a56-9278-af0a3db3e195">
+        <TemplateObject name="targetId" objectName="Dragon" id="11" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="31.442" isDuration="false" guid="8b01fe58-bbb9-492e-8036-3d9c28f8b23f">
+        <TemplateObject name="targetId" objectName="Dragon" id="11" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="36.152" isDuration="false" guid="9ec35882-b909-4f33-a9ee-62ed9104621b">
+        <TemplateObject name="targetId" objectName="Dragon" id="11" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="RadialBlurDuration0" eventType="RadialBlurDuration" guid="06eb4e1c-396e-482f-84c2-bf9ff0c0e7a1" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="RadialBlurDuration" time="40.342" length="1.373" isDuration="true" guid="d81364a8-7109-42f7-a323-605f2b83e04a">
+        <float name="falloffExp" value="1.500" refParamName="" useRefParam="false" />
+        <float name="blurScale" value="80.000" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick2" eventType="PlaySoundTick" guid="28c0be7d-e241-4436-a536-be5f5bf0cb41" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="0.000" isDuration="false" guid="8c504d0f-5b89-4a34-a37c-6b72f13b341a">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_3V3_welcome_2" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility0" eventType="SetVisibility" guid="1405ec1c-293a-4d54-a824-73199608b38e" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="bd7e1f2a-830e-4cbe-af99-cc4bc49b9012">
+        <TemplateObject name="targetId" objectName="Wall" id="12" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="42.700" isDuration="false" guid="6f453d31-d577-4119-ace2-ecb81791696b">
+        <TemplateObject name="targetId" objectName="Wall" id="12" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiSwitcherTick0" eventType="BattleUiSwitcherTick" guid="99cb33c7-33d6-455a-91bc-743f9be2db82" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiSwitcherTick" time="0.025" isDuration="false" guid="48aea0c2-7d7f-4d7d-b98c-39a0101accfe">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="BattleUiSwitcherTick" time="0.165" isDuration="false" guid="a9d9c431-b6e0-41fd-bc79-f2be4d646ea7">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="BattleUiSwitcherTick" time="42.000" isDuration="false" guid="757a7770-67b5-4627-943c-b8d2de514250">
+        <bool name="bOpenOrClose" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TriggerNewbieGuideByNameTick0" eventType="TriggerNewbieGuideByNameTick" guid="e656f7c0-4d78-464a-9372-79e9426c1354" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerNewbieGuideByNameTick" time="42.121" isDuration="false" guid="ab7cdab5-a28e-4627-93cb-1827b2aba7df">
+        <Enum name="newbieGuideType" value="4" refParamName="" useRefParam="false">
+          <uint name="无" />
+          <uint name="第一个引导关出门装备教学" />
+          <uint name="第一个引导关获得金币后教学" />
+          <uint name="地图信号引导" />
+          <uint name="打野关装备购买教学" />
+          <uint name="装备商店教学" />
+          <uint name="选择普攻操作模式锁定" />
+          <uint name="选择普攻操作模式自由" />
+          <uint name="计分板点击引导" />
+          <uint name="突围拾取装备引导" />
+          <uint name="突围救助濒死队友" />
+          <uint name="突围购买血瓶" />
+          <uint name="突围使用血瓶" />
+          <uint name="突围一键售卖" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="AddGoldInBattle0" eventType="AddGoldInBattle" guid="b9f5fd24-fc3e-4ce2-ad93-dc2d507cf2ff" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="AddGoldInBattle" time="0.070" isDuration="false" guid="8ba29bf3-fe07-4d9c-bc7c-9e7677b8e614">
+        <int name="iGoldToAdd" value="300" refParamName="" useRefParam="false" />
+        <bool name="bAddToAI" value="false" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="0" refParamName="" useRefParam="false">
+          <uint name="所有阵营" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="阵营3" />
+          <uint name="阵营4" />
+          <uint name="阵营5" />
+          <uint name="阵营6" />
+          <uint name="阵营7" />
+          <uint name="阵营8" />
+          <uint name="阵营9" />
+          <uint name="阵营10" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick0" eventType="SkillHudCtrlTick" guid="34228a54-5874-4b60-a296-cb9292bec02c" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="42.333" isDuration="false" guid="8999dbd9-827b-4327-a236-ef73a13e6fd2">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="true" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="true" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiWidgetSwtichTick0" eventType="BattleUiWidgetSwtichTick" guid="6536ed3b-d6ab-4c89-b718-7d42a4635120" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiWidgetSwtichTick" time="0.000" isDuration="false" guid="f4963d96-a050-402d-b72c-f20ddac2dc5f">
+        <bool name="bTurnOn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bAutoAi" value="false" refParamName="" useRefParam="false" />
+        <bool name="bFreeCamera" value="false" refParamName="" useRefParam="false" />
+        <bool name="bSettingMenu" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleInfoView" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bResumeBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTrainingExit" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDetailInfo" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleTopRightPanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleSinglePanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleShopBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bMultiCampTime" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

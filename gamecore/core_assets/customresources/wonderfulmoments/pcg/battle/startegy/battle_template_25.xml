@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="撤退热点策略点" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="27" />
+      <!-- 指示大撤退 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="大撤退" />
+        <attribute NAME="sub_cond_mutex" VALUE="1" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="大撤退_没死" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="1" />
+          <attribute NAME="interval" VALUE="120" />
+          <attribute NAME="score" VALUE="30" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="撤退_去我方塔位置" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_tower_camp" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_camp" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="位置是水晶" />
+              <attribute NAME="element" VALUE="team_strategy_pos_name" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="水晶" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="旁边有敌方英雄" />
+                <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="1" />
+                <!-- 血量还可以 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="血量还可以难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="血量还可以" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                    <attribute NAME="operator" VALUE="gt" />
+                    <attribute NAME="value" VALUE="35" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-血量还可以/12345" />
+                      <attribute NAME="match_uri" VALUE="c213dc50cc4e243d82ee33660b8e7e43"/>
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="match_str" VALUE="这打起来要完，先撤先撤|不要恋战，及时撤退|注意血量，及时撤退|小布感觉情况不对，主公别上前，先撤退|此地不宜久留，还是回到家中水晶比较安全|该退还是要退，切勿恋战！|一个人满血也嘚瑟不起来，主公还是先撤退吧" />
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="旁边没有敌方英雄" />
+                <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="水晶和我有一定距离" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="value" VALUE="20000" />
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="sub_cond_mutex" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="血量不足难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="血量不足" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                      <attribute NAME="operator" VALUE="range" />
+                      <attribute NAME="value" VALUE="10:25" />
+                      <attribute NAME="set_element" VALUE="song_just_runaway_10"/>
+                      <attribute NAME="set_value" VALUE="1"/>
+                      <attribute NAME="set_element_timeout" VALUE="10000"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/撤退/血量不足/12345" />
+                        <attribute NAME="match_uri" VALUE="8d3fbf9b4ad678325b88554e8989831c"/>
+                        <attribute NAME="match_str" VALUE="状态不佳，回城|这点血别乱晃，麻利回城|这点血量被人一碰就倒，主公赶紧回城吧|回家补口血再出来|状态不好不要浪，赶紧回城|这点血量就别在外面逛了，回城补血吧|撤退，这点血量可没浪的资本" />
+                        <attribute NAME="score" VALUE="30" />
+                        <attribute NAME="interval" VALUE="240" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/撤退/血量不足音频/12345" />
+                        <attribute NAME="match_uri" VALUE="32d0cc0839a2798bc7e9fc339f8ccddf"/>
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="蓝量不足" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_blue_percent" />
+                    <attribute NAME="operator" VALUE="lt" />
+                    <attribute NAME="value" VALUE="20" />
+                    <!-- 我不是没蓝条的英雄 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我不是没蓝条的英雄" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="not_include" />
+                      <attribute NAME="value" VALUE="司马懿|亚瑟|宫本武藏|阿轲|不知火舞|芈月|关羽|张飞|马可波罗|花木兰|吕布|曹操|程咬金|橘右京|老夫子|狂铁" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="蓝量不足难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="蓝量不足" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-攻略/撤退/蓝量不足/12345" />
+                            <attribute NAME="match_uri" VALUE="fc8bef14703c2879622ee706848d37fb"/>
+                            <attribute NAME="score" VALUE="30" />
+                            <attribute NAME="interval" VALUE="360" />
+                            <attribute NAME="match_str" VALUE="没什么蓝了，现在最好回城补一波|先回去补蓝再打|没蓝了，回去补满再出来|没蓝了，战斗力不足，回家补好再来|没蓝也就是个超级兵，快回家补蓝吧|没蓝还是很拖后腿的，应该回城补蓝去|蓝量见底，回城灌满|蓝要用完了，回家补一波" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="策略附近有敌人" />
+                    <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+                    <attribute NAME="operator" VALUE="gt" />
+                    <attribute NAME="value" VALUE="0" />
+                    <!-- 还有一定血量 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="还有一定血量" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                      <attribute NAME="operator" VALUE="range" />
+                      <attribute NAME="value" VALUE="15:50" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="高地有敌人难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="高地有敌人" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-攻略/撤退/高地有敌人/12345" />
+                            <attribute NAME="match_uri" VALUE="d040fe4c4314d35e6031c878a2160119"/>
+                            <attribute NAME="score" VALUE="30" />
+                            <attribute NAME="interval" VALUE="180" />
+                            <attribute NAME="match_str" VALUE="守好高地|高地一波反打，要赢得有想法|快撤回去，高地有危险|回家，守一下高地|高地不能轻易放，回去守一波|高地掉了那就亏了，快回去守一下|高地有人入侵，快回去清除敌人" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 策略回城 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="回城" />
+          <attribute NAME="element" VALUE="team_strategy_macro_taget" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="13" />
+          <!-- 策略附近没有敌方英雄 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我附近没有敌方英雄" />
+            <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <!-- 血量不健康 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="血量不健康" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+              <attribute NAME="operator" VALUE="range" />
+              <attribute NAME="value" VALUE="15:35" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不在水晶" />
+                <attribute NAME="element" VALUE="hero_pos_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="value" VALUE="水晶" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="宏观策略回城难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="宏观策略回城" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/撤退/宏观策略回城/12345" />
+                      <attribute NAME="match_uri" VALUE="aab877f7bb94b1d911de0fca8b75afa8"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="set_match_count_to_element" VALUE="match_count" />
+                      <attribute NAME="match_str" VALUE="咱们回城吧，血量不满我不放心。|有个不喜欢回城的主公真揪心|差不多要回城补个状态了|现在不回城，待会就被对面送回去了|回去把血补满呗|这个血量不回城吗|如果是我，现在就会回城|没血了，该回家看看了|状态较差，快回城补状态吧！|状态不好就回城，避免被对方找到机会。|状态较差，建议回城补给！|状态不好，回城补充下状态再战吧！" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="血量非常不健康" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+              <attribute NAME="operator" VALUE="range" />
+              <attribute NAME="value" VALUE="1:6" />
+              <!-- 周围已经没有敌人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="周围已经没有敌人" />
+                <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我不在水晶" />
+                  <attribute NAME="element" VALUE="hero_pos_name" />
+                  <attribute NAME="operator" VALUE="not_include" />
+                  <attribute NAME="value" VALUE="水晶" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="血量极限难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="血量极限" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/撤退/血量极限/12345" />
+                        <attribute NAME="match_uri" VALUE="4ef690c45f514379ea241c50608cbea3"/>
+                        <attribute NAME="score" VALUE="50" />
+                        <attribute NAME="interval" VALUE="240" />
+                        <attribute NAME="match_str" VALUE="极限极限，别浪了，小布觉得，这么点血就该回城|很秀很秀，回去补血出来继续|人是铁饭是钢，回城补满状态才不慌！|主公状态较差，尽快回城！|这么极限的血量太危险了，主公快回家|状态较差，建议回城补充！|状态不行，快回城！" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

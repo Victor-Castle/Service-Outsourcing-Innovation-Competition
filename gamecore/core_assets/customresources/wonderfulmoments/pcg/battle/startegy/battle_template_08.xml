@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 累计多杀和连续累计多杀：ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="累计多杀" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <!-- 有人死亡－敌方阵营 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方阵营死亡" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <!-- 我的击杀 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我击杀的" />
+            <attribute NAME="element" VALUE="event_kill_hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <!-- 人头到达5个及以上 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人头5个" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="5" />
+              <!-- 通用话术 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的累计多杀/5个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="5bdf3bd9a390b22e632506d568c0aed1"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="global@哇，收下第$(team_hero_$(heroid)_kill)个人头了，主公真是棒|敌人来得太快就像龙卷风，这都第$(team_hero_$(heroid)_kill)次击败敌人了|收割到了第$(team_hero_$(heroid)_kill)人头，主公的实力真叫人害怕|主公，这么厉害，第$(team_hero_$(heroid)_kill)次击杀来的如此突然|主公霸气侧漏，收下第$(team_hero_$(heroid)_kill)个人头|一波帅气操作，成功收下第$(team_hero_$(heroid)_kill)个人头|主公成功收下第$(team_hero_$(heroid)_kill)个人头，在下都忍不住想为主公喊波六六六了|主公实力惊人，第$(team_hero_$(heroid)_kill)个击杀敌人，表现相当精彩|主公巧妙收下第$(team_hero_$(heroid)_kill)人头，就问对面服不服气|第$(team_hero_$(heroid)_kill)次击杀敌人，主公真英勇|主公打的这么好，对面开始有点慌了|就凭主公当前的表现，对面赢的机会怕是很渺茫了|主公第$(team_hero_$(heroid)_kill)次将敌人击杀，实力操作，堪称优秀|主公已经拿下第$(team_hero_$(heroid)_kill)个击败数了，堪称是峡谷战神，所向披靡|敌方已经第$(team_hero_$(heroid)_kill)次被主公击杀，主公实力就是强大|第$(team_hero_$(heroid)_kill)次将敌人击杀，主公真是战神降临，势不可挡|主公成功收下第$(team_hero_$(heroid)_kill)个击败数，如此威势真是让对面瑟瑟发抖|主公已顺利拿下第$(team_hero_$(heroid)_kill)个击败数，王者峡谷谁主沉浮，唯主公也|不知不觉中主公已经收下第$(team_hero_$(heroid)_kill)个击败数了，强者风范尽显无疑|恭喜主公成功将第$(team_hero_$(heroid)_kill)个人头收下，面对您这样的峡谷战神，对面真是难以阻挡|恭贺主公强势拿下第$(team_hero_$(heroid)_kill)个击败，如此威风凛凛的您，真是看得在下好生佩服！|主公逆天操作收下第$(team_hero_$(heroid)_kill)次击杀，实力震压全场|第$(team_hero_$(heroid)_kill)次击杀手到擒来，在下就知道只要主公一登场，对面得有人倒下|收下第$(team_hero_$(heroid)_kill)个人头了，主公堪称峡谷战神|主公帅气收下第$(team_hero_$(heroid)_kill)个人头，实在是叫在下佩服|第$(team_hero_$(heroid)_kill)个人头轻松收下，看来主公状态逐渐上升，对面要当心了。|顺利拿下第$(team_hero_$(heroid)_kill)个击败，对面不禁冒起了冷汗。|第$(team_hero_$(heroid)_kill)个击败轻松拿下，主公的战神模式已经开启。|拿下第$(team_hero_$(heroid)_kill)个击败，对面此刻正瑟瑟发抖。|主公信手拈来，收下第$(team_hero_$(heroid)_kill)个人头，对面心态要开始蹦了|顺利收下第$(team_hero_$(heroid)_kill)个人头，主公这把手感火热。|指尖轻轻一划收割下第$(team_hero_$(heroid)_kill)个人头，主公实在是技术超群啊。|顺利收下$(team_hero_$(heroid)_kill)个人头，主公的操作行云流水。|第$(team_hero_$(heroid)_kill)次击杀敌人，主公简直就是战神|击杀了$(team_hero_$(heroid)_kill)次敌人，主公实力超前，让人佩服|主公收下$(team_hero_$(heroid)_kill)个人头，打得敌人束手无策|击杀数已经达到了$(team_hero_$(heroid)_kill)个，主公实力超强！|轻松拿下$(team_hero_$(heroid)_kill)个击败，主公的操作天秀|主公玩得太好了，击败已达$(team_hero_$(heroid)_kill)次|收割敌人从不手软，主公成功拿下第$(team_hero_$(heroid)_kill)个击败|主公击杀敌人于无形之中，收下第$(team_hero_$(heroid)_kill)个击败|主公收割下$(team_hero_$(heroid)_kill)个击败，真的太帅了|谈笑间拿下第$(team_hero_$(heroid)_kill)个击败，真乃大神|主公成功收下第$(team_hero_$(heroid)_kill)个击败，真是霸气侧漏|这是主公第$(team_hero_$(heroid)_kill)次击杀，转眼间轻松拿下，还有谁敢不服|主公强势拿下第$(team_hero_$(heroid)_kill)个击败，实力无人能敌|主公一声吼，收割第$(team_hero_$(heroid)_kill)个击败，很干脆利落|主公随手一挥，收下第$(team_hero_$(heroid)_kill)个击败，真是帅气|主公这波秀翻天地，强势拿下第$(team_hero_$(heroid)_kill)个击败|收下第$(team_hero_$(heroid)_kill)个击败，主公一路突破难关，试问谁能与您匹敌|主公顺利拿下第$(team_hero_$(heroid)_kill)个击败，个人实力一览无遗，实在让在下佩服|主公这波操作行云流水，拿下自己的第$(team_hero_$(heroid)_kill)个击败，实力征服全场|主公实力拿下第$(team_hero_$(heroid)_kill)个击败，一出手就是大招，对面无一不瑟瑟发抖|收下第$(team_hero_$(heroid)_kill)个击败，主公的气势已经不能阻挡了|主公收割第$(team_hero_$(heroid)_kill)个人头，显得游刃有余，好戏看来还在后头|主公收下第$(team_hero_$(heroid)_kill)个人头，开始走上封神的征程|主公轻松收下第$(team_hero_$(heroid)_kill)个人头，击败敌人对于主公来说就是这么简单|收割到第$(team_hero_$(heroid)_kill)个人头，旁人已经难挡主公的威势了|收下第$(team_hero_$(heroid)_kill)次击败数，主公的操作越来越顺畅了|收下第$(team_hero_$(heroid)_kill)人头，对于主公来说这只是个开始，热身运动而已|已经收割下$(team_hero_$(heroid)_kill)个人头了，主公慢慢进入状态，好戏即将开始|主公巧妙的操作，直接收下第$(team_hero_$(heroid)_kill)个人头，尽显英雄本色|不知不觉下，主公已经收下第$(team_hero_$(heroid)_kill)个人头，实力真叫人畏惧" />
+                </node>
+              </node>
+              <!-- 我还没死过 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我没死过" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_death" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没死过难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/击杀/我的累计多杀/5个人头/我没死过/12345" />
+                    <attribute NAME="match_uri" VALUE="7ff5990e1478433f57a066b6e14e06e2"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="一次都没被击杀，还收割了$(team_hero_$(heroid)_kill)个人头，这操作堪称优秀|$(team_hero_$(heroid)_kill)杀零死，主公走路都威风了不少|主公疯狂击杀敌人$(team_hero_$(heroid)_kill)次，秀翻对面，零死亡更是让对手绝望|拥有王者实力的主公杀人就是轻而易举，拿下$(team_hero_$(heroid)_kill)个人头的同时还没死过，太帅了|主公轻松收下$(team_hero_$(heroid)_kill)个人头，对面多次想击杀您，却无功而返，操作天秀！|主公的实力超凡，向前能击杀$(team_hero_$(heroid)_kill)次敌人，向后能灵蛇走位躲技能|主公一次都没被击败就收获到$(team_hero_$(heroid)_kill)个人头，真是太厉害了" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频我没死过难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的累计多杀/5个人头/我没死过/12345" />
+                    <attribute NAME="match_uri" VALUE="7d33fd1d69df3ba6fa870a6dac4e380b"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="主公战力惊人，实乃大神" />
+                    <attribute NAME="audio" VALUE="A27" />
+                    <attribute NAME="audio_play" VALUE="running" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 人头超过10个 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人头到达10个" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="10" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的累计多杀/10个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="32ae0d7130eda14018db4cb48aaaf3c0"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="个人比分数破10啦，主公真乃战神|这已经是第10次击败敌人了，好可怕|哇，这么快，第10次击败敌人了，MVP不在话下|主公怕不是战场王者|主公实力就是强，要不怎么就那么快拿下10个击败了|主公，给对面一个机会|主公都拿下了10个击败，对面那你真的没办法了|对面秀又怎样，还不是被主公打的服服帖帖的|都拿下10个击败了，主公真的是太强了|主公太强了，遇到对面任何人都可以随意击败|主公这波全场最佳岂不是拿定了？|主公再接再厉，击败对面，胜利带回家|主公击败数已达到十个，不愧是强大的男人|主公击败已达到双手之数，看来击败对面，简直就是基础操作而已|击败达到十次，主公堪称峡谷战神，无敌于王者峡谷|击败多达十人，主公威武，你的操作真的是六六六|这已经是主公的第十个击败了，您想击败的人，真的是插翅难逃|第十个击败到手，光凭借击败数，主公的耀眼程度已经快要和太阳肩并肩了|第十个失败轻而易举，主公简直就是让对面头疼的对象|恭喜主公成功收下第十个击败，您的气势真像一座五指大山，问问的镇压住敌方|您的击败数突破十个，您一人主宰了敌方，堪称是无敌战神|主公成功拿下十个击败，敌方看到你手足无措|击败数突破十个，对面正在飙冷汗|拿下十个击败，请接受在下的膜拜|十个击败有点疯狂，您的节奏无法阻挡|十次击败有点抢眼，主公此刻势不可挡|十次惊天动地，节奏由您带领|十次击杀注定不凡，对面已经慌了|击败数破十，主公您就是峡谷之王|十个击败有点无解，您就是峡谷领头羊|十个击败收入囊中，击败敌方对于您来说就是基本操作|十个击败问问到手，相爱没有那么容易，杀敌就是那么容易|您的击败数高达十个，教对面怎么玩游戏|一人带飞全队，主公疯狂拿下十个击败，在峡谷中穿梭自如|主公顺利拿下第十个击败，实力为峡谷中的霸主|轻松拿下第十个击败，无敌的您，继续向胜利进发|主公展现王者的气概，击败数高达十个|击败数破十，不要停，继续击败敌方|击败数破十，主公英勇无畏|主公用完美的操作拿下了十个击败，干得漂亮|拿下十个击败毫不费力，在主公面前，谁也别想跑|你的荣耀操作秀翻全场，拿下十个击败不成问题|这已经是主公的的第十个击败，操作秀翻全场，个人风采无人能当|恭喜主公拿下十个击败，真是魅力四射，实力与帅气并肩|主公成功获得十个击败，实力就是强大|主公拿下十个击败，表现亮眼，实在让人佩服|主公出手，拿下十个击败，每一次表现都相当引人注目|主公战场无敌，拿下十个击败，其实镇压全场，敌人都膜拜主公了|十个击败轻松到手，主公实力超前，霸气十足|第十个击败成功拿下，主公气势如虹，战场击败敌方轻轻松松|主公拿下十个人头，实在是惊为天人，MVP超神根本就是唾手可得|主公尽力输出，拿下十个击败，想必对面早已惶恐不安|主公拿下十次击败，当真技压群雄|十个几百到手，无人可撼动主公在峡谷中的霸主地位|十个击败挂腰间，主公霸气无人敌|十个击败提在手，跟着主公向胜利走|主公拿到十个击败，您的实力真的不是盖的|击败到达两位数，主公大腿要抱住|主公大显身手，十个击败拿到手|主公击败数到达十个，一身技术，无人能敌|主公拿下第十个击败，英姿迷人，气势锐不可当|主公一往无前，第十个击败稳稳到手" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频2/鼓励/击杀/我的累计多杀/10个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="3e6ae59bec1c04ac8d8e08b0fecf4416"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="主公顺利拿下第十个人头，实为峡谷中的灭霸" />
+                  <attribute NAME="audio" VALUE="C16" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="audio_play" VALUE="before:3.0" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的累计多杀/10个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="ddfafebdad8d4ed50d3f9a2d260f18b1"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="恭喜主公拿下十个人头，真是魅力四射，实力与帅气并肩" />
+                  <attribute NAME="audio" VALUE="C24" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="audio_play" VALUE="running" />
+                </node>
+              </node>
+            </node>
+            <!-- 人头超过20个 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人头超过20个" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="20" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的累计多杀/20个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="1cea5d5eb3e0512b720fae1b550f5da9"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="没想到，今天见到和小布一样猛的战神|战神的称号我吕布今天送给你了|战神的称号我不要了，只有主公这样狂揽20个击败的才能配的起战神二字|对面游戏体验极差，都被主公一人拿下了20个击败了|主公您都20个击败，真的是厉害|20次击败了，主公你的大腿真的粗呀|主公，您太厉害了，拿下20个击败，想跟你交个朋友|给主公倒一杯顶级乌龙，庆祝下主公拿下20个击败|击败20个，无敌于峡谷|主公，拿了这20个击败，峡谷就您说了算|主公，对面怕是要对您膜拜了，20个击败可不是谁都能拿的" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的累计多杀/20个人头/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="60aabea13e412c545105fce6ae9feeb3"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="match_str" VALUE="杀穿20人，赛过活神仙" />
+                  <attribute NAME="audio" VALUE="C12" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="audio_play" VALUE="before:1.0" />
+                </node>
+              </node>
+            </node>
+            <!-- 连续3个，中间不死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="连续杀3个" />
+              <attribute NAME="element" VALUE="hero_continue_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="3" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="3个难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的连续击杀杀/3个/12345" />
+                  <attribute NAME="match_uri" VALUE="892a6da9c9d748d01de66ca3ad2b18f6"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="感觉起来了，主公已经无敌|现在状态不错，但不可大意|我觉得主公已经很厉害了|干的漂亮！|拿击败会让主公觉得很过瘾|这三个击败拿的行云流水，仿佛就应该是这样|主公可以的，很棒棒哦|是不是确认过眼神，就只能是您的人了|三次击败都是基本操作，低调，低调|都三个击败了，超神不是梦|这波三个击败，对您来说就是举手投足之间就能做到的事|主公感觉可以带领队友起飞了|主公可以带领队友走向胜利了|主公已经连续收下三个人头了，看来手感正是火烫啊|主公连续收下三个人头，滔天气势无人可挡|主公操作亮眼惊艳四座，这已经是您连续收下的第三个人头了|三连击败势不可挡，主公看来这盘是冲着MVP去的啊|主公已连续拿下三个人头，对面已经深深被您的威势震住|主公连续收下三个人头，看来是要带领队友走向胜利了|主公连续拿到三个击败，丝毫机会都不给对面留下，真是霸气侧漏|主公连续收下三次击败，统领战场，对面无计可施|主公披荆斩棘连续击败三人，英勇站姿真是羡煞旁人|主公连续拿到三个击败，有您坐镇，队友只需抱紧大腿就行|拿下三连击败，队友都夸您厉害|三连击败不要太帅，可以说是很厉害了|连续击杀三人，有点调皮，更有一些霸气。|击败就是这么简单，三连击败来得轻轻松松。|三连击败美滋滋，带领节奏不是梦|一阵操作猛如虎，连需击败三人小意思。|三连击败轻松到手，对面已经有点慌了|这个三连击败来得挥洒自如，主公再接再厉。|主公用一记三连击败把对面惊住了|三连击败收入囊中，超神之旅即将来临|连续拿到三个击败，主公真的是厉害|您那个连续击败的强大气场已经震慑了对手|这波轻松击败了三个敌人，拿人头对于主公来说轻轻松松|拿下三个击败，秀反对面|毫不留情的连续击败敌人，主公可以带飞队友|这波拿下三个击败，准备起飞|这波连续击败真的精彩，您的天秀操作镇压全场|主公用操作拿下三个击败，太帅了|轻而易举击败收下三个人头，这种感觉真好！|主公这波拿下三个击败，统领战场，超强实力让对手惧怕|主公强势拿下三个击败，看得出来状态极佳，稳住|三个击败到手，实在是太帅了|主公连续拿下三个击败，节奏秀的飞起|主公实力秀，连续拿下三个击败，带飞不是梦|主公连续拿到三个击败，日常基本操作，在下佩服|主公一路过关斩将，连续拿下三个击败，实力带飞不是问题|主公突破重重难关，连续获得三个击败，表现相当亮眼|主公连续拿下敌方三个击败，实力和气势都更胜一筹，非常厉害|主公都连续拿下三个击败了，保持好状态，相信会拿得更多|主公给了敌人一次又一次的打击，连续拿下对面三个击败，敌人都不知所措了|连拿三个击败，试问还有谁能阻挡主公|来一个凉一个，主公连击败三个，还有谁！|主公击败三人，谁上都是一个下场，就是败在主公脚下|主公连续获得三个击败，马上起飞的节奏啊|主公连续拿到三个击败，这个表现真是抢尽眼球|主公连拿三个击败，赚的盆满钵满，实力就是金钱|主公表现强劲，连续拿到对手三次击败，打出赫赫威名|连续拿下三个击败，主公实力越来越强|主公强大的实力连拿三个击败，任对手谁来都要败在主公马下|连续的三次击败，已为主公强大的实力立下证明" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="音频3个难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频鼓励/击杀/我的连续击杀/3个/12345" />
+                  <attribute NAME="match_uri" VALUE="816cba5dbf807005b9ce3b5451d33273"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="此处应有掌声" />
+                  <attribute NAME="audio" VALUE="A42" />
+                  <attribute NAME="audio_play" VALUE="running" />
+                </node>
+              </node>
+            </node>
+            <!-- 连续5个，中间不死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="连续杀5个" />
+              <attribute NAME="element" VALUE="hero_continue_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="5个难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的连续击杀杀/5个/12345" />
+                  <attribute NAME="match_uri" VALUE="5fc26d5916f0c59ed7853d0a5341354d"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="秀到眼花，再拿到两个击败,超神带回家|还有两个击败就超神了，主公加油|都5个击败了，超神还会远吗|就想问，还有谁来和主公一打一|主公，这局看样子是稳了|主公这是装甲车吧，连续拿下五个击败，对面完全扛不住|主公这么强，连续击败五个，送对面一个大礼拜|感谢对面送的大礼包|主公怕是打的对面慌了，一次一次的获得击败|主公别在这样了，对面都快慌了|主公连拿下五个击败，看来是要奔着超神去了|连续击败对面五次，主公真是秀到飞起，带飞队友不是梦|主公连续拿下五个击败，超神之旅即将迎来曙光，再接再厉|主公已连续夺下五次击败，超神在即，别错过这个机会|连续五个击败拿下，主公的操作无人可及，对面遇到您真是悲剧了|主公连续击败五次，有您坐镇，我方优势一步步扩大|主公连续击败已达一手之数，像您这样优秀的召唤师，想必都是凤毛麟角的存在|主公击败五人，深入敌营拿下击败，尽显王者风范|5个击败连续被主公收下，对面看来是被您的惊天操作镇压住了|这已经是主公连续收下的第5个击败了，面对如此优秀的您，在下都感受到了对面的绝望|连续击败5人，主公今天手感极佳，今日超神不是梦。|状态极佳拿下五个击败，将对面杀得头昏眼花。|击败五人很霸气，您的队友已经抱紧您的大腿了。|五连绝世可不是人人能拿的，要有主公这样的实力才能摘得。|连需击败对面五人，主公这节奏怕是要起飞了。|击败五人势如破竹，一波节奏渐渐来临。|主公的五连绝世是如此凶悍，杀得对面慌了。|主公这个五连绝世有点强，对面要忍不住慌了。|主公您现在手感火热，把对面吓得人仰马翻。|主公这个五连绝世吓的对面后背发凉，在下帮您送对面一首凉凉。|悠游自在地连续夺下5个击败，超神近在眼前|秀出天际，再来收下两个人头，超神就到手啦|已经拿下五个击败，继续努力把超神收入囊中|主公连续击败五次，真是帅翻全场|毫不费力收割下五个人头，拥有神奇操作的您离超神越来越近|乐此不疲地击败敌方五次，您真是大腿中的大腿呐|疯狂地连续击败五个敌人，准备迎接超神吧|主公不断收下对面的人头，场上的节奏被您掌控着|连续收下五个人头，主公向大家展示了王者的实力|操作6翻天，主公打的对面怀疑人生|主公都连续拿下五个击败了，继续保持，超神将唾手可得|主公杀气镇压全场，连续拿下敌方五个击败，还有谁敢于主公争高下|再厉害的敌人，主公都能轻松收下，已经连续拿下对面五个人头了，稳住，超神近在咫尺了|主公的实力真是无人能及，一路斩杀连拿下五个击败，吓得敌人腿脚发麻|主公实力连收下五个击败，消灭重重障碍|主公拿到敌方五个击败，超神路上谁能阻挡|主公深入敌军，连续收下敌方五个人头，毫不逊色，王者实力诠释的淋漓尽致|主公过关斩将，连取敌人五个击败，状态极佳，拿到超神指日可待|五个击败接连到手，主公表现过人，实力征服全场|一波未平一波又起，主公连续拿下敌方五个击败，对面定时人心惶惶，气势大减|大杀特杀，主公取下第五个击败，照这样下去，主公距离超神不远了|连续五次击杀，这局主公的劲头很足，有望冲击超神|主公连拿五个击败，即将成为本局的魔神，无人可挡|主公操作真是让人惊叹，连续拿下五个击败，在小布看来没人可以和主公比肩|主公连拿五个击败，势头正盛，无人能撄锋，全场最秀的存在|主公连续拿下五个击败，气势如虹，这片峡谷都是主公的天下|连续五次击败，主公就是本局的主角|拿下第五个击败，主公距离超神只差两步，小布看好主公哦|主公连拿五个击败，即将踏入超神领域，加把劲，超神称号就是您的了|连拿五个击败，主公这局手感不错，马上踏上超神之路" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="zhiqiang音频5个难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的连续击杀杀/5个音频/12345" />
+                  <attribute NAME="match_uri" VALUE="bf6f28d792368e852476562cbf4f1af6"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+            <!-- 连续10个，中间不死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="连续杀10个" />
+              <attribute NAME="element" VALUE="hero_continue_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="10" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="10个难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/击杀/我的连续击杀/10个/12345" />
+                  <attribute NAME="match_uri" VALUE="72e3bd7e021d511fb80023a702b45d46"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="30" />
+                  <attribute NAME="tts_speed" VALUE="1.4" />
+                  <attribute NAME="match_str" VALUE="好像进入了一种奇妙的节奏，主公您成了这一局的统治者|收下很多人头，痛快来一场，你就是本场的战神|主公您是战神么，这么强|主公，这局已经没有人可以和您抗衡了|是不是这局尽在您的掌握中|像主公这么优秀的人，已经打着灯笼都找不到了|对面疯狂送，主公只管把收下人头|主公收下人头，拿到手软|对面被主公吓坏了|主公这么强，已经将队伍节奏带领起来了|对面头已经被主公打怕了吧" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="10个难度音频12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的连续击杀/10个/12345" />
+                  <attribute NAME="match_uri" VALUE="30ad8f116eb2da882b1815804f6c9bde"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="我天，看来王者峡谷里，是没有人能打败主公了" />
+                  <attribute NAME="audio" VALUE="A20" />
+                  <attribute NAME="audio_play" VALUE="running:4" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

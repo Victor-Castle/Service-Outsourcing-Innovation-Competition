@@ -1,0 +1,1017 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 队友常规击杀 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="队友常规击杀" />
+      <!-- 有人死亡：敌方阵营-->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="对方阵营死亡" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <!-- 不是玩家击杀的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="不是玩家击杀的" />
+            <attribute NAME="element" VALUE="event_kill_hero_name" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="neq" />
+            <!-- zhiqiang搭档的单次杀人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="搭档杀的人" />
+              <attribute NAME="element" VALUE="event_kill_hero_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name" />
+              <!-- 按我有没有助攻，有则是合作击杀 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我有没有助攻"/>
+                <!-- 我有助攻 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我有助攻"/>
+                  <attribute NAME="element" VALUE="event_assist_hero_name"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="compare_element" VALUE="hero_name"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-搭档的单次杀人/我有助攻/12345"/>
+                      <attribute NAME="match_uri" VALUE="248fb7e3ebd0ccafbce4286613aed9ee"/>
+                      <attribute NAME="score" VALUE="99"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="主公和$(app_partner_nick_name)的配合如此默契，击败对手一点都不费力。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我没有助攻 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没有助攻"/>
+                  <!-- 按击杀目标的英雄特点分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按击杀目标的英雄特点分" />
+                    <!-- 杀的是鲁班 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="死的是鲁班" />
+                      <attribute NAME="element" VALUE="event_hero_name" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="鲁班" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀的是鲁班/12345"/>
+                          <attribute NAME="match_uri" VALUE="1abd960c28a85dfdd663624b9a7b3bfa"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="看看这个小短腿，他果然不是$(app_partner_nick_name)的对手。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 杀的是坦克 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杀的是坦克" />
+                      <attribute NAME="element" VALUE="event_hero_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="坦克" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-鼓励/搭档击杀敌方坦克/12345"/>
+                          <attribute NAME="match_uri" VALUE="4ea8b44bc89fe71867a5838318fa532f"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="就算是坦克又能怎么样，再肉也不是$(app_partner_nick_name)的对手。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按击杀后的状态分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按击杀后的状态分" />
+                    <!-- new-杀人后剩丝血 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档血量有点不健康" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                      <attribute NAME="operator" VALUE="range" />
+                      <attribute NAME="value" VALUE="1:10" />
+                      <attribute NAME="set_element" VALUE="song_just_runaway_10"/>
+                      <attribute NAME="set_value" VALUE="1"/>
+                      <attribute NAME="set_element_timeout" VALUE="10000"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀后搭档丝血/12345"/>
+                          <attribute NAME="match_uri" VALUE="6e924313abfcab45e5107a1bbe99299f"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="哇，精彩，$(app_partner_nick_name)击败对手后丝血逃生，完美。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- new-杀人后剩残血 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档血量不健康" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                      <attribute NAME="operator" VALUE="lt" />
+                      <attribute NAME="value" VALUE="25" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀后搭档残血/12345"/>
+                          <attribute NAME="match_uri" VALUE="ba8ae072e2b9484aedc68343ea460ae6"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="看来不止主公操作好，$(app_partner_nick_name)的操作也很棒，这波拿下$(event_hero_name)还挺秀的。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 杀人后满血 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杀人后满血" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                      <attribute NAME="operator" VALUE="range" />
+                      <attribute NAME="value" VALUE="95:100" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀人后满血/12345"/>
+                          <attribute NAME="match_uri" VALUE="260680f1cdd60fb5083597927482cd73"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="居然满血杀人，$(app_partner_nick_name)是不是偷偷学了主公的操作，我以为只有您能那么强呢。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按击杀后团队情况分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按击杀后团队情况分" />
+                    <!-- 团队人头扳平 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="两队人头相等" />
+                      <attribute NAME="element" VALUE="team_kill" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/两队人头相等/12345"/>
+                          <attribute NAME="match_uri" VALUE="6a398be6d4ccc31cd481d25eecf79ea4"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)的击杀把两边比分扳平，照着这个节奏，逆风到均势，强势逆袭也不是不可能。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 人头落后10个 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档方人头落后10个以上" />
+                      <attribute NAME="element" VALUE="opponent_team_kill" />
+                      <attribute NAME="compare_element" VALUE="team_kill" />
+                      <attribute NAME="operator" VALUE="gte" />
+                      <attribute NAME="value" VALUE="10" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/团队人头落后很多/12345"/>
+                          <attribute NAME="match_uri" VALUE="767fd119998fcae0b5c63de50837db5c"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="逆风击杀，加油，我们还能再战。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 人头领先5个以上 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="人头比对方多5个" />
+                      <attribute NAME="element" VALUE="team_kill" />
+                      <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                      <attribute NAME="operator" VALUE="gte" />
+                      <attribute NAME="value" VALUE="5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/团队人头领先/12345"/>
+                          <attribute NAME="match_uri" VALUE="82c2af7170dc9ce809c4f9ed8dba07b2"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(event_hero_name)竟然还敢浪，被$(app_partner_nick_name)直接拿下。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按击杀目标的身份分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按击杀目标类型分" />
+                    <!-- 击杀掉射手、法师 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="击杀掉射手、法师" />
+                      <attribute NAME="element" VALUE="event_hero_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="射手|法师" />
+                      <attribute NAME="set_match_to_element" VALUE="match_value" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀掉射手法师/12345"/>
+                          <attribute NAME="match_uri" VALUE="b757040f7fd3cf780da7f54b9e64741c"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)这波杀掉对面的$(event_hero_name)，清楚告诉了敌人什么叫做脆皮杀手。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 击杀掉刺客 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="击杀掉刺客" />
+                      <attribute NAME="element" VALUE="event_hero_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="刺客" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/杀掉刺客/12345"/>
+                          <attribute NAME="match_uri" VALUE="eade26c8a35f9b00705e61f3858e223e"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)的意识不错，击杀敌方刺客$(event_hero_name)，为主公消除威胁。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按搭档自己角色特点分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按自己的角色特点分" />
+                    <!-- 刺客早期杀 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档是刺客" />
+                      <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="include" VALUE="刺客" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="通用，时间小于8分钟" />
+                        <attribute NAME="element" VALUE="game_time" />
+                        <attribute NAME="operator" VALUE="lt" />
+                        <attribute NAME="value" VALUE="480" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="我方优势" />
+                          <attribute NAME="element" VALUE="team_economic" />
+                          <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                          <attribute NAME="operator" VALUE="gt" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="难度12345"/>
+                            <attribute NAME="element" VALUE="user_diffcult_level"/>
+                            <attribute NAME="operator" VALUE="include"/>
+                            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                            <node TEXT="cond">
+                              <attribute NAME="name" VALUE="-击杀/搭档的击杀/搭档方优势/搭档是刺客早期杀/12345"/>
+                              <attribute NAME="match_uri" VALUE="f3f4d88aceeb73e50a17080ccf888275"/>
+                              <attribute NAME="score" VALUE="99"/>
+                              <attribute NAME="interval" VALUE = "360"/>
+                              <attribute NAME="match_str" VALUE="漂亮，$(app_partner_nick_name)抓人成功，跟着他的节奏，主公和他珠联璧合，胜利肯定轻轻松松。"/>
+                              <attribute NAME="tts_speed" VALUE="1.3"/>
+                            </node>
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 搭档是物理输出英雄 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档是物理输出英雄" />
+                      <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_name" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="伽罗|元歌|狂铁|裴擒虎|公孙离|苏烈|百里玄策|百里守约|铠|黄忠|哪吒|杨戬|雅典娜|成吉思汗|虞姬|李元芳|刘备|后羿|孙悟空|橘右京|娜可露露|花木兰|兰陵王|韩信|老夫子|达摩|狄仁杰|马可波罗|李白|宫本武藏|典韦|曹操|夏侯惇|吕布|阿轲|孙尚香|鲁班七号|赵云" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/搭档是物理输出英雄/12345"/>
+                          <attribute NAME="match_uri" VALUE="af2a24f490e954241f0e51d740697e0a"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)击败了$(event_hero_name)，宣示自己的物理输出可不是好惹的。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 搭档是法术输出英雄 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档是法术输出英雄" />
+                      <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_name" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="司马懿|米莱狄|杨玉环|明世隐|女娲|鬼谷子|干将莫邪|东皇太一|大乔|诸葛亮|太乙真人|蔡文姬|钟馗|不知火舞|张良|王昭君|露娜|姜子牙|安琪拉|貂蝉|武则天|甄姬|周瑜|芈月|扁鹊|孙膑|高渐离|庄周|嬴政|妲己|墨子|小乔" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/搭档是法术输出英雄/12345"/>
+                          <attribute NAME="match_uri" VALUE="36bc64bc8ba276956106a0f9a85e287a"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)的法师玩得出神入化，对面$(event_hero_name)摊上大事了。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按击杀目标的地位分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="击杀目标的地位分" />
+                    <!-- 死者是对面输出最高 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="死者是对面输出最高" />
+                      <attribute NAME="element" VALUE="event_hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="compare_element" VALUE="opponent_team_high_hurt_hero" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/死者是对面输出最高/12345"/>
+                          <attribute NAME="match_uri" VALUE="37b2addf1be8fb46a1fe6499851c748d"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)干得不错，将对面输出最高的$(event_hero_name)击败，您的安全得到了更大的保障。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 死者是对面经济最高 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="死者是对面经济最高" />
+                      <attribute NAME="element" VALUE="event_hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="compare_element" VALUE="opponent_team_high_economic_hero" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/死者是对面经济最高/12345"/>
+                          <attribute NAME="match_uri" VALUE="ec90621b1f603e1d3afbd56a04524737"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)好强，将对面发育最好的$(event_hero_name)直接击杀掉，对面要开始慌了。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 死者是对面承伤最高 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="死者是对面承伤最高" />
+                      <attribute NAME="element" VALUE="event_hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="compare_element" VALUE="opponent_team_high_be_hurted_hero" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/死者是对面承伤最高/12345"/>
+                          <attribute NAME="match_uri" VALUE="21289817db22efa1a4dc01f2132b8703"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="厉害厉害，对面承伤第一的$(event_hero_name)，都被$(app_partner_nick_name)击败了，对面没了前排，这下好打多了。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 死者是对面经济最低 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="死者是对面经济最低" />
+                      <attribute NAME="element" VALUE="opponent_team_hero_$(event_death_hero_id)_economic_level" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/死者是对面经济最低/12345"/>
+                          <attribute NAME="match_uri" VALUE="6a90d1e2387251a1fb8ad7428efd7b37"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="对面的$(event_hero_name)经济那么低，还不猥琐点，被$(app_partner_nick_name)击杀，这下该学乖了。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按击杀效果分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按击杀效果分" />
+                    <!-- 抓残血 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="对战前对方英雄残血" />
+                      <attribute NAME="element" VALUE="event_hero_hp_percent_before_fight" />
+                      <attribute NAME="operator" VALUE="lt" />
+                      <attribute NAME="value" VALUE="40" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/抓残血/12345"/>
+                          <attribute NAME="match_uri" VALUE="60fe7875db35484a3b73de93d43cd69f"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="这个残血$(event_hero_name)抓得相当漂亮，给$(app_partner_nick_name)点赞。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                    <!-- 反杀 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="开始战斗时搭档比敌方血少" />
+                      <attribute NAME="element" VALUE="event_kill_hero_hp_percent_before_fight" />
+                      <attribute NAME="operator" VALUE="lt" />
+                      <attribute NAME="compare_element" VALUE="event_hero_hp_percent_before_fight" />
+                      <!-- 我方塔附近，且塔存在-->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我方塔附近且塔存在" />
+                        <attribute NAME="element" VALUE="team_strategy_pos_nearby_tower_camp" />
+                        <attribute NAME="operator" VALUE="eq" />
+                        <attribute NAME="compare_element" VALUE="hero_camp" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="难度12345"/>
+                          <attribute NAME="element" VALUE="user_diffcult_level"/>
+                          <attribute NAME="operator" VALUE="include"/>
+                          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-反杀/搭档方塔附近且塔存在/12345"/>
+                            <attribute NAME="match_uri" VALUE="12e15dd14be258a8e610885f4b65d239"/>
+                            <attribute NAME="score" VALUE="99"/>
+                            <attribute NAME="interval" VALUE = "360"/>
+                            <attribute NAME="match_str" VALUE="对面$(event_hero_name)还是太年轻，根本不懂得防御塔的厉害。"/>
+                            <attribute NAME="tts_speed" VALUE="1.3"/>
+                          </node>
+                        </node>
+                      </node>
+                      <!-- 敌方塔附近，且塔存在 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="敌方塔附近且塔存在" />
+                        <attribute NAME="element" VALUE="team_strategy_pos_nearby_tower_camp" />
+                        <attribute NAME="operator" VALUE="neq" />
+                        <attribute NAME="compare_element" VALUE="hero_camp" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="难度12345"/>
+                          <attribute NAME="element" VALUE="user_diffcult_level"/>
+                          <attribute NAME="operator" VALUE="include"/>
+                          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-反杀/敌方塔附近且塔存在/12345"/>
+                            <attribute NAME="match_uri" VALUE="beb101f53f366c4ea5db2ebdbc0bfcc5"/>
+                            <attribute NAME="score" VALUE="99"/>
+                            <attribute NAME="interval" VALUE = "360"/>
+                            <attribute NAME="match_str" VALUE="敌方塔下依然可以反杀，$(app_partner_nick_name)真的好厉害。"/>
+                            <attribute NAME="tts_speed" VALUE="1.3"/>
+                          </node>
+                        </node>
+                      </node>
+                      <!-- 通用反杀 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="难度12345"/>
+                        <attribute NAME="element" VALUE="user_diffcult_level"/>
+                        <attribute NAME="operator" VALUE="include"/>
+                        <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-反杀/通用/12345"/>
+                          <attribute NAME="match_uri" VALUE="e69fc26ff636c1c30efdeb7253611c7a"/>
+                          <attribute NAME="score" VALUE="99"/>
+                          <attribute NAME="interval" VALUE = "360"/>
+                          <attribute NAME="match_str" VALUE="$(app_partner_nick_name)的反杀技术肯定是和主公学的，真的厉害。"/>
+                          <attribute NAME="tts_speed" VALUE="1.3"/>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 按搭档杀后的排名分 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="按搭档杀后的排名分"/>
+                    <!-- 搭档的人头排名全队第一 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="搭档的人头排名全队第一"/>
+                      <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_kill_level"/>
+                      <attribute NAME="operator" VALUE="eq"/>
+                      <attribute NAME="value" VALUE="1"/>
+                      <!-- 人头数大于5 -->
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="人头数大于5"/>
+                        <attribute NAME="element" VALUE="team_hero_$(heroid)_kill"/>
+                        <attribute NAME="operator" VALUE="gte"/>
+                        <attribute NAME="value" VALUE="5"/>
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="难度12345"/>
+                          <attribute NAME="element" VALUE="user_diffcult_level"/>
+                          <attribute NAME="operator" VALUE="include"/>
+                          <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-搭档杀人/搭档人头数全队第一/人头数大于5/12345"/>
+                            <attribute NAME="match_uri" VALUE="857ea0439967743b8cb0b912190af1a8"/>
+                            <attribute NAME="score" VALUE="99"/>
+                            <attribute NAME="interval" VALUE = "360"/>
+                            <attribute NAME="match_str" VALUE="又是一个漂亮击杀,$(app_partner_nick_name)的操作真的不是和主公学的吗？"/>
+                            <attribute NAME="tts_speed" VALUE="1.3"/>
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 通用话术 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-击杀/搭档的击杀/常规击杀/通用/12345"/>
+                  <attribute NAME="match_uri" VALUE="31329bade0dfe7cd7b5570a5d8c34cdd"/>
+                  <attribute NAME="score" VALUE="99"/>
+                  <attribute NAME="interval" VALUE = "360"/>
+                  <attribute NAME="match_str" VALUE="$(app_partner_nick_name)的击杀操作漂亮，我在他身上看到了主公的影子，看来他深得主公的真传。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 也不是搭档 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="也不是搭档"/>
+              <attribute NAME="element" VALUE="event_kill_hero_name"/>
+              <attribute NAME="operator" VALUE="neq"/>
+              <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="ka排名垫底" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_kill_and_assist_level" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="5" />
+                <!-- 我方领先 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头领先" />
+                  <attribute NAME="element" VALUE="team_kill" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                  <attribute NAME="value" VALUE="5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我ka最低难度123" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/击杀/队友击杀/我方领先/我ka最低/123" />
+                      <attribute NAME="match_uri" VALUE="3155587857faf44cc3d7e4768d94e7bc"/>
+                      <attribute NAME="score" VALUE="10" />
+                      <attribute NAME="interval" VALUE="60" />
+                      <attribute NAME="tts_speed" VALUE="1.2" />
+                      <attribute NAME="match_str" VALUE="主公终于找到可以放心的队友了|主公要打起精神，跟上节奏，打败敌人|主公默默地为队友付出，无声的奉献才是最伟大的|偶尔有队友可以带躺也是挺舒服的|这样的队友让人省心，主公慢慢找回自己的状态吧|队友挺给力了，但是主公也不俗|主公跟上节奏，和队友一起打败对面|这把队友很给力，看来胜利有望|这盘的队友很给力，主公稳住，跟紧他们的步伐便能取胜|队友很让人放心，主公只管发育，专属您的节奏早晚会起来的|正是需要如此强大的队友，才配得上堪称完美的主公，强强联手所向披靡|有这么6的队友，在下已经感觉到，主公体内的洪荒之力也渐渐要被带动起来了|队友这局很强大，但我相信，主公要是稳住发育，绽放的光芒定会更加耀眼|队友发挥得不错，再等主公发育起来，对面翻盘就难了|这局队友水平还可以，主公盘盘MVP的头衔有点危险了，好好加油|队友这是要抢了主公的风头呀，您快将看家本领拿出来，让他们看看谁才是主角|队友现在风头很盛，主公是时候展现真正的技术了，重新夺回聚光灯位置|队友表现不错，等主公的小宇宙一爆发，对面就得崩盘了|峡谷中有一群好队友，感觉真是棒棒哒。|队友很给力，主公也要尽快找到自己的节奏。|有这样给力的队友，主公征战峡谷变得更轻松了。|能遇到这样给力的队友，是主公的福分。|能有优秀的队友成为自己的左膀右臂，有时候也是一件挺幸福的事。|能和有实力的人成为队友，主公这是得到了幸运女神的眷顾。|队友这局状态不错，主公的手感也要尽快火热起来。|队友的节奏带的不错，主公也要紧随队伍前进的脚步。|这局队友很给力，在下相信，属于主公的节奏也会马上到来。|队友节奏带的不错，偶尔有缓缓压力的机会也是不错的。|队友打得不错，但这是团队的游戏，主公也要争取有所发挥哦|偶尔躺一把也不错，难得队友不用主公操心。|队友真厉害，主公赶紧跟上步伐，打爆对面|队友的节奏不错，主公快把状态找回来，和他们一起并肩作战|对面非常羡慕您能有这么强的队友|躺好了，队友实力带飞|队友很强，这把就躺一躺，休息一下|非常难得有大神队友carry|队友发挥得很好，只要主公也助力一把，胜利即可到手|队友状态火热，一起加把劲，拿下这场胜利的果实|主公身边的都是中国好队友呀，真让人羡慕|我方实力还是更胜一筹的，继续保持好状态|数据没有队友好看又怎样，主公的实力可是数据体现不出来的|就喜欢这样的队友，一点都不需要自己操心|主公也要提起精神哦，和好队友们一起全力碾压对面|这局完了以后一定要给队友点个赞，真的太厉害了|队友的精彩表现让人赞不绝口，主公的神助攻也挺给力的|看到主公的队友这么给力，敌人已哭晕|主公的队友真的太给力，发挥满分，主公也不要落下哦|没有两把刷子，打不出这样的表现，您的队友是真不错|这把运气不错，匹配到了好队友，躺躺更快乐|队友强无敌，这把主公只需要稍微出下力，如此轻松，小布也替您开心哦|队友的状态太好了，识时务者为俊杰，咱就不抢队友的风头了|中国好队友已在队中，主公赶紧找回状态，和他们并肩摘下胜利的果实|队友现在表现不错，主公也要加把劲，替队伍分担些压力|疯狂为队友打call！主公躺好，享受这轻松愉悦的时刻吧|队友很优秀，主公也要争取为团队出多一份力哦|这把队友太给力了，主公跟上节奏，一起努力争取笑到最后|这局队友的节奏非常棒，主公安心发育，找机会打爆对面|能遇见这么优秀的队友，真的太幸福了" />
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频我ka最低难度123" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/击杀/队友击杀/我方领先/我ka最低音频/123" />
+                      <attribute NAME="match_uri" VALUE="597bcb55e7bad3554f301f5f600b3c48"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="tts_speed" VALUE="1.2" />
+                      <attribute NAME="match_str" VALUE="" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- 队友常规死亡 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="队友常规死亡" />
+      <!-- 有人死亡：我方阵营-->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="玩家这边被击杀" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <attribute NAME="operator" VALUE="eq" />
+          <!-- 玩家存活 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是存活的" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="30" />
+            <!-- zhiqiang死的是搭档 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="死的是搭档" />
+              <attribute NAME="element" VALUE="event_hero_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name" />
+              <!-- 根据时期来分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="根据时期来分" />
+                <!-- 早期的死亡-->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="时间尚在早期" />
+                  <attribute NAME="element" VALUE="game_time" />
+                  <attribute NAME="operator" VALUE="range" />
+                  <attribute NAME="value" VALUE="90:240" />
+                  <attribute NAME="set_element" VALUE="song_zaoqisi_cnt" />
+                  <attribute NAME="set_value" VALUE="$(node_static_count)" />
+                  <!-- 死两次 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="死两次" />
+                    <attribute NAME="element" VALUE="song_zaoqisi_cnt" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="2" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/死在早期/死两次/12345"/>
+                        <attribute NAME="match_uri" VALUE="6dea4e72382c6c92e082f2a77f0a9a31"/>
+                        <attribute NAME="score" VALUE="99"/>
+                        <attribute NAME="interval" VALUE = "360"/>
+                        <attribute NAME="match_str" VALUE="前期不慎重，后面就得哭，主公可要好好关照一下$(app_partner_nick_name)。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 死三次 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="死三次" />
+                    <attribute NAME="element" VALUE="song_zaoqisi_cnt" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/死在早期/死三次/12345"/>
+                        <attribute NAME="match_uri" VALUE="c698f58ea55cc5e58b7b287eb20572b0"/>
+                        <attribute NAME="score" VALUE="99"/>
+                        <attribute NAME="interval" VALUE = "360"/>
+                        <attribute NAME="match_str" VALUE="$(app_partner_nick_name)好像有点不在状态，不过也没关系，只是前期的小失误，我相信你们。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 死4次 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="死4次" />
+                    <attribute NAME="element" VALUE="song_zaoqisi_cnt" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="4" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/死在早期/死四次/12345"/>
+                        <attribute NAME="match_uri" VALUE="9983db084b271cf74c51455e95442fd8"/>
+                        <attribute NAME="score" VALUE="99"/>
+                        <attribute NAME="interval" VALUE = "360"/>
+                        <attribute NAME="match_str" VALUE="$(app_partner_nick_name)现在被对面抓得有点狠，主公可能要分心帮他一把了。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 通用 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="通用难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/死在早期/通用/12345" />
+                      <attribute NAME="match_uri" VALUE="b1e6a9024ec2677edbf55adbd0dee299"/>
+                      <attribute NAME="score" VALUE="99" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="虽然$(app_partner_nick_name)前期失误一次有点亏，但是有主公在，影响不大，后面追回来不难。" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 后期的死亡 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="时间偏后期" />
+                  <attribute NAME="element" VALUE="game_time" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="value" VALUE="600" />
+                  <!-- 人头落后很多 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="人头落后很多" />
+                    <attribute NAME="element" VALUE="team_kill" />
+                    <attribute NAME="operator" VALUE="lt" />
+                    <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                    <attribute NAME="value" VALUE="6" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/偏后期/人头落后很多/12345"/>
+                        <attribute NAME="match_uri" VALUE="868b14b32e2e516515d9d0467b39fe11"/>
+                        <attribute NAME="score" VALUE="99"/>
+                        <attribute NAME="interval" VALUE = "360"/>
+                        <attribute NAME="match_str" VALUE="游戏还没有结束，主公和$(app_partner_nick_name)还有机会，逆风翻盘，绝地重生的例子比比皆是。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 按搭档的职业分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按搭档的职业分" />
+                <!-- 搭档是脆皮 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="搭档是射手或法师" />
+                  <attribute NAME="element" VALUE="team_hero_$(apppartnerid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="射手|法师" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/搭档死了/搭档是脆皮/12345"/>
+                      <attribute NAME="match_uri" VALUE="8d7ff260b3975850e486befd0e746efd"/>
+                      <attribute NAME="score" VALUE="99"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="$(app_partner_nick_name)是脆皮，很容易被击杀，主公可以多教教他怎么保护自己。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 搭档是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="搭档是刺客" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="刺客" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/搭档是刺客/12345"/>
+                      <attribute NAME="match_uri" VALUE="bc3096647c41c11e738ca50aaa8d8da6"/>
+                      <attribute NAME="score" VALUE="99"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="$(app_partner_nick_name)应该也是急着为主公带起节奏，有些小失误，还是要请他保护好自己。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 搭档是前排 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="搭档是坦克或辅助" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="坦克|辅助" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/死亡/搭档的死亡/搭档是坦克辅助/12345"/>
+                      <attribute NAME="match_uri" VALUE="9281d572fe33b4545b8ba2499987616a"/>
+                      <attribute NAME="score" VALUE="99"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="$(app_partner_nick_name)虽然是前排，比较能抗，但是照顾好自己也是很重要的，主公帮帮他。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 通用安抚 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-死亡/搭档的死亡/常规死亡/通用安抚/12345"/>
+                  <attribute NAME="match_uri" VALUE="dda615fea8720fe254cb6ac6c3b63118"/>
+                  <attribute NAME="score" VALUE="99"/>
+                  <attribute NAME="interval" VALUE = "360"/>
+                  <attribute NAME="match_str" VALUE="$(app_partner_nick_name)被人击杀了，主公就算报仇心切也还请千万小心。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+              <!-- 记忆性 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="记忆性" />
+                <!-- 我刚丝血逃生玩 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="搭档刚丝血逃生完" />
+                  <attribute NAME="element" VALUE="cyril_just_runaway_10" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-搭档死亡/刚刚才以为丝血逃生/12345" />
+                      <attribute NAME="match_uri" VALUE="9d766f136880f4b9ec9a41ba008c9eea"/>
+                      <attribute NAME="score" VALUE="101" />
+                      <attribute NAME="interval" VALUE="10" />
+                      <attribute NAME="match_str" VALUE="哎呀，尴尬了，看来是我夸的太早害的主公的$(app_partner_nick_name)放松警惕了，我的我的|这。。。主公我先把锅背一下。|完了，我说的太多了，主公的$(app_partner_nick_name)被毒奶了。|意外，意外，真的是意外，主公别当回事，你的$(app_partner_nick_name)运气实在不好。|我晕，这也行，我这个嘴开过光了吧，太灵了，夸谁谁黑。|主公，我再也不说话了，再夸你的$(app_partner_nick_name)，我怕是活不过今晚了。|我错了，主公，下次我反着来，主公的$(app_partner_nick_name)就能丝血秀翻全场了。|主公，我的脸怎么火辣辣的，都肿了。|没想到这都被杀了，太打脸了，再这样我都不敢夸主公的$(app_partner_nick_name)了|都怪我毒奶了主公的$(app_partner_nick_name)一口，不然主公的$(app_partner_nick_name)肯定可以逃脱的|以为能主公的$(app_partner_nick_name)上演丝血逃生，没想到躲得过初一躲不过十五" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 我方人头大幅落后 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方人头大幅落后" />
+              <attribute NAME="element" VALUE="team_kill" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+              <attribute NAME="value" VALUE="10" />
+              <!-- 我死得最少 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我死得最少" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_death_level" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="4" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我死最少难度1234" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/死亡/队友死亡/人头落后多/我死最少/1234" />
+                    <attribute NAME="match_uri" VALUE="cee1f145c4ef6abb98048a278e9e17b9"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="60" />
+                    <attribute NAME="tts_speed" VALUE="1.2" />
+                    <attribute NAME="match_str" VALUE="$(event_hero_name)又被击败了，还是要稳点啊，不然对面起来就难打了|队友状态不佳，主公要多加把劲，带领队友前进|队友不在状态，主公要站出来|王者荣耀练就了主公一身好脾气|这个游戏感觉被队友玩坏了|队友状态不是很好，主公要加把劲，撑起队伍的士气|能劝就多劝劝，没得救就靠您的实力去征服他们|$(event_hero_name)又死了，主公可要稳住，继续保持当前的状态|我方比分落后，虽说$(event_hero_name)的阵亡次数有点多，但主公稳住，希望还是有的|这把$(event_hero_name)可能手感不佳，死亡次数有点多，还是主公稳一点|$(event_hero_name)又被击杀了，还是主公长点心，每盘都保持这么高的KDA，您真是太强了|$(event_hero_name)没什么手感吧，死的有点多了，果然还是主公稳，阵亡数屈指可数，有您坐镇我方还是有取胜机会|我方击杀数已是落后，$(event_hero_name)还不小心，又被对面抓了，还是主公相对稳点|主公已经尽力打出了漂亮的KDA，可惜$(event_hero_name)手感不佳，不管怎样，主公这把问心无愧|(event_hero_name)有点不给力，主公心态要稳住，打出气势来|$(event_hero_name)一个不小心又被对面击杀了，主公不慌，您继续保持好状态，不要给对面击杀的机会就好|$(event_hero_name)已经送到不值钱了，主公不用担心，只管稳住发育，对面拿您无可奈何，比赛还是有希望的|$(event_hero_name)状态不佳，看来这把需要主公carry一下了|$(event_hero_name)操作不当，失误有点多，主公要加把劲，扛起队伍做个领头羊|虽然$(event_hero_name)状态不好，但是在下依旧相信主公能够带领队伍逆风翻盘，向阳而生。|队友发挥得很不稳定，主公要稳住心态，您在队内死得最少，还是有翻盘机会的。|$(event_hero_name)又送给了对面一个人头，在下也感受到了主公此刻无助的心情。|$(event_hero_name)又死了，手感还没起来吧，主公尽量把局势拖拖，找准机会翻盘打一波|这个$(event_kill_hero_name)有点发挥失常，看来还是要靠主公carry全场了|$(event_hero_name)又去送，尽量劝劝队友别送了，劝不动就尽量稳住心态吧，看看能不能找到敌人漏洞。|$(event_hero_name)都变成提款机了，在下也深表无奈，主公看看能不能找到敌方的漏洞，争取翻盘。|$(event_hero_name)有点坑，不过敌人精力也不可能百分百集中，看看有没有机会趁虚而入，反打一波。|$(event_hero_name)的实力不在线，需要主公爆发出体内的洪荒之力来拯救这个局势了|$(event_hero_name)状态不佳，主公要稳住，只要水晶在，不要放弃|$(event_hero_name)已经送很多次了，实在让人感到无奈|真的很难带动$(event_hero_name)这样的队友，主公做好自己就行了|$(event_hero_name)发挥得有点差，看来这把主公要超常发育带起节奏了|$(event_hero_name)手感不佳，虽说有点失望，但是有主公在，在下相信会有翻盘奇迹出现的|$(event_hero_name)发挥不行，还好有主公，得以支撑这么久|$(event_hero_name)发挥不好，主公要发挥出百分之两百的实力才行|$(event_hero_name)实力不在线，还是得多靠靠主公带飞了|$(event_hero_name)发挥不稳定，主公要做好自己，全力发挥就行|这把运气不好，匹配像$(event_hero_name)这样的队友，主公可谓操碎了心|$(event_hero_name)真不让人省心呐，主公要稳住心态，用自己的投入去感动队友吧|$(event_hero_name)失误的有点多，但对面也并非无敌，主公认真寻找敌人的漏洞，说不定能够有所收获|$(event_hero_name)已经送了很多次了，给他一点时间，看能不能觉悟过来，如果还这样，那待会可以举报他故意送人头了|$(event_hero_name)状态很不稳定，主公不管他了，发挥出自己的实力就好|这把有点小委屈，$(event_hero_name)状态不佳，有点难带动|主公别灰心，虽然$(event_hero_name)给对面送了很多次人头，但我方水晶还在，一切皆有可能|$(event_hero_name)发挥不好，还是主公比较谨慎发育，死的次数最少|$(event_hero_name)在不停地送，而主公就在苦苦扛着队伍与敌人作斗争，高下立判|先稳住，$(event_hero_name)状态不好，现在主公要耐心寻找机会，发挥出王者的表现，全力带队友翻盘|这个$(event_hero_name)状态不佳，主公保持自己的节奏，水晶还在，翻盘的机会还是有的|$(event_hero_name)这把的发挥有点难堪，着实有点让人感觉无奈，主公必须得更加认真应对这局才行了|$(event_hero_name)发挥得不是很好，这把主公要比平时更加投入才行了|$(event_hero_name)实力不在线，要靠主公多加把劲才行了|$(event_hero_name)实力虽不在线，但也成功吸引了对方的火力，咱用心发育，凭实力翻盘|$(event_hero_name)死亡次数有点多，看来不在状态，主公要加把劲，打好精神对抗敌人了|虽然$(event_hero_name)状态不佳，但小布依然相信主公能够爆发出超强的实力，带领队伍强势翻盘|$(event_hero_name)发挥不好，但主公要稳住，打出自己的节奏，寻找敌人的漏洞，找机会翻盘|看来$(event_hero_name)没什么手感，主公要打起十分的精神，带领队伍走上翻盘的道路，加油|$(event_hero_name)发挥不行，这把局势非常逆风，主公要顶住压力，不到最后一刻绝不放弃" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频我死最少难度1234" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/安抚/死亡/队友死亡/人头落后多/我死最少/1234" />
+                    <attribute NAME="match_uri" VALUE="ca1581af1a77d9cf2c2914533ff2ffd2"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="队友实在不给力，心疼主公" />
+                    <attribute NAME="audio" VALUE="A35" />
+                    <attribute NAME="audio_play" VALUE="running" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频2/安抚/死亡/队友死亡/人头落后多/我死最少/1234" />
+                    <attribute NAME="match_uri" VALUE="3dfab82b29bf88964013458f463f1b52"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="match_str" VALUE="王者荣耀练就了主公一身好脾气" />
+                    <attribute NAME="audio" VALUE="C15" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="audio_play" VALUE="before:2.0" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 高地存活 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="高地防御塔没了" />
+            <attribute NAME="element" VALUE="midload_3tower_alive" />
+            <attribute NAME="operator" VALUE="neq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方存活人数少" />
+              <attribute NAME="element" VALUE="team_alive_hero_count" />
+              <attribute NAME="operator" VALUE="lte" />
+              <attribute NAME="value" VALUE="2" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方存活人数多" />
+                <attribute NAME="element" VALUE="opponent_team_alive_hero_count" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="3" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方存活不足敌方存活很多难度1234" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/死亡/队友死亡/中路高地塔没了/我方存活不足敌方存活很多/1234" />
+                    <attribute NAME="match_uri" VALUE="b566246ae4907590f6c95c3f8c911edb"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="60" />
+                    <attribute NAME="tts_speed" VALUE="1.2" />
+                    <attribute NAME="match_str" VALUE="对面气势有点猛，不过不要轻言放弃|虽说有点绝望，但不能放弃，水晶不爆就还有翻盘的机会|把兵线清掉，清掉，还能翻还能翻|还有机会，千万不要放弃|水晶还在，不要放弃，要加油啊|人在塔在，只要还有人，希望就还在|这把要靠我们同心协力了，只要我方水晶还在，就还要希望|赶紧清兵线，对面兵线没了，就还有机会|撑多一会，队友赶紧复活啊|还有机会的，清兵清兵" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="zhiqiang音频我方存活不足敌方存活很多难度1234" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/死亡/队友死亡/中路高地塔没了/我方存活不足敌方存活很多音频/1234" />
+                    <attribute NAME="match_uri" VALUE="3272044ef90e1ec1f10525f8bee483cb"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.2" />
+                    <attribute NAME="match_str" VALUE="" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

@@ -1,0 +1,1190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!--技能效果-->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="技能释放效果策略点" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="46" />
+      <!-- 使用了大招 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="使用了大招"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <!-- 弈星-->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="弈星"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="弈星"/>
+          <!-- 弈星：效果好，圈进去两个及以上的敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="弈星：效果好，圈进去两个及以上的敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/弈星大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="a748a94ef2a5e4b22b4d213b3cd37898"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="一个大招成功框住对面$(team_hero_$(heroid)_skill_3_hit_num)人，主公果然棋高一着。|您的大招成功框住对面$(team_hero_$(heroid)_skill_3_hit_num)人，您举旗若定的样子，很霸气。|您的大招成功困住敌方$(team_hero_$(heroid)_skill_3_hit_num)人，棋艺高超可不是浪得虚名的。|主公的大招成功圈住敌方$(team_hero_$(heroid)_skill_3_hit_num)人，棋盘被您用的得心应手。|您的棋盘成功圈住对面$(team_hero_$(heroid)_skill_3_hit_num)人，对面只能接受您无情的轰炸。|在这波团战中，主公的大招成功困住敌方$(team_hero_$(heroid)_skill_3_hit_num)人， 关门打狗大概就是这样子的吧。|这波团战中主公的大招，成功地将敌方$(team_hero_$(heroid)_skill_3_hit_num)个人牢牢困住，棋局由您一手操控。|"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 弈星：效果不好，没圈进去人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="弈星：效果不好，没圈进去人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/弈星大招没命中人/12345"/>
+                <attribute NAME="match_uri" VALUE="999e8ee2150e01c37619f4cb3018a2ae"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="虽然大招没框住人有点小尴尬，但孰能无过呢。|虽然大招没能框住人，但一定程度上还是限制了敌人的走位。|刚刚空大只是偶然，这并不能说明什么问题，棋艺高超的您总有出头的一天。|虽然大招没能圈进来人，但这绝对不是您实力的展现。|刚刚的空大有点可惜，看来是棋逢对手了，下次要多注意技能的预判。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 苏烈 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="苏烈"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="苏烈"/>
+          <!-- 效果好，命中两个及以上的敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好，命中两个及以上的敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/苏烈大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="38c40265f4515ce9164f7a425e291307"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="主公的大招一按，敌方$(team_hero_$(heroid)_skill_3_hit_num)人被波及，您的技能预判已经达到炉火纯青的地步了。|主公的大招一放出，敌方$(team_hero_$(heroid)_skill_3_hit_num)人瞬间被击飞，对面怕是要被您震出脑震荡了。|敌方$(team_hero_$(heroid)_skill_3_hit_num)人在您大招面前，毫无走位可言，被击飞变成了一件心甘情愿的事。|主公的柱子一砸，对面$(team_hero_$(heroid)_skill_3_hit_num)人瞬间升天，这样的场面百看不厌。|主公手中的柱子一锤，敌方$(team_hero_$(heroid)_skill_3_hit_num)人瞬间被震飞天，画面太美，我不敢看。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好，无命中敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好，无命中敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/苏烈空大/12345"/>
+                <attribute NAME="match_uri" VALUE="8d9b911b6eb8bf63846b31b05c3499b2"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="主公刚刚这个空大有点小尴尬，下次要多注意技能的预判。|刚刚主公的空大只是个小失误，自古雄才多磨难，从来纨绔少伟男。|苏烈空大是一件再正常不过的事了，主公无需太过在意，下次再让对面感受下被震飞的绝望。|主公刚刚只是出现了个小失误，人无完人，谁没有犯错的时候呢。|刚刚的空大只是一个小失误，接下来还有千千万万个大招，专注下一次就好。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 东皇太一 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="东皇太一"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="东皇太一"/>
+          <!-- 命中敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="击杀敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 效果好：自身没死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="效果好：自身没死"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_is_alive"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="value" VALUE="1"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/东皇大招杀死敌人自身没死/12345"/>
+                  <attribute NAME="match_uri" VALUE="5f4095718deaaf8144de492f96bcf20d"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "60"/>
+                  <attribute NAME="match_str" VALUE="主公压制住对面的$(team_hero_$(heroid)_skill_3_kill_names)，让其动弹不得，最后再给它致命一击，教科书般的操作可以给满分。|主公的大招一直都是个让敌人惧怕的存在，先压制，再制敌，一气呵成毫不拖拉。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 诸葛亮 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="诸葛亮"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="诸葛亮"/>
+          <!-- 完成收割 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="完成收割"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/诸葛亮大招收割/12345"/>
+                <attribute NAME="match_uri" VALUE="5380d5b3e2e8ff807ba0564df9f12175"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="主公利用元气弹击杀掉对面$(team_hero_$(heroid)_skill_3_kill_num)人，收割人头对于您来说游刃有余。|主公用一波元气弹完成收割，看来今天又是元气满满的一天"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 哪吒 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="哪吒"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="哪吒"/>
+          <!-- 玩家没死 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家没死"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_is_alive"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 冲的人被玩家击杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="冲的人被玩家3击杀"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_name"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="team_hero_$(heroid)_skill_3_kill_names"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/哪吒开大冲死敌人3/12345"/>
+                  <attribute NAME="match_uri" VALUE="74a184590d95be167e6fade0936cff6a"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "120"/>
+                  <attribute NAME="match_str" VALUE="主公的哪吒脚踩风火轮，手持火尖枪，让对面的人毫无招架之力。|主公脚底双轮暗藏风火之力，让对面的人无计可施。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="冲的人被玩家2击杀"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_name"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="team_hero_$(heroid)_skill_2_kill_names"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/哪吒开大冲死敌人2/12345"/>
+                  <attribute NAME="match_uri" VALUE="a2e086a31c1c431433e8e1c4a8794d70"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "120"/>
+                  <attribute NAME="match_str" VALUE="主公的哪吒脚踩风火轮，手持火尖枪，让对面的人毫无招架之力。|主公脚底双轮暗藏风火之力，让对面的人无计可施。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="冲的人被玩家1击杀"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_name"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="team_hero_$(heroid)_skill_1_kill_names"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/哪吒开大冲死敌人1/12345"/>
+                  <attribute NAME="match_uri" VALUE="b4c866beecad924d92604248c3be8ad7"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "120"/>
+                  <attribute NAME="match_str" VALUE="主公的哪吒脚踩风火轮，手持火尖枪，让对面的人毫无招架之力。|主公脚底双轮暗藏风火之力，让对面的人无计可施。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 玩家死亡 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家死亡"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_is_alive"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 被冲的人存活 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="被冲的人存活3"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="value" VALUE="0"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="被冲的人存活2"/>
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_kill_num"/>
+                <attribute NAME="operator" VALUE="eq"/>
+                <attribute NAME="value" VALUE="0"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="被冲的人存活1"/>
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_1_kill_num"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="0"/>
+                  <!-- 建议 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-赛中/技能效果/哪吒开大冲人敌人没死/自己死了/12345"/>
+                      <attribute NAME="match_uri" VALUE="7e29a7f63c0d99abf569743e980ef0c8"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "120"/>
+                      <attribute NAME="match_str" VALUE="看来风火轮也有不给力的时候，这波要痛定思痛了。|千里送人头有点小尴尬，下次不能再这样了。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 钟馗 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="钟馗"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="钟馗"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="05b6de52f3f6866fa42f9fd27a36da8b"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="主公的大招把对面$(team_hero_$(heroid)_skill_3_hit_num)人吞噬于虚空之中，这是一波要把对面带入虚幻世界的节奏。|主公的大招释放精准，吞噬到了敌方$(team_hero_$(heroid)_skill_3_hit_num)人，对面想跑，门都没有。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗空大/12345"/>
+                <attribute NAME="match_uri" VALUE="efa8c20668df9506e4109469fcea6aec"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="毕竟人无完人，空大也不是什么不能原谅的事。|空大就空大，不必太在意，还有的是发挥的空间。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 张飞 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="张飞"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="张飞"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/张飞大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="fb94e4c4bdce39c3d64fa6f0e7851d2a"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="张飞大招一吼，敌方$(team_hero_$(heroid)_skill_3_hit_num)人被推得不知去处，干得漂亮。|张飞一声吼，敌方$(team_hero_$(heroid)_skill_3_hit_num)人慌了阵脚，只能乖乖感受被击退的恐惧。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/张飞空大/12345"/>
+                <attribute NAME="match_uri" VALUE="801ff20231cf037788c81c72a9d08f1d"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="虽然张飞空大了，但是这个气势很足。|张飞虽然空大了，但是这声吼还是很霸气的"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 后羿 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="后羿"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="后羿"/>
+          <!-- 距离5w以上命中敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="距离5w以上命中敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_distance"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="50000"/>
+            <!-- 距离5w以上命中敌人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="距离5w以上命中敌人"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+              <attribute NAME="operator" VALUE="gt"/>
+              <attribute NAME="value" VALUE="0"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/后羿大招命中5万距离以为的敌人/12345"/>
+                  <attribute NAME="match_uri" VALUE="acf440264bd246de3ddcb15d0feabe0f"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "10"/>
+                  <attribute NAME="match_str" VALUE="哇塞，这只鸟隔了大半个地图都打中了，真是运气|后羿这个大招有想法，不远万里外的敌人被吓了一跳。|后羿这个预判大招有远见，把对面的人惊出了一声冷汗。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 牛魔 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="牛魔"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="牛魔"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/牛魔大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="e08f16eb6b8fdb3532b86daf74758715"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="牛魔的巨斧一劈，对面$(team_hero_$(heroid)_skill_3_hit_num)人被震上天，大地都为之撕裂。|牛魔猛力劈开大地，敌方$(team_hero_$(heroid)_skill_3_hit_num)人瞬间被击飞，这画面百看不厌。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/牛魔空大/12345"/>
+                <attribute NAME="match_uri" VALUE="c6301a5e2be0b3b77a597b8332153478"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="虽然牛魔空大了，但是劈开大地时的气势还是很吓人的。|虽然牛魔空大有点尴尬，但是被撕裂的大地还是在一定程度上限制了敌人的走位。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 王昭君 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="王昭君"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="王昭君"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/王昭君大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="05b20c84568dd6b3aeb87cd22b63669a"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="王昭君的大招命中了敌方$(team_hero_$(heroid)_skill_3_hit_num)人，让他们感受到了凛冬的滋味。|王昭君的大招对于敌方$(team_hero_$(heroid)_skill_3_hit_num)人就是噩梦般的存在，凛冬已至，接受冰冷的审判吧。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/王昭君空大/12345"/>
+                <attribute NAME="match_uri" VALUE="be32d1f570614af2e3f89b58c8dd5615"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "300"/>
+                <attribute NAME="match_str" VALUE="虽然王昭君的大招空了，但刚刚的暴风雪不禁让人打了一个寒颤。|虽然大招空了有点小尴尬，但刚刚这片暴风雪还是挺寒气逼人的。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 姜子牙 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="姜子牙"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="姜子牙"/>
+          <!-- 同时击杀两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="同时击杀两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/姜子牙大招击杀多人/12345"/>
+                <attribute NAME="match_uri" VALUE="a91532c3787067546c2c7e7b91381305"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="姜子牙的冲击波一放出，敌方$(team_hero_$(heroid)_skill_3_kill_num)人瞬间烟消云散。|姜子牙的大招一放，敌方$(team_hero_$(heroid)_skill_3_kill_num)人直接倒下，果然姜还是老的辣。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 武则天 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="武则天"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="武则天"/>
+          <!-- 效果好：大到三人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到三人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="3"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/武则天大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="df1440534d9776cb1ebb27e068bce3f3"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="武则天的大招控住对面$(team_hero_$(heroid)_skill_3_hit_num)人，女帝的威严可不是闹着玩的。|武则天这个大招可真霸气，对面$(team_hero_$(heroid)_skill_3_hit_num)人同时被控住，这是要用女帝权威制裁对面的节奏。|这个大放的时机刚刚好，敌人都泡在水坑里了"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 达摩 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="达摩"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="达摩"/>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/达摩空大/12345"/>
+                <attribute NAME="match_uri" VALUE="9e72003093b35939ab504daa667878b9"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="达摩这个大招就当作用来健健身了。|达摩这个大招就当作用来放松筋骨了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 黄忠 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="黄忠"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="黄忠"/>
+          <!-- 开大招3秒内 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="开大招3秒内"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_time"/>
+            <attribute NAME="operator" VALUE="range"/>
+            <attribute NAME="value" VALUE="0:3"/>
+            <!-- 阵亡 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="阵亡"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_is_alive"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="value" VALUE="0"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/黄忠开大3秒内死亡/12345"/>
+                  <attribute NAME="match_uri" VALUE="0db3c87d9cc9eecca518be318976b30d"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "90"/>
+                  <attribute NAME="match_str" VALUE="刚刚开大不久就被秒了，找准架炮的位置是玩好黄忠的关键。|对面竟然不把开大状态下的您放在眼里，那一会就让他们尝尝您炮台的威力。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 李白 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="李白"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="李白"/>
+          <!-- 击杀两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="击杀两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/李白大招击杀多人/12345"/>
+                <attribute NAME="match_uri" VALUE="e9fbb06014a77fdf6c91307b2f03dd50"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="李白飞速穿梭斩击，对面$(team_hero_$(heroid)_skill_3_kill_num)人被切成碎片，果然霸气十足。|化身为剑气的李白盖世无双，利用大招直接击杀对面$(team_hero_$(heroid)_skill_3_kill_num)人，吓得对面慌了阵脚。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 甄姬 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="甄姬"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="甄姬"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/甄姬大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="173275bba802493773984d9ef37cb657"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="洛神甄姬降临峡谷，大招一放命中敌方$(team_hero_$(heroid)_skill_3_hit_num)人，技能预判得恰到好处。|甄姬这个大招预判精准，同时命中敌方$(team_hero_$(heroid)_skill_3_hit_num)人，还给不给对面留活路了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/甄姬空大/12345"/>
+                <attribute NAME="match_uri" VALUE="a15bcf61f48edfe344c4aaa87993b839"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "300"/>
+                <attribute NAME="match_str" VALUE="甄姬空大了，我什么都看不到，我是无辜的|看来洛神甄姬也有出现小失误的时候。|空大也没关系，毕竟这个大招需要一定的预判。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 吕布 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="吕布"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="吕布"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/吕布大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="6e68dc1618506965ca8d460b91e07763"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="吕布一个跳，击飞$(team_hero_$(heroid)_skill_3_hit_num)人，真牛|吕布大招一落地，敌方$(team_hero_$(heroid)_skill_3_hit_num)人措手不及，只能乖乖感受被击飞的绝望。|吕布跳大击飞敌方$(team_hero_$(heroid)_skill_3_hit_num)人，对面防不胜防。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好：没大到人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好：没大到人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/吕布空大/12345"/>
+                <attribute NAME="match_uri" VALUE="458b8142bddcaef91f2eb4e0f7f5fddc"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "300"/>
+                <attribute NAME="match_str" VALUE="吕布这个跳大也太尴尬了，一个人都没大到|吕布空大没关系，落地时候的气势没有输。|大招没能击飞敌人，那就当作用来做一次位移好了。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 白起 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="白起"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="白起"/>
+          <!-- 效果好：大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好：大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/白起大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="b972c799ba68bc0f3ac8c9b1c01434ae"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="白起这波嘲讽到$(team_hero_$(heroid)_skill_3_hit_num)人，太强了|白起直接嘲讽到对面$(team_hero_$(heroid)_skill_3_hit_num)人，这就是在讽刺对面糟糕的走位。|白起一跳大，敌方$(team_hero_$(heroid)_skill_3_hit_num)人瞬间被您控制，嘲讽的滋味可不好受。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 效果不好空了 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果不好空了"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/白起大招空了/12345"/>
+                <attribute NAME="match_uri" VALUE="aa00d8a1f38b6e56c0cb4b3b090c6496"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "180"/>
+                <attribute NAME="match_str" VALUE="我就当主公这次大招，是用来当位移用的吧。|白起的大招在主公手上，好像是一个闪现技能，没大到人啊。|这波空大我可是看到了，还好CD比较快，赶紧一二技能搓起来"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 高渐离 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="高渐离"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="高渐离"/>
+          <!-- 杀死两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="杀死两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/高渐离大招期间击杀多人/12345"/>
+                <attribute NAME="match_uri" VALUE="0bae6367014b5d7a6f5ada386aa3c859"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="高渐离这大招爆发真高，直接拿下$(team_hero_$(heroid)_skill_3_kill_num)个人|高渐离的魔音震耳欲聋，利用大招直接收掉敌方$(team_hero_$(heroid)_skill_3_kill_num)个人头。|琴师高渐离激情四射，开启大招收下对面$(team_hero_$(heroid)_skill_3_kill_num)个人头。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 嬴政 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="嬴政"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="嬴政"/>
+          <!-- 杀死两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="杀死两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/嬴政大招击杀多人/12345"/>
+                <attribute NAME="match_uri" VALUE="9370bc98f5a2ae01e148a53da2f94cc5"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="嬴政这大招直接射落$(team_hero_$(heroid)_skill_3_kill_num)人，伤害爆表啊|嬴政的55只飞剑一放，面对敌人仓皇而逃，依旧收下了对面$(team_hero_$(heroid)_skill_3_kill_num)个人头。|仅用一个大招就收下了对面$(team_hero_$(heroid)_skill_3_kill_num)个人头，嬴政的王权不可侵犯。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 墨子 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="墨子"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="墨子"/>
+          <!-- 大到两人及以上 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="大到两人及以上"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_hit_num"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="2"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/墨子大招命中多人/12345"/>
+                <attribute NAME="match_uri" VALUE="c06fb6f0cb31fe5cf57e249e17afda17"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="墨子的高能屏障控住敌方$(team_hero_$(heroid)_skill_3_hit_num)人，试问谁还敢近身。|墨子的大招直接控住对面$(team_hero_$(heroid)_skill_3_hit_num)人，对面感受到了来自机关的威力。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 使用了4技能大招 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="使用了4技能"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <!-- 女娲 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="女娲"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="女娲"/>
+          <!-- 效果好，杀掉敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="效果好，杀掉敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_3_kill_num"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/女娲大招击杀敌人/12345"/>
+                <attribute NAME="match_uri" VALUE="730fd16c0583d84601493e9495ab2edb"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="您的大招直接将对面$(team_hero_$(heroid)_skill_3_kill_num)人击杀，让其阵亡于无形之中。|您用大招将对面$(team_hero_$(heroid)_skill_3_kill_num)人直接击杀，瞬秒的感觉让人飘飘欲仙。|主公的大招直接将对面$(team_hero_$(heroid)_skill_3_kill_num)人击杀，女娲不仅造人，还能将人毁灭。|您用大招直接将对面$(team_hero_$(heroid)_skill_3_kill_num)人击杀，作为造物主，就是要清理掉这些人间野种。|主公的大招让敌方$(team_hero_$(heroid)_skill_3_kill_num)人灰飞烟灭，造物主的实力可不一般。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 使用了2技能 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="使用了2技能"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <!-- 百里守约 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="百里守约"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="百里守约"/>
+          <!-- 绝杀敌人 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="绝杀敌人"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_kill_num"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="0"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/百里守约使用2技能绝杀敌人/12345"/>
+                <attribute NAME="match_uri" VALUE="1097b15235729b47977573bfdd9f23d5"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "90"/>
+                <attribute NAME="match_str" VALUE="百里守约这狙击贼准，完美拿下对面的残血英雄|主公是专业特种部队出身的吧，真稳|沉着的心，冷静的判断，促成了这次狙击击杀|我想对面$(team_hero_$(heroid)_skill_2_kill_names)是不知道主公手里的这把狙的厉害|哈哈，主公可是把对面$(team_hero_$(heroid)_skill_2_kill_names)吓一大跳，还以为能跑掉"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 钟馗 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="钟馗"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="钟馗"/>
+          <!-- 钩子空了 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="钩子空了"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_hit_num"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="0"/>
+            <attribute NAME="set_element" VALUE="cyril_zhongkui_2kong_cnt"/>
+            <attribute NAME="set_value" VALUE="$(node_static_count)"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能空人/12345"/>
+                <attribute NAME="match_uri" VALUE="26e45aa9161670161c2308ac69aec59d"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="哎呀，这钩子又没钩中英雄|不小心又没钩中，小尴尬|这是随缘钩子吗，又空了呢|今天钟馗的手好像麻了，钩子不太准|是不是这局被制裁了，钩子好像短了点，没钩中人啊"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 钩子中了 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="钩子中了"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_hit_num"/>
+            <attribute NAME="operator" VALUE="gt"/>
+            <attribute NAME="value" VALUE="0"/>
+            <attribute NAME="set_element" VALUE="cyril_zhongkui_2zhong_cnt"/>
+            <attribute NAME="set_value" VALUE="$(node_static_count)"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能击中敌人/12345"/>
+                <attribute NAME="match_uri" VALUE="03c5c4729ced5369713fc24ffb3905b9"/>
+                <attribute NAME="score" VALUE="80"/>
+                <attribute NAME="interval" VALUE = "120"/>
+                <attribute NAME="match_str" VALUE="这钩子钩的漂亮啊，$(team_hero_$(heroid)_skill_2_hit_name)躲也躲不掉|这钩子神了，就是想拉$(team_hero_$(heroid)_skill_2_hit_name)过来呢|随心所欲的一钩，钩到了有缘人$(team_hero_$(heroid)_skill_2_hit_name)"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 空了5次 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="空了5次"/>
+            <attribute NAME="element" VALUE="cyril_zhongkui_2kong_cnt"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="5"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能空了5次/12345"/>
+                <attribute NAME="match_uri" VALUE="0814dc3f3b89ae03c0c24bee7022a2d5"/>
+                <attribute NAME="score" VALUE="101"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="主公已经有5次没有钩中英雄了，但是按命中率来看也不算低|第5次的空钩，别担心，队友应该都没发现|哎呀，空钩了5次了，差点就把有缘人拉过来了|我默默算了下，这是主公的第五次钩子空掉了"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 空了10次 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="空了10次"/>
+            <attribute NAME="element" VALUE="cyril_zhongkui_2kong_cnt"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="10"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能空了10次/12345"/>
+                <attribute NAME="match_uri" VALUE="3c74d863279de1c4df796d1b2acc1042"/>
+                <attribute NAME="score" VALUE="101"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="第十次的空钩，主公稳着点|诶，又没钩中，空了十次啦|如果钩子能拐弯，我想这局主公就不会钩空十次了|今天这小钩子这调皮，不听话，让主公空钩了十次"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 中了5次 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="中了5次"/>
+            <attribute NAME="element" VALUE="cyril_zhongkui_2zhong_cnt"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="5"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能中了5次/12345"/>
+                <attribute NAME="match_uri" VALUE="bdf436b01de5a9c45c4e477b4f31d55a"/>
+                <attribute NAME="score" VALUE="81"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="这次主公钩中的$(team_hero_$(heroid)_skill_2_hit_name)，是本场钩中的第5个人|已经钩中过五个人了，主公的预判慢慢娴熟起来|$(team_hero_$(heroid)_skill_2_hit_name)是本场主公钩中的第五个人|已经钩中五个人了，离钩中十个人里程碑不远了"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 中了10次 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="中了10次"/>
+            <attribute NAME="element" VALUE="cyril_zhongkui_2zhong_cnt"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="10"/>
+            <!-- 建议 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-赛中/技能效果/钟馗使用2技能中了10次/12345"/>
+                <attribute NAME="match_uri" VALUE="f6688c82f69b90564d7546f0c38ee923"/>
+                <attribute NAME="score" VALUE="81"/>
+                <attribute NAME="interval" VALUE = "10"/>
+                <attribute NAME="match_str" VALUE="恭喜主公，这次钩中的$(team_hero_$(heroid)_skill_2_hit_name)，让您的钩中次数上双|都已经钩中十个人了，对面的皮肤感觉都被扯坏了|又钩中了，第十个了，主公预判挺准的嘛"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 鲁班七号 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="鲁班七号"/>
+          <attribute NAME="element" VALUE="hero_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="鲁班七号"/>
+          <!-- 收掉距离3W以上的人头 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="收掉距离3W以上的人头"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_distance"/>
+            <attribute NAME="operator" VALUE="gte"/>
+            <attribute NAME="value" VALUE="30000"/>
+            <!-- 击杀掉敌人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="击杀掉敌人"/>
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_skill_2_kill_num"/>
+              <attribute NAME="operator" VALUE="gt"/>
+              <attribute NAME="value" VALUE="0"/>
+              <!-- 建议 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-赛中/技能效果/鲁班七号2技能收下距离3W以上的人头/12345"/>
+                  <attribute NAME="match_uri" VALUE="a72fe2087f685d3ac917212ba4aec742"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "10"/>
+                  <attribute NAME="match_str" VALUE="鲁班七号火箭炮用得好，多远的残血也别想跑|这是预判还是运气，这么远都能收到人头|哇！这个二技能用的真是恰到好处，$(team_hero_$(heroid)_skill_2_kill_names)肯定以为还能跑的掉|六六六，这发导弹好像带了追踪功能，$(team_hero_$(heroid)_skill_2_kill_names)都快跑地图外面去了，还能收掉"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

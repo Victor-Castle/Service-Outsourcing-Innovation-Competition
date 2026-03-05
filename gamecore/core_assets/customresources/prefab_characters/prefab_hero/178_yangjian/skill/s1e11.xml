@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="self" id="0" isTemp="false" />
+    <TemplateObject objectName="target" id="1" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList>
+    <Vector3i name="_BulletDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+  </RefParamList>
+  <Action tag="" length="5.100" loop="false">
+    <Track trackName="CheckConditionDuration0" eventType="CheckConditionDuration" guid="2e3e932b-bc82-47b5-af58-99df57d3a606" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.067" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CheckConditionDuration" time="0.000" length="5.000" isDuration="true" guid="980175e7-e014-4325-bd37-1d81343dc55e">
+        <TrackObject name="trackId" id="-1" guid="00000000-0000-0000-0000-000000000000" refParamName="" useRefParam="false" />
+        <bool name="bTriggerBullet" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActorDead" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillCDTriggerTick0" eventType="SkillCDTriggerTick" guid="df1382fa-0bf6-46f0-b050-0ff3b96cdc26" enabled="true" useRefParam="false" refParamName="" r="0.250" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="2e3e932b-bc82-47b5-af58-99df57d3a606" status="true" />
+      <Event eventName="SkillCDTriggerTick" time="0.000" isDuration="false" guid="0525dee5-633d-4f79-a1ae-f459d5171027">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="useSlotType" value="true" refParamName="" useRefParam="false" />
+        <Enum name="slotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普通" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能4" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="ChangeSkillTriggerTick0" eventType="ChangeSkillTriggerTick" guid="d33b2611-1850-425b-befe-d4ecb5d2e231" enabled="true" useRefParam="false" refParamName="" r="0.667" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="2e3e932b-bc82-47b5-af58-99df57d3a606" status="true" />
+      <Event eventName="ChangeSkillTriggerTick" time="0.000" isDuration="false" guid="ff7c11c5-d314-4713-ad53-f2ddf646a2db">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <Enum name="slotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普攻" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能4" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="饰品栏技能" />
+        </Enum>
+        <int name="effectTime" value="0" refParamName="" useRefParam="false" />
+        <int name="changeSkillID" value="17810" refParamName="" useRefParam="false" />
+        <int name="changeSkillID2" value="0" refParamName="" useRefParam="false" />
+        <int name="changeSkillID3" value="0" refParamName="" useRefParam="false" />
+        <int name="changeSkillID4" value="0" refParamName="" useRefParam="false" />
+        <int name="changeSkillID1Probability" value="100" refParamName="" useRefParam="false" />
+        <int name="changeSkillID2Probability" value="100" refParamName="" useRefParam="false" />
+        <int name="changeSkillID3Probability" value="100" refParamName="" useRefParam="false" />
+        <int name="changeSkillID4Probability" value="100" refParamName="" useRefParam="false" />
+        <int name="recoverSkillID" value="17810" refParamName="" useRefParam="false" />
+        <bool name="bCheckCondition" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOvertimeCD" value="false" refParamName="" useRefParam="false" />
+        <bool name="bSendEvent" value="true" refParamName="" useRefParam="false" />
+        <bool name="bUseCombo" value="true" refParamName="" useRefParam="false" />
+        <bool name="bAbort" value="false" refParamName="" useRefParam="false" />
+        <bool name="bUseStop" value="true" refParamName="" useRefParam="false" />
+        <bool name="bChangeIndicate" value="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="attackTargetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bOtherSkillAbort" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillFuncDuration0" eventType="SkillFuncDuration" guid="a16dd0a7-eb6b-4df9-bd33-1b4e1a2b6f62" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.117" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillFuncDuration" time="0.000" length="5.000" isDuration="true" guid="7a0a0093-366f-4246-be38-535128787a89">
+        <Enum name="SkillFuncType" value="75" refParamName="" useRefParam="false">
+          <uint name="物理伤害" />
+          <uint name="法术伤害" />
+          <uint name="真实伤害" />
+          <uint name="回复生命值" />
+          <uint name="增加攻击速度" />
+          <uint name="减少攻击速度" />
+          <uint name="增加移动速度" />
+          <uint name="减少移动速度" />
+          <uint name="提高攻击力" />
+          <uint name="降低攻击力" />
+          <uint name="吸血" />
+          <uint name="增加护甲" />
+          <uint name="减少护甲" />
+          <uint name="增加抗性" />
+          <uint name="减少抗性" />
+          <uint name="免疫效果" />
+          <uint name="减少技能CD" />
+          <uint name="增加法术强度" />
+          <uint name="减少法术强度" />
+          <uint name="增加暴击率" />
+          <uint name="减少暴击率" />
+          <uint name="增加最大生命" />
+          <uint name="减少最大生命" />
+          <uint name="增加物理穿透" />
+          <uint name="减少物理穿透" />
+          <uint name="增加法术穿透" />
+          <uint name="减少法术穿透" />
+          <uint name="护盾" />
+          <uint name="增加技能印记" />
+          <uint name="触发技能印记" />
+          <uint name="免疫伤害" />
+          <uint name="免疫控制" />
+          <uint name="迅速复活" />
+          <uint name="法球效果" />
+          <uint name="驱散效果" />
+          <uint name="物理吸血" />
+          <uint name="法术吸血" />
+          <uint name="伤害免疫率" />
+          <uint name="获取视野效果" />
+          <uint name="隐身效果" />
+          <uint name="伤害输出率效果" />
+          <uint name="韧性率效果" />
+          <uint name="冷却缩减效果" />
+          <uint name="抗暴率效果" />
+          <uint name="条件伤害输出率效果" />
+          <uint name="忽略RVO" />
+          <uint name="生命条件效果" />
+          <uint name="更换血条风格" />
+          <uint name="目标伤害加成效果" />
+          <uint name="击杀经验加成效果" />
+          <uint name="增加经验效果" />
+          <uint name="受控额外效果" />
+          <uint name="免疫暴击效果" />
+          <uint name="限制最大伤害效果" />
+          <uint name="免疫致命伤害效果" />
+          <uint name="改变技能" />
+          <uint name="禁用技能" />
+          <uint name="改变暴击伤害效果" />
+          <uint name="回复能量值" />
+          <uint name="改变护甲穿透率" />
+          <uint name="改变法术穿透率" />
+          <uint name="普攻带法术效果" />
+          <uint name="增加法术强度率" />
+          <uint name="法术强度增益效果" />
+          <uint name="回复增益效果" />
+          <uint name="脱离战斗提速效果" />
+          <uint name="护盾免疫控制" />
+          <uint name="护甲减伤率" />
+          <uint name="生命低时额外伤害" />
+          <uint name="致盲" />
+          <uint name="移除技能效果" />
+          <uint name="击杀金币加成效果" />
+          <uint name="技能额外伤害效果" />
+          <uint name="改变被动技能参数" />
+          <uint name="改变狂意值" />
+          <uint name="现形效果" />
+          <uint name="增加能量值" />
+          <uint name="增加怒气值" />
+          <uint name="改变法球槽位" />
+          <uint name="根据护甲值增加攻击力" />
+          <uint name="格挡伤害" />
+          <uint name="增大视野半径" />
+          <uint name="单个技能吸血" />
+          <uint name="反弹伤害" />
+          <uint name="伤害触发技能效果" />
+          <uint name="减少复活时间" />
+          <uint name="增加金钱效果" />
+          <uint name="根据额外生命增加攻击力" />
+          <uint name="免疫控制且共享伤害" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="SetNextSkillTargetTick0" eventType="SetNextSkillTargetTick" guid="5d84989c-acda-4db0-894f-9a6404d231cd" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.117" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetNextSkillTargetTick" time="0.000" isDuration="false" guid="a66af381-605f-4339-9eef-1353503b8d64">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="clear" value="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="nextSkillTargetID" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <Enum name="slotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="SetNextSkillTargetTick0" eventType="SetNextSkillTargetTick" guid="5708a8d3-3f2e-4ef4-8fbc-29eeec07991e" enabled="true" useRefParam="false" refParamName="" r="0.050" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetNextSkillTargetTick" time="5.000" isDuration="false" guid="d3f84795-9d94-45d4-b4e1-be9c593c9e46">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="clear" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="nextSkillTargetID" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Enum name="slotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+      </Event>
+    </Track>
+  </Action>
+</Project>

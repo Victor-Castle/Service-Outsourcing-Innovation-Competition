@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="atker" id="0" isTemp="false" />
+    <TemplateObject objectName="src" id="1" isTemp="false" />
+    <TemplateObject objectName="particleObj" id="2" isTemp="false" />
+    <TemplateObject objectName="miniMap" id="3" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList>
+    <Vector3i name="SafeAreaPos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+    <int name="SafeAreaRadius" value="0" refParamName="" useRefParam="false" />
+    <int name="SafeAreaRadiusMiniMap" value="0" refParamName="" useRefParam="false" />
+  </RefParamList>
+  <Action tag="" length="0.000" loop="false">
+    <Track trackName="TriggerMinimapParticle0" eventType="TriggerMinimapParticle" guid="985046b2-3c13-4b32-a402-94432a632891" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.600" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerMinimapParticle" time="0.000" length="0.000" isDuration="true" guid="c57f86d6-ccf3-4672-b4ff-f40aea8e65af">
+        <TemplateObject name="selfId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="particleObj" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="particleId" objectName="miniMap" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="effect" value="Prefab_Skill_Effects/Common_Effects/BuffCircleSafeAreaMinimap" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ModifyParticleDuration1" eventType="ModifyParticleDuration" guid="dddd86d1-bb51-49e2-8a14-337439af60dd" enabled="true" useRefParam="false" refParamName="" r="0.833" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ModifyParticleDuration" time="0.000" length="0.000" isDuration="true" guid="9a3c6868-e428-4c9e-96b3-9955f3cae2e3">
+        <TemplateObject name="targetId" objectName="miniMap" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="ModifySize" value="true" refParamName="" useRefParam="false" />
+        <int name="startSize" value="7500" refParamName="SafeAreaRadiusMiniMap" useRefParam="true" />
+        <int name="endSize" value="7500" refParamName="SafeAreaRadiusMiniMap" useRefParam="true" />
+        <bool name="onMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ModifyParticleDuration1" eventType="ModifyParticleDuration" guid="00832f24-3718-4574-bb93-c15e905797f7" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.583" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ModifyParticleDuration" time="0.000" length="0.000" isDuration="true" guid="910b0c7c-920b-4b36-9da1-4ebb000672d7">
+        <TemplateObject name="targetId" objectName="particleObj" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="ModifySize" value="true" refParamName="" useRefParam="false" />
+        <int name="startSize" value="45000" refParamName="SafeAreaRadius" useRefParam="true" />
+        <int name="endSize" value="45000" refParamName="SafeAreaRadius" useRefParam="true" />
+        <bool name="onMiniMap" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ModifyUnityObjectTransform0" eventType="ModifyUnityObjectTransform" guid="fba8e115-5432-4164-b249-10554daa312e" enabled="true" useRefParam="false" refParamName="" r="0.017" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ModifyUnityObjectTransform" time="0.000" isDuration="false" guid="c7c855b4-69b3-4402-9bdb-39abefaec2af">
+        <TemplateObject name="targetId" objectName="particleObj" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enable" value="true" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="true" refParamName="" useRefParam="false" />
+        <Enum name="moveType" value="1" refParamName="" useRefParam="false">
+          <uint name="指定目标" />
+          <uint name="指定位置" />
+        </Enum>
+        <TemplateObject name="translationDestId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3i name="targetPosition" x="0" y="0" z="0" refParamName="SafeAreaPos" useRefParam="true" />
+        <bool name="enableRotate" value="false" refParamName="" useRefParam="false" />
+        <Enum name="rotateType" value="0" refParamName="" useRefParam="false">
+          <uint name="指定目标" />
+          <uint name="指定位置" />
+        </Enum>
+        <TemplateObject name="rotDestId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3i name="rotDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+        <bool name="bCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="setLookAt" value="false" refParamName="" useRefParam="false" />
+        <Vector3i name="lookAtDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Root Type="BluePrint.GraphLogic.Core.GraphLogicGraph" id="1ee37466-7cdc-4425-9cbb-3699a91046fa" Static="0">
+  <Nodes>
+    <Node Type="BluePrint.GraphLogic.SGame.SpawnGroupSpawnNode">
+      <id>0a73f32d-13e9-4af3-846b-8d4860ea821b</id>
+      <nodeName>生成组生成事件</nodeName>
+      <canvasRect>{X=-349.3333,Y=284.111,Width=330,Height=200}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.EventNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>1</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>SpawnTriggered</FieldName>
+          <id>40203b84-4300-40b8-9904-d1ffbf3dffe0</id>
+          <slotName>生成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>生成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>BeginCountDown</FieldName>
+          <id>895e7984-ff93-4267-bc93-e0bfc2a6b2cd</id>
+          <slotName>生成倒计时</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>生成倒计时</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>23f6f328-6ea5-442d-97de-c3d59db90784</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>countDownTime</FieldName>
+          <id>c02bd461-f265-4c2e-b262-f6e412bf4a23</id>
+          <slotName>时间</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>时间</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>binderTarget</FieldName>
+          <SlotValue></SlotValue>
+          <id>20f3bb34-e5f8-4514-9183-3e85d3881698</id>
+          <slotName>触发器</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>触发器</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>OutBinderTarget</FieldName>
+          <id>240a693a-9912-4fd9-a0f6-2753dc588dd9</id>
+          <slotName>BindTarget</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputSlotAttribute</AttrType>
+          <AttrName>BindTarget</AttrName>
+          <AttrFlag>4</AttrFlag>
+          <Connections>
+            <Connection>5a9d066f-c4f3-413a-85d9-2f2aff52aa10</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>PauseEvent</FieldName>
+          <id>6bcc63eb-1ae0-4152-a564-992897505753</id>
+          <slotName>停止</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>停止</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>RestartEvent</FieldName>
+          <id>5c702504-4db0-4289-9ce2-5269d10ed71d</id>
+          <slotName>重启</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>重启</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>SpawnGroupSpawnNode</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.IsSingletonLogic">
+      <id>7c64ba22-e526-4b4e-8ee2-ae47090c9cc8</id>
+      <nodeName>单例逻辑</nodeName>
+      <canvasRect>{X=286.5356,Y=220.0397,Width=300,Height=140}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>1cd657b1-888e-4607-82db-4ead69c1a770</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>23f6f328-6ea5-442d-97de-c3d59db90784</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>YesCtrl</FieldName>
+          <id>fd101a70-f16d-4246-b8c3-75c61db4cc15</id>
+          <slotName>是</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>是</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections>
+            <Connection>0a62237a-93ea-43ec-adbc-1250898bb529</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>NoCtrl</FieldName>
+          <id>6e85080f-c0bf-4b4f-b0e9-8214dfd5ddfc</id>
+          <slotName>否</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>否</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.UnityObject</FieldType>
+          <FieldName>unityObject</FieldName>
+          <SlotValue></SlotValue>
+          <id>4f0664a6-3ce8-4fd1-b158-2aa86677ae87</id>
+          <slotName>GameObject</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.UnityObject</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>GameObject</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections>
+            <Connection>5a9d066f-c4f3-413a-85d9-2f2aff52aa10</Connection>
+          </Connections>
+        </Slot>
+      </Slots>
+      <CppType>IsSingletonLogic</CppType>
+    </Node>
+    <Node Type="BluePrint.GraphLogic.SGame.ShowScoreBoardNotifyTextNode">
+      <id>5723f991-d9d2-4207-8383-68fd51836aa8</id>
+      <nodeName>显示记分面板下方通知文本</nodeName>
+      <canvasRect>{X=1054.95,Y=247.3627,Width=255,Height=260}</canvasRect>
+      <commentText></commentText>
+      <NodeAttrType>BluePrint.Graph.Generic.FlowControlNodeTypeAttribute</NodeAttrType>
+      <GenericFlag>8</GenericFlag>
+      <Slots>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>Actived</FieldName>
+          <id>c1b8d9c0-bc10-42e0-90dd-c3ac2998ce4c</id>
+          <slotName>激活</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputFlowSlotAttribute</AttrType>
+          <AttrName>激活</AttrName>
+          <AttrFlag>3</AttrFlag>
+          <Connections>
+            <Connection>0a62237a-93ea-43ec-adbc-1250898bb529</Connection>
+          </Connections>
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</FieldType>
+          <FieldName>CompleteControl</FieldName>
+          <id>28389a4c-20d3-41a8-9643-03330f074fce</id>
+          <slotName>完成</slotName>
+          <slotType>BluePrint.Graph.Generic.FlowSlotPlaceHolder</slotType>
+          <AttrType>BluePrint.Graph.Generic.OutputFlowSlotAttribute</AttrType>
+          <AttrName>完成</AttrName>
+          <AttrFlag>5</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>textID</FieldName>
+          <SlotValue>Taosha_KongTouCountDown</SlotValue>
+          <id>3a914612-cac4-4b24-b4af-de537cc71e3d</id>
+          <slotName>文本ID</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>文本ID</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>timer</FieldName>
+          <SlotValue>30000</SlotValue>
+          <id>5b8d65ec-d8b6-4848-b1a3-fdaf9a790639</id>
+          <slotName>倒计时时间</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>倒计时时间</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.Int32</FieldType>
+          <FieldName>showCDTime</FieldName>
+          <SlotValue>30000</SlotValue>
+          <id>44b1ba3b-4bbb-4a85-b6e7-3c749ebbe4c4</id>
+          <slotName>提前显示时间</slotName>
+          <slotType>System.Int32</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>提前显示时间</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>BluePrint.GraphLogic.SGame.VInt3</FieldType>
+          <FieldName>bgColor</FieldName>
+          <SlotValue>212,175,0</SlotValue>
+          <id>c05cd4d7-5893-4093-8cca-9814da8dd430</id>
+          <slotName>背景图颜色</slotName>
+          <slotType>BluePrint.GraphLogic.SGame.VInt3</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>背景图颜色</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>nameID</FieldName>
+          <SlotValue>Taosha_BossName</SlotValue>
+          <id>fd1e8688-a583-4be0-8cbd-5affb363ab7a</id>
+          <slotName>名字ID</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>名字ID</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+        <Slot Type="BluePrint.Graph.Generic.GenericSlot">
+          <FieldType>System.String</FieldType>
+          <FieldName>headPath</FieldName>
+          <SlotValue>UGUI/Form/Battle/Form_Battle_Module/TaoShaTipInfoHeadBoss.prefab</SlotValue>
+          <id>a63cb4f2-4d90-4f70-a1b4-6f1c3588ab34</id>
+          <slotName>头像路径</slotName>
+          <slotType>System.String</slotType>
+          <AttrType>BluePrint.Graph.Generic.InputSlotAttribute</AttrType>
+          <AttrName>头像路径</AttrName>
+          <AttrFlag>2</AttrFlag>
+          <Connections />
+        </Slot>
+      </Slots>
+      <CppType>ShowScoreBoardNotifyTextNode</CppType>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <id>23f6f328-6ea5-442d-97de-c3d59db90784</id>
+      <StartGuid>895e7984-ff93-4267-bc93-e0bfc2a6b2cd</StartGuid>
+      <EndGuid>1cd657b1-888e-4607-82db-4ead69c1a770</EndGuid>
+    </Connection>
+    <Connection>
+      <id>5a9d066f-c4f3-413a-85d9-2f2aff52aa10</id>
+      <StartGuid>240a693a-9912-4fd9-a0f6-2753dc588dd9</StartGuid>
+      <EndGuid>4f0664a6-3ce8-4fd1-b158-2aa86677ae87</EndGuid>
+    </Connection>
+    <Connection>
+      <id>0a62237a-93ea-43ec-adbc-1250898bb529</id>
+      <StartGuid>fd101a70-f16d-4246-b8c3-75c61db4cc15</StartGuid>
+      <EndGuid>c1b8d9c0-bc10-42e0-90dd-c3ac2998ce4c</EndGuid>
+    </Connection>
+  </Connections>
+  <Comments />
+</Root>

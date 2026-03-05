@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="有人死亡" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="5" />
+      <!-- 杀之前我血少 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="杀之前我血少"/>
+        <attribute NAME="element" VALUE="event_kill_hero_hp_percent_before_fight"/>
+        <attribute NAME="operator" VALUE="lt"/>
+        <attribute NAME="compare_element" VALUE="event_hero_hp_percent_before_fight"/>
+        <attribute NAME="value" VALUE="50" />
+        <!-- 血量少 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="血量少"/>
+          <attribute NAME="element" VALUE="event_kill_hero_hp_percent_before_fight"/>
+          <attribute NAME="operator" VALUE="lt"/>
+          <attribute NAME="value" VALUE="25"/>
+          <!-- 没有助攻的 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="没有助攻的"/>
+            <attribute NAME="element" VALUE="event_assist_hero_name"/>
+            <attribute NAME="operator" VALUE="not_exist"/>
+            <!-- 我被丝血反杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方阵营" />
+              <attribute NAME="element" VALUE="event_camp" />
+              <attribute NAME="compare_element" VALUE="hero_camp" />
+              <attribute NAME="operator" VALUE="eq" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家本人死亡" />
+                <attribute NAME="element" VALUE="event_hero_name" />
+                <attribute NAME="compare_element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="eq" />
+                <!-- 越打越强的那些英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="越打越强" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="孙策" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="孙策" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="孙策难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/孙策/123" />
+                        <attribute NAME="match_uri" VALUE="d2d3a36243b036715556ccfcee7cf28e"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="孙策每次受到物理伤害和真实伤害都能叠加护甲，最多叠到10层，越打越猛，反杀能力强|孙策每过6秒，他的下一次普通攻击可以回复生命值，所以可能在丝血的时候突然回血，主公要注意一下|孙策的1技能有二段伤害，这个二段伤害是可以躲的，注意走位|孙策大招支援速度快，控制足，如果失去其视野，要多小心孙策偷袭" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="老夫子" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="老夫子" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="老夫子难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/老夫子/123" />
+                        <attribute NAME="match_uri" VALUE="ebd53a7dc76de5790bee43cb6e76b06f"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="老夫子普攻叠加训诫值，带来攻速提升和附带真实伤害，同时还能减少技能cd，你会发现这个英雄越打越凶|老夫子的二技能是有减伤效果的，所以打他的时候要注意伤害的计算|老夫子的大招是一个强控，和他对拼的时候要小心|当老夫子用普攻叠出训诫值的时候，不要和他对打，因为被动的原因，老夫子在随后的一段时间内，会提升攻速和附带真实伤害" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="程咬金" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="程咬金" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="程咬金难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/程咬金/123" />
+                        <attribute NAME="match_uri" VALUE="86c935df05ded479a7c89a10e9436d55"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="对于血量少的程咬金千万不能轻敌，因为被动技能的原因血量越少攻击越高，会越战越强|程咬金的大招是回复血量，所以残血的程咬金开启大招后血量会快速回复到健康水平，千万不要大意|对阵程咬金在残血的时候千万不要大意，平A后可以减少一技能CD，追击能力会比较强|程咬金因为被动的关系，他的血量越低攻击力就会越高，从而有种越战越强的感觉" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频程咬金难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/程咬金音频/123" />
+                        <attribute NAME="match_uri" VALUE="48bb758d14416a789d3c96613109d540"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="马可波罗" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="马可波罗" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="马可波罗难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/马可波罗/123" />
+                        <attribute NAME="match_uri" VALUE="952775219014a2db8a9e0501b6e0c8a9"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="马可波罗攻击时叠加被动会造成额外的伤害和真实伤害，你可能会察觉对抗过程中他打出的伤害越来越高|马可波罗打出被动后，造成真实伤害输出才高，要多注意被动叠满的数量|一技能是马可波罗的主要输出技能，尽量利用走位躲避他的1技能|马可波罗二技能有位移效果，比较灵活，拥有红BUFF后，就算其残血也不要深追，容易被风筝" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频马可波罗难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/马可波罗音频/123" />
+                        <attribute NAME="match_uri" VALUE="8088c5a9973687af9d502ec7b64db79c"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="庄周" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="庄周" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="庄周难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/庄周/123" />
+                        <attribute NAME="match_uri" VALUE="dbb1b8f47046d3b48206ff2708ed4b9c"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="庄周2技能是能够叠加产生额外伤害的，连续被2技能击中，受到的伤害会越来越多，这个在对拼过程中要格外注意|庄周被动有减伤和免控效果，即使在残血的情况下也是比较难击杀的|庄周的大招是减伤，庄周在开启大招之后加上装备的效果加成，是比较难以击杀的存在|庄周的1技能可以减速，配合2技能的伤害叠加效果，会使得庄周在残血的时候也有反杀的能力" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频庄周难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/庄周音频/123" />
+                        <attribute NAME="match_uri" VALUE="81534f06749876261b77eae296df7001"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="曹操" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="曹操" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="曹操难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/曹操/123" />
+                        <attribute NAME="match_uri" VALUE="f281ca4e49e0d4831e85dabd5ddc6202"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="曹操在释放技能后攻速会有增加，最多能加到百分之五十，配合吸血在残血的时候也都会有超强战力|曹操叠上被动后输出会高很多，脆皮尽量不要近身与其对拼|曹操能位移多段距离，突进较强，打他的时候尽量留点位移技能逃生或追击|曹操开启大招后，吸血效果较强，装备可以出制裁或者梦魇克制他" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 越打越肉的那些英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="越打越肉" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="廉颇" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="廉颇" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="廉颇难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/廉颇/123" />
+                        <attribute NAME="match_uri" VALUE="e6bd617cc1b00cdf8efaff0f3faddec5"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="廉颇释放技能时能够处于霸体免疫控制，还能免伤百分之20，很容易让主公判断是否能击杀时，产生偏差|廉颇控制技能较多，伤害也不低，一看就是大意了吧|廉颇释放技能的时候是免疫控制的，打团的时候不要随便把控制技能交给他|廉颇的大招是比较恶心的团控，走位一定要小心，留点位移技能逃脱" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="赵云" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="赵云" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="赵云难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/赵云/123" />
+                        <attribute NAME="match_uri" VALUE="4bbe476387489585e20c7bdfd05b0100"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="赵云的生命值越低，免伤效果越强，提升了赵云的战斗生存能力，也使得他更容易形成残血反杀|赵云的2技能回血效果较强，残血了要谨慎，不要深追|赵云的大招，释放距离较远且还有击飞效果，就算脆皮也会比较容易被残血赵云反杀|赵云1技能CD快，还有减速效果，被攻击到比较难脱身，攻击他之前尽量留点控制技能" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="弈星" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="弈星" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="弈星难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/弈星/123" />
+                        <attribute NAME="match_uri" VALUE="9bb0df801daa4f2412ef078c44930e65"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="受到致命伤害时，弈星会遁入虚无，免疫所有伤害并提升移动速度，想杀弈星可能并不是那么容易|弈星的大招会形成一个棋盘，当它成型后敌人无法离开棋盘范围，就给残血的弈星留下了逃跑的空间|弈星的1技能和2技能释放距离较远，容易风筝对手，尽量与其保持一定安全距离|弈星残血被动会有保命效果，要多注意弈星被动的冷却情况" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 回复能力强的英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="回复能力强的英雄" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="狂铁" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="狂铁" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="狂铁难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/狂铁/123" />
+                        <attribute NAME="match_uri" VALUE="beb179827726d7d8c1907f4858187941"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="狂铁一技能让他具有很强的回复和反杀能力。已损生命值比例的回复效果，让狂铁在后手攻击也毫不吃亏，当在兵线附近时，狂铁的回复能力还会更加强大|狂铁的大招会给自己形成一个护盾，所以容易使对手判断错误|狂铁的大招会加护盾和提供回血效果，使得狂铁即使是残血的情况下也有较强的反杀能力|狂铁的2技能击中敌人还可以将敌人击飞，要注意与他保持一定的距离" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="东皇太一" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="东皇太一" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="东皇太一难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/东皇太一/123" />
+                        <attribute NAME="match_uri" VALUE="3d90d487b3cebd6f5b84b59c88b53234"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="当东皇太一三球绕身的时候不要轻敌，三层黑暗能量体的东皇能对敌方造成高额输出和吸血，残血反杀很常见|东皇太一的大招可以强行压制敌人，但释放距离较短，只要保持一定距离就比较安全|东皇太一的二技能吸血能力较强，尽量不要靠近攻击|当东皇太一身边没球后，是他的弱势期，攻击他是比较安全的" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="杨戬" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="杨戬" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杨戬难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/杨戬/123" />
+                        <attribute NAME="match_uri" VALUE="a3bcef41869191df1c0c616391026126"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="杨戬血量低时二技能眩晕敌人，配合大招的回血有很强的反杀能力，不可小瞧|杨戬的大招具有很强的回血能力，因此在他有大招时不要掉以轻心|杨戬的二技能可以晕眩比他血量高的人，从而为反杀提供机会，因此要格外小心他二技能的释放|当杨戬的大招放出之后，就会进入弱势期，这时候攻击他是比较安全的" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="貂蝉" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="貂蝉" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="貂蝉难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/貂蝉/123" />
+                        <attribute NAME="match_uri" VALUE="1ffa52dc92c72393cf3b00e2ef7890d2"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="貂蝉技能叠出4层印记后的回血再配合吸血装备，很难被击杀|貂蝉释放大招之后，一技能和二技能都会有额外的冷却时间，机动性较高，最好不要在大招里和她对拼|貂蝉的印记被触发之后会减速敌人，吸血能力也较强，即使是残血的貂蝉也要小心|貂蝉印记被触发之后的减速和回血效果，使得貂蝉很难被击杀，一不小心反而可能会被反杀" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="典韦" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="典韦" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="典韦难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/典韦/123" />
+                        <attribute NAME="match_uri" VALUE="4629f50093418203d2b0ec047e94b963"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="典韦2技能命中敌人后获得的双倍攻速和百分之五十吸血加成，能在对方毫无准备的情况下完成反杀，对拼一定要留神|典韦的大招是带有真实伤害的减速，若是脆皮英雄，会很容易被典韦残血反杀|典韦的1技能可以解除自身的控制，还附带加速效果，追击是有点困难的|典韦的3技能可以减速并且造成真实伤害，配合2技能的回血，极有可能反杀对面，您要小心啊" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="芈月" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="芈月" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="芈月难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/芈月/123" />
+                        <attribute NAME="match_uri" VALUE="ebd51519da354475f3a4ed9c0ed88601"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="有大招的芈月是非常难击杀的存在，被动仆从带来的回复能力更是能让对手无可奈何|芈月的一技能是释放一道能量，再次释放就可以降临在暗影能量的位置，加上吸血，就很难击杀|有仆从的芈月不光能对敌方英雄造成伤害还能回复自身的血量，想要对付她装备最好出梦魇或者是制裁|有大招的芈月随时可以通过大招逃生，并且利用仆从回血，即使是残血，也可以利用仆从的吸血迅速将血量补回来" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="娜可露露" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="娜可露露" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="娜可露露难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/娜可露露/123" />
+                        <attribute NAME="match_uri" VALUE="fec9a47c2b50bcc9f170eee90b58e272"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="娜可露露的2技能命中能为她回复血量，尤其是在物理输出很高的时候，不要以为血少就能轻松击杀她|娜可露露是一个爆发很高的英雄，即使是残血的娜可露露，也能打出爆炸的输出|娜可露露的爆发很高，即使是残血，也可能将对方的脆皮一套带走|当娜可露露的技能命中敌人时，下一次的普通攻击会造成额外的伤害，就可以使娜可露露打出很高的伤害，反杀能力比较强" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 爆发高的英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="爆发高英雄" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="爆发高的英雄" />
+                    <attribute NAME="element" VALUE="event_kill_hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="元歌|米莱狄|弈星|铠|干将莫邪|孙悟空|亚瑟|不知火舞|兰陵王|王昭君|安琪拉|宫本武藏|典韦|高渐离|孙尚香" />
+                    <attribute NAME="set_match_to_element" VALUE="match_value" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="爆发高的英雄难度123" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/爆发高的英雄/123" />
+                        <attribute NAME="match_uri" VALUE="8d6d1eab8efe4e9186bbba7df47ab0b0"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="当你以为可以轻松击杀$(match_value)而忽略他的爆发时，这就危险了|$(match_value)的爆发高，下次不要追太深就好|$(match_value)的伤害很高，可以秒人，所以不要因为血少而掉以轻心|$(match_value)可能去反杀学院进修过，主公不能掉以轻心阿|主公大意了啊，被$(match_value)的爆发一套秒了|大意了吧，被$(match_value)的高爆发一套秒了|对面$(match_value)的爆发高，秒了也是能理解的，下次多注意点|下次小心就好，$(match_value)的爆发太高了|下次多注意$(match_value)的位置，猥琐一点就好|$(match_value)残血也有这么高的爆发，主公一定要小心呀" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 对方是敌方发育最好的 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="对方是敌方发育最好的" />
+                  <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_economic_level" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/被反杀/对方发育最好/12345" />
+                      <attribute NAME="match_uri" VALUE="6636d6a7619efb55b42a03dc0655f2df"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="$(event_kill_hero_name)可是对面发育最好的，对拼还是要慎重|主公对拼的时候要提前看一下经济，$(event_kill_hero_name)发育这么好可不好惹啊，下次叫上兄弟稳妥一些|主公还是稳一下比较好，$(event_kill_hero_name)发育好，不好杀，等自己发育一下再去叫板|现在的$(event_kill_hero_name)可不是个软柿子啊，是对面发育最好的，主公还需发育一下才有机会一战|主公不要小看$(event_kill_hero_name)啊，他在对面是发育最好的，即使状态不好也不会被轻易拿下|对付$(event_kill_hero_name)，还是叫人一起比较好，毕竟他在对面也是发育最好的" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 对方是敌方承伤最高的 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="对方是敌方承伤最高的" />
+                  <attribute NAME="element" VALUE="opponent_team_hero_$(eventheroid)_be_hurted_level" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/被反杀/对方承伤第一/12345" />
+                      <attribute NAME="match_uri" VALUE="0691deb877011fe910f242d1e694e94b"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="$(event_kill_hero_name)全局承伤百分之$(opponent_team_hero_$(eventheroid)_be_hurted_percent),不要小瞧他的坦度|$(event_kill_hero_name)全局承伤百分之$(opponent_team_hero_$(eventheroid)_be_hurted_percent)，别看他血条短，但是血量还是很足的|$(event_kill_hero_name)全局承伤百分之$(opponent_team_hero_$(eventheroid)_be_hurted_percent)，在对面排第一，小看他的话可是要吃大亏的|$(event_kill_hero_name)的坦度还是要重视的，在对面承伤占了百分之$(opponent_team_hero_$(eventheroid)_be_hurted_percent)，单挑需谨慎|主公下波还是理智一些，$(event_kill_hero_name)的承伤能力还是很强的|$(event_kill_hero_name)这坨大肉还是不要理他了，打也打不动，搞不好还被反杀，下次叫兄弟群殴还是合理些" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 对方是敌方输出最高的 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="对方是敌方输出最高的" />
+                  <attribute NAME="element" VALUE="opponent_team_high_hurt_hero" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="compare_element" VALUE="event_kill_hero_name" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-安抚/被反杀/敌方输出最高/12345" />
+                      <attribute NAME="match_uri" VALUE="2099e679b2721fba7d367682332deea0"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="要问$(event_kill_hero_name)输出有多少，敌方团队里最高。对拼务必三思。|$(event_kill_hero_name)在对面输出是最高的，惹不起惹不起，下次见面叫兄弟|$(event_kill_hero_name)在对面是位大佬啊，输出最高，看来主公是选错对手了|被对面输出最高的$(event_kill_hero_name)反杀，不算意外，主公要在发育一下，下波最好可以叫队友一起上，把仇报回来|$(event_kill_hero_name)的输出在对面是最高的，主公下次对拼前最好对比一下双方的经济和装备|$(event_kill_hero_name)在对面是输出最高的，一看就是硬茬子，主公下次叫队友一起上吧" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-安抚/击杀/我被丝血反杀/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="de20ed109bf1dc645355c2b6d6b32627"/>
+                    <attribute NAME="score" VALUE="90" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="太可惜了，就差一点|下次$(event_kill_hero_name)遇到主公就不会那么幸运了|好可惜啊，差一点就可以把$(event_kill_hero_name)锤死了|这次算$(event_kill_hero_name)命大，没有打死他|主公，摸摸头，等下再来|不要灰心，留一手，下次再教训他|这次让$(event_kill_hero_name)一手|给$(event_kill_hero_name)一点甜头，要不被主公杀的删游戏就不好了|给对面一点希望，要不该投降了|对面突然咸鱼翻身了，没关系，翻身了也是咸鱼，等下杀回来就好了|主公这波大意失人头，下波可要多加小心|给对面点经济，增加一点游戏难度，要不该不好玩了" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

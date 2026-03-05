@@ -1,0 +1,2352 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 团战结束 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="团战结束" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="24" />
+      <!--团战胜利-->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="团战胜利" />
+        <attribute NAME="element" VALUE="team_fight_our_death_hero_count" />
+        <attribute NAME="operator" VALUE="lt" />
+        <attribute NAME="compare_element" VALUE="team_fight_opponent_death_hero_count" />
+        <!-- 数据 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="时间在8分钟后" />
+          <attribute NAME="element" VALUE="game_time" />
+          <attribute NAME="operator" VALUE="gt" />
+          <attribute NAME="value" VALUE="480" />
+          <!-- 参团胜率高 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="参团胜率高" />
+            <attribute NAME="element" VALUE="hero_team_fight_win_percent" />
+            <attribute NAME="operator" VALUE="range" />
+            <attribute NAME="value" VALUE="60:99" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我参团的胜率高难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/团战胜利/我参团的胜率高/12345" />
+                <attribute NAME="match_uri" VALUE="754f711021d755f1f4370dfd8bc55020"/>
+                <attribute NAME="score" VALUE="40" />
+                <attribute NAME="interval" VALUE="999" />
+                <attribute NAME="match_str" VALUE="这局主公参与的团战中百分之$(hero_team_fight_win_percent)的都能打赢，实属团战大福星|主公就是团战吉祥物啊，参加的团战有百分之$(hero_team_fight_win_percent)都赢了|到目前为止主公参与的团战百分之$(hero_team_fight_win_percent)都赢了，只要主公在场，气势都会不一样|主公真是个超厉害的团战达人，现在的团战胜率是百分之$(hero_team_fight_win_percent)，可以说是相当出彩了|主公的团战胜率都高达百分之$(hero_team_fight_win_percent)了，多多参团，这把胜利可以轻松拿下|高达百分之$(hero_team_fight_win_percent)的团战胜率，主公到达，胜利就跟到哪，简直就是福星高照|主公现在的团战胜率都高达百分之$(hero_team_fight_win_percent)了，主公犹如战神一般亲临战场，对手很难打赢。|有主公坐镇的团战胜率高达百分之$(hero_team_fight_win_percent)，称您为团战核心也不为过|主公参团的胜率达到百分之$(hero_team_fight_win_percent)，看来有您坐镇，我方团战稳操胜券啊|主公真是我方核心，有您在的团战胜率达到了百分之$(hero_team_fight_win_percent)|主公参团胜率达到百分之$(hero_team_fight_win_percent)，堪称是团队灵魂|主公对团战的增幅真是无人能匹敌，有您参团的话我方胜率高达百分之$(hero_team_fight_win_percent)|精彩的团战胜利！主公参团的胜率已高达百分之$(hero_team_fight_win_percent)，看来本场又要带飞全场了|有主公在的团战，胜率高达百分之$(hero_team_fight_win_percent)，真的强。|主公的团战胜率高达百分之$(hero_team_fight_win_percent)，团队少了您不行啊|主公实力强就是不一样，到目前为止团战胜率高达百分之$(hero_team_fight_win_percent)，实为团战大杀器|主公的团战胜率很高，达到了百分之$(hero_team_fight_win_percent)，既然这样就应该多参团，充分发挥自己的优势|打团时的主公犹如天神下凡，在战场上无所披靡，团战胜率高达百分之$(hero_team_fight_win_percent)|主公的团战胜率竟然高达百分之$(hero_team_fight_win_percent)，队魂的称号非您莫属|主公参与的团战有百分之$(hero_team_fight_win_percent)的胜率，果然有大将之风。|截至目前，有主公参加的团战，胜率高达百分之$(hero_team_fight_win_percent)，您就是队伍的领袖。|到目前为止，在主公参与的所有团战中，胜率达到了百分之$(hero_team_fight_win_percent)，队伍的节奏由您来引领。|到目前为止，在主公参与的团战中，胜率高达百分之$(hero_team_fight_win_percent)，队伍有您坐阵，想输都难。|到目前为止，主公参团的胜率达到了百分之$(hero_team_fight_win_percent)，团战有您在，胜利有保障。|截至目前，主公的参团胜率高达百分之$(hero_team_fight_win_percent)，团战精英，非您莫属。|主公的发挥异常亮眼，有您在的团战，胜率高达百分之$(hero_team_fight_win_percent)，团战之王说的就是您|主公身上似乎有着一种魔力，您的团战胜率高达百分之$(hero_team_fight_win_percent)，中国好队友呀|高达百分之$(hero_team_fight_win_percent)的团战胜率闪耀峡谷，稳住这个节奏，带飞队友|主公的团战胜率达到了百分之$(hero_team_fight_win_percent)，说明您能在团战中玩得游刃有余|主公总能为队伍扛起团战的大旗，高达百分之$(hero_team_fight_win_percent)的胜率就是最好的证明|有主公在的团战胜率达到了百分之$(hero_team_fight_win_percent)，您真是队友的定心丸|主公的参团胜率都高达百分之$(hero_team_fight_win_percent)了，有主公在的团战就是稳，多参团，取胜不难|主公就是福星降临，有主公在的团取胜机会都比较大，胜率都有百分之$(hero_team_fight_win_percent)|主公要多参团，目前您的参团胜率都高达百分之$(hero_team_fight_win_percent)，团战有主公，胜利就离我们不远了|目前主公的参团胜率高达百分之$(hero_team_fight_win_percent)了，表现相当精彩|主公战力非凡，走到哪胜利都一直常伴着，现在主公的参团胜率高达百分之$(hero_team_fight_win_percent)了|有主公在的团战就是稳，参团胜率都高达百分之$(hero_team_fight_win_percent)了，战力这么强，敌人还怎么取胜" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="参团率高的英雄难度12345"/>
+            <attribute NAME="element" VALUE="user_diffcult_level"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="1|2|3|4|5"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/团战胜利/双边参团率高的人是谁/12345"/>
+              <attribute NAME="match_uri" VALUE="bb98e224306c9cbd8b60fb96456fe95e"/>
+              <attribute NAME="score" VALUE="40"/>
+              <attribute NAME="interval" VALUE = "300"/>
+              <attribute NAME="match_str" VALUE="截至目前，我方参团最多的人是$(team_join_fight_percent_max_hero)，简直是团队的楷模，有他在，感觉团战不会打不赢|截至目前，我方的$(team_join_fight_percent_max_hero)参团最多，真是可靠的队友，对游戏的理解很到位"/>
+              <attribute NAME="tts_speed" VALUE="1.3"/>
+            </node>
+          </node>
+        </node>
+        <!-- 记忆 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="记忆"/>
+          <!-- 记忆-团战胜利-团战中拿龙 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚刚拿了龙" />
+            <attribute NAME="element" VALUE="song_dragon_just_killed_by_us" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="主宰|黑暗暴君|暴君" />
+            <attribute NAME="set_match_to_element" VALUE="match_value"/>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/团战胜利/我方拿了龙/12345" />
+                <attribute NAME="match_uri" VALUE="fa5031c6564b5e9f9b1bb05a0004831b"/>
+                <attribute NAME="score" VALUE="40" />
+                <attribute NAME="interval" VALUE="180" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+                <attribute NAME="match_str" VALUE="这次赚大发了，团战赢了还拿了$(match_value)，相当优秀|团战打赢了，$(match_value)也拿到手，赚翻天了|世界上最幸福的事，就是打团能赢，$(match_value)也能拿，舒服|这波团打赢了，$(match_value)也收入囊中，离胜利还会远吗|赢下了团战，顺手拿下了$(match_value)，走起路来都霸气很多|一波飞起，不仅团战取胜，$(match_value)也到手，不仅优秀，而且节奏还很稳" />
+              </node>
+            </node>
+          </node>
+          <!-- 记忆-逆风赢-团战中推塔 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="刚刚推了塔" />
+            <attribute NAME="element" VALUE="song_tower_juest_destroy_by_us" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方推了塔难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/我方推了塔/12345" />
+                  <attribute NAME="match_uri" VALUE="92b63e75f68b036ec7306cbce2fe3e5c"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="太好了，团赢这波，还顺便推了塔，咱们配合得很默契啊|团战胜利，推塔拿经济，走路带风，秀的飞起，|这波团战主公表现相对亮眼，赢得了团战，还能拆塔，赚大了|主公这波团和队友配合得很好，不仅表现得好，推塔意识也很强|主公还是您强啊，团战不仅取胜了，拆塔工作也做的很好，很棒|团战既能赢，还能推掉塔，主公都做到了，离胜利不远了" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="zhiqiang音频我方推了塔难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/我方推了塔音频/12345" />
+                  <attribute NAME="match_uri" VALUE="e03072b5b20039251ea09623b31368d0"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 记忆-逆风赢-团战中经济反超 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="经济之前落后" />
+            <attribute NAME="element" VALUE="song_economic_disadv_500" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <!-- 现在经济已经领先了 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="现在经济已经领先了"/>
+              <attribute NAME="element" VALUE="team_economic"/>
+              <attribute NAME="operator" VALUE="gt"/>
+              <attribute NAME="compare_element" VALUE="opponent_team_economic"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/我方经济反超/12345" />
+                  <attribute NAME="match_uri" VALUE="6a17db1a6951e53585d4772870496471"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="不但团战赢了，刚刚经济还悄悄地反超了对面，我宣布，逆风翻盘就从这里开始|一波团战的胜利，经济成功反超，离对局胜利又更进一步了|这波团战不仅赢了，还获得了一点优势，真是士气大增|刚才的逆风团取胜了，现在经济反超，主公可以开始上演大翻盘了|主公表现可以啊，拿下了刚才这波团，现在优势在我们这边了，翻盘机会很大|逆风团战还能取得胜利，现在局势主导权转到我方手中了，主公，开始您的翻盘表演吧" />
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="yzq音频难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/我方经济反超音频/12345" />
+                  <attribute NAME="match_uri" VALUE="ca86c0b5641dda12fef7b9b5cfc8bb79"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 大型团战3V3或以上 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方参团3人以上" />
+          <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+          <attribute NAME="operator" VALUE="gte" />
+          <attribute NAME="value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方参团3人以上" />
+            <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="gte" />
+            <attribute NAME="value" VALUE="3" />
+            <!-- 经济逆风,人数也比对面少赢了 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="经济比对方少1000以上" />
+              <attribute NAME="element" VALUE="team_economic" />
+              <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="value" VALUE="1000" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="人数比对面少" />
+                <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="lt" />
+                <attribute NAME="score" VALUE="40" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家输出最高难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家输出最高" />
+                    <attribute NAME="element" VALUE="team_fight_$(heroid)_hurt_level" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="1" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/团战胜利/大型团战/人少经济差/玩家输出最高/12345" />
+                      <attribute NAME="match_uri" VALUE="fb3e51f297d8eb06e4720606f6f23ce7"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="逆风$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都赚了，翻盘有希望啊|刚刚这波主公打出爆炸输出，逆风都打赢了团战|从刚才这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的少人团中就可以看出，只要主公输出起来，团战就能赢。|一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的逆风团，多亏有了主公，打出了成吨的输出才能顺利赢下团战，保持状态，还能翻盘|刚刚的逆风团战主公表现相当棒，打出了成吨的输出，很至关重要，主公只要能站出来，翻盘几率就大|这波逆风团主公站出来就是不一样，虽然人少，但输出却是爆炸，团战才能够赢下，主公是最棒的|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，经济虽劣势，但依然阻挡不了主公打出成吨的伤害，成功拿下团战胜利，只有主公在，希望也还在|刚才$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战主公表现惊人，经济虽然比对面低，但还是能打出成吨伤害赢下团战，继续发育，胜利还是有望的" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="通用" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/团战胜利/大型团战/人少经济差/通用/12345" />
+                      <attribute NAME="match_uri" VALUE="9d980bb3fb68bb38c562919ae0f84975"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="刚刚团战不错，逆风$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都赢了|一场逆风少人$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)的团，真是打出气势，翻盘有希望啊|看看刚刚这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，我们打团给力，经济落后一点也不是不能赢|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)逆风少人团战都能拿下，实力比对面强多了，翻盘指日可待|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战我方不仅人少，经济也比对面差，但我们赢下来了，主公，我看见胜利在向您招手了|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，经济也落后一点，但打赢了，士气大增，还有机会赢|我方团战实力还是很强的，从刚才这一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的逆风团战都能看出来了，稳住，经济起来，拿下胜利的机会很大|团战打得相当精彩，在$(team_fight_our_hero_count)V$(team_fight_opponent_hero_count)还经济落后的情况下，上演了大反转取得胜利，真是气势十足，赢面很大" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 记忆-逆风赢-团战中拿龙 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="刚刚拿了龙" />
+                  <attribute NAME="element" VALUE="set_dragon_killed_by_us" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我方拿了龙难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我方拿了龙" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-鼓励/团战胜利/大型团战/人少经济差/我方拿了龙/12345" />
+                          <attribute NAME="match_uri" VALUE="898a142ec276a9552324252867fee0b8"/>
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                          <attribute NAME="match_str" VALUE="逆风$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)不但赢了还拿了$(set_dragon_killed_by_us)，这波赚大了|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，逆风又少人的情况下都赢了，还拿下$(set_dragon_killed_by_us)，翻盘有希望|刚才局势扳回一点了，那波逆风少人的团都接赢了，还顺手拿下$(set_dragon_killed_by_us)，稳住，赢的机会还很大|这波团大赚，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团，经济还劣势，但成功打赢了，相当秀，还拿下$(set_dragon_killed_by_us)，相信接下来局势会更顺了|一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，还拿下$(set_dragon_killed_by_us)，把刚才的经济差距拉小了，希望还是很大的|刚才的团战打得很激烈，逆风少人都打下来了，并拿下了$(set_dragon_killed_by_us)，继续发育，不愁赢不了" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 记忆-逆风赢-团战中推塔 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="刚刚推了塔" />
+                  <attribute NAME="element" VALUE="set_tower_destroyed_by_us" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我方推了塔难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我方推了塔" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-鼓励/团战胜利/大型团战/人少经济差/我方推了塔/12345" />
+                          <attribute NAME="match_uri" VALUE="24d65765e2b32b74ec30341041a8278a"/>
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                          <attribute NAME="match_str" VALUE="这波赚大了，既赢了团战，又推了塔，主公快一鼓作气，逆风翻盘|逆风局团战，不仅赢了，还能推塔，气势十足，翻盘有希望|局势逆风，刚刚的少人团战还能获胜，即推了塔又补了经济，翻盘希望大|刚刚的团战不仅人少，经济还劣势，但依然被我们取胜了，稳点打，胜利近在咫尺|这波局势大反转，逆风团战赢在手，还能推掉敌方塔，只要稳一点，胜利不难|这波逆风团让局势好转了很多，还能进一步推进，经济起来了那就更很好打了" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 记忆-逆风赢-团战中经济反超 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="经济之前落后" />
+                  <attribute NAME="element" VALUE="song_economic_disadv_500" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <!-- 现在经济已经领先了 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="现在经济已经领先了"/>
+                    <attribute NAME="element" VALUE="team_economic"/>
+                    <attribute NAME="operator" VALUE="gt"/>
+                    <attribute NAME="compare_element" VALUE="opponent_team_economic"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我方经济反超难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="我方经济反超" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-鼓励/团战胜利/大型团战/人少经济差/我方经济反超/12345" />
+                            <attribute NAME="match_uri" VALUE="a77f14438c7fa06ce20d17b028ace2a4"/>
+                            <attribute NAME="score" VALUE="40" />
+                            <attribute NAME="interval" VALUE="180" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                            <attribute NAME="match_str" VALUE="一个大好消息，刚刚一波逆风团战中，我方经济已经完成反超啦，主公功不可没啊|一波逆风团战取胜，经济实现大反转，接下来局势会更加顺畅|场上画面开始转变，经过一波团战后，现在是我们经济领先了，刚才逆风都赢了，稳点打，赢的几率很大|这波逆风团战一举拿下，现在经济反超了，赢更加容易了|赚翻了，刚才一波少人团战赢下来，经济就反超对面了，多打团战压制他们，把经济差距再次拉开|刚才经济处于劣势，但这波团战是我们赢了，不仅经济能反超，稳住局势相信结果也是能大翻盘" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 少人的大规模团战 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方团战少人难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方团战少人" />
+                <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="lt" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/我方团战少人/12345" />
+                  <attribute NAME="match_uri" VALUE="c9450e072d31f6d61b60ba9fd5d3da20"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="打完刚才那波，看来已经进入到以少打多都赢的时候了。|这局感觉稳了，刚刚$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都能打赢|对面根本打不过了，刚刚我们少人他们都打不赢|对面阵容打团还是比较弱，我们刚刚$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都可以打赢了|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战都赢下了，胜利还会远吗|团战虽然人少，但我们士气不输，都实力赢下团战了，还有什么是不可能的|刚才团战$(team_fight_our_hero_count)V$(team_fight_opponent_hero_count)对面都打不过我们，稳住，这局应该稳了|从刚才这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团中可以看出赢面很大，毕竟人少都能赢了|刚才的团战很精彩，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都获胜了，敌方想赢，不存在的" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 人数比对方多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人数比对方多难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="人数比对方多" />
+                <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="gt" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/人数比对方多/12345" />
+                  <attribute NAME="match_uri" VALUE="8d616fd5013084c8bed11f016be1b3c4"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="刚刚队友抱团，打团就赢了。多抓对面少人的时候团就行。|上一场团战抓了一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，这下节奏就来了|就要像刚才那样抓对面少人的时候团，人多不怕打不过|打团就要在敌方少人的时候开，刚刚$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)还是很好打的|想这种$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团，很容易赢，多来几次，拿下胜利小问题|刚才的$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)团战取胜了，多制造这种压制性团战，赢得比赛就是唾手可得的事|一个$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，优势很大，继续保持这节奏，拉开经济差距|人多打人少就是好打，刚才那波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)都能轻松取胜了，打团就得这样打，滚起雪球胜率大|人多好办事，刚才那波团就能说明了，打团趁敌人少的时候，抓住机会，节奏就能飞起|我方成功利用人数优势，打了一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，真是太完美了|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，我们人多，打起团来就是行云流水|这波我方人数优势，来了一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，对面吃了大亏|这波团战赢得漂亮，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，我方充分发挥了人数优势，实在是太给力了|这波打出一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，对面少人无计可施|这波我们$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，人多打起团来就是硬气|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，我方直接把对面摁地上摩擦，丝毫不留情面|我方成功抓住了这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的机会，抓住对面少人的破绽，完美的配合！|这波我方趁对面少人，打了一个$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，直接让对面措手不及|我方实在太会抓机会了，这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)打得很漂亮，对面直接被打懵|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，人多打人少，胜利跑不了|团战就该这么打，抓住对面少人的时机，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，一举拿下|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，人多就是能为所欲为，这波团打得对面没脾气|人多就是了不起，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，打得对面服服帖帖的|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)很好，抓住我们人多的时机，直接打哭对面|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的机会抓得好，正巧对面人数少|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)靠人数优势，打对面个措手不及，团得好|漂亮的胜仗，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，靠人数优势打团才是最正确的|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，人多力量大，赢团不在话下|依靠$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的人数优势打团，这才是团战的正确打开方式，我们这波好好给对面上了一课|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，优势很明显，人多好办事|打团就要趁对面人少，刚才这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战很成功，多抓几次，节奏很快能飞起|多多抱团，刚才$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战赢得很漂亮，多找机会以多打少，建好优势，胜利不难|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战就是好打，多抓几次，把雪球滚起来|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战教会了敌人什么叫做人多势众，多制造压制性的团战，节奏起来赢面大|团战就是应该这样打，多抓住对面人少的机会，把优势打出来|人多力量大，像这种$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战，打起来还是挺舒服的，多多配合，取胜不难|人多好办事，刚才$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战就很明显，多抓住人数优势，把节奏打出来|这波团战很给力，成功利用了人数优势，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)完美取胜|刚刚这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战很给力，利用人数优势压制对面取得胜利，节奏上抢先了一步|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)真轻松，对面的意识太差了|人多欺负人少真好玩，这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战给了对面一个下马威|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，一波以多打少，杀得对面鸦雀无声|这波开团时间非常完美，充分利用了人数优势，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)顺利抢下节奏|这波成功抓住了对面的漏洞，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)轻松拿下团战胜利，就问对面还敢不敢浪|这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战完美诠释了团结就是力量，打得对面毫无办法|我方$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，配合得非常漂亮，打出了团队的气势|和队友并肩作战的感觉真好，这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)取胜，我方士气大增|人数强势压制，刚刚这波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的团战赢得很舒服|节奏非常棒！一波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)成功压下对面的士气，稳住优势，继续打爆对面|刚刚的节奏掌控得很好，就是要多找机会以多打少。|刚刚这波我们$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，就是要欺负对面人少。|刚刚的团战我方$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，大家的意识很到位，按这趋势发展下去，这局胜利在望了。|刚刚的团战我方$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，就是要把握好对面人少的机会，抢一波节奏。|刚刚的团战我方抓住了机会，以多打少，打了敌方一个措手不及，此时节奏掌控在我们手中。|刚刚以多打少的机会不可多得，需要意识到位的召唤师才能创造出这样绝佳的机会。|刚刚的团战我方$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，不好意思，我们就是爱欺负对面人少。|刚刚的团战我方占到了人数的优势，这样多打少的团战要是能多来几个，胜利就是水到渠成的事了。|刚刚$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的机会把握得很好，保持这样的状态，胜利就在眼前。|刚刚我方凭借着$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)的人数优势，直接将对面虐哭，人数有优势，打赢不是梦。" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 人数跟对面一样 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人数和对方一样难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="人数和对方一样" />
+                <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/人数和对方一样/12345" />
+                  <attribute NAME="match_uri" VALUE="c9cc3314143fff40570a5afe655e403b"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="现在的情况是人齐的情况下打团还是我们要强一点|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)现在还是我们的赢面要大一些，把握优势多抱团|一波$(team_fight_our_hero_count)V$(team_fight_opponent_hero_count)的团战，局势很明显，继续团，把雪球滚起来|参团人数一样，但我们赢了，稳住别浪，赢的几率很大|$(team_fight_our_hero_count)V$(team_fight_opponent_hero_count)的团战是我们赢了，配合默契相当不错，多抱团，继续扩大优势|刚才的团战打得很精彩，$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)还是我方略胜一筹，可以继续团，压制对面打出优势|刚才的团人数一致，但我们赢了，阵容打团效果还是不错的，找机会多团，赢面很大" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-zhiqiang音频鼓励/团战胜利/人数和对方一样/12345" />
+                  <attribute NAME="match_uri" VALUE="36164f3577e923dbc856523ba139d9e4"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="match_str" VALUE="" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方少一千多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方少一千多难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方少一千多" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="-1500:-1000" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方少一千多/12345" />
+                  <attribute NAME="match_uri" VALUE="b9afc6258f91f69e3b4bfb55a6130660"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="经济虽然落后一千多，但是团战配合好，像刚才那样也不是打不赢。|这波追回一些经济，不过还是有点落后，继续求稳|经济只落后一千多了，再来一波刚刚那样的团战这局就能翻盘|经济落后不慌，团战还不是打赢了，稳定，不要被抓，经济起来能打过|经济落后不多，刚才团都赢了，继续发育，经济追上打团就不怕了|一点小小逆风而已，像刚才的团战都能赢了，只要再抓住一次，翻盘不是问题|略微逆风，但不慌，刚才的团战气势已经起来了，只要继续稳住发育，胜算还是很大的|就是这种节奏，团战配合起来，把握时机来多几波，获胜机率会很大" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方多一千多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方领先一千多难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方领先一千多" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="1000:1500" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方领先一千多/12345" />
+                  <attribute NAME="match_uri" VALUE="9606e2e33ca9d6885d8209a70ceb805e"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="我们现在经济领先一千多，有点小优势，就要趁优势把雪球滚起来|经济我们是领先的，团战还算比较好打，要趁优势压制对面|经济已经领先了一千多，趁现在多抱团推塔拿龙，把优势扩大。|局势略优，经济领先对面一千多，把握好优势，多抱团压制敌人，扩大优势|优势握在手，团战不用愁，继续团起来，拿下这局不难|现在发育还不错，多找机会，来多几波刚才的团战，只要不浪，赢很简单|趁现在优势大，经济领先了一千多，多制造机会，逼团，那么赢面会很大|经济比对面好，掌控好节奏，照刚才一样，多团战，打好配合，奠定好胜利的基础" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-zhiqiang音频鼓励/团战胜利/团队经济比敌方领先一千多/12345" />
+                  <attribute NAME="match_uri" VALUE="0b113ab3e32c9677dd717e04d3fe0181"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="match_str" VALUE="" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方多2千多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方领先2千多难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方领先2千多" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="1500:2500" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方领先2千多/12345" />
+                  <attribute NAME="match_uri" VALUE="5382da99a72dc0bb49c3320a3e1b3fa9"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="优势有一些了，稳住别浪把优势扩大这局就好赢|经济都领先2000了，打团打不过，不存在的|优势在手，打起团就是不费劲，胜利只是手到擒来的事|把握好优势，节奏走好，顺风多团，胜利不难|经济领先挺多的，打团分分都能赢，问题不大|现在我方经济比敌方多了两千多，只要稳点不浪，敌方机会很渺茫|这么顺的局，敌方打团胜算不大，多抱团进攻，直接压制，胜利指日可待" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方多2千5以上 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方领先2500以上难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方领先2500以上" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="2500" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方领先2500以上/12345" />
+                  <attribute NAME="match_uri" VALUE="a273849304dcbc26be0ea8db74ffe147"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="经济碾压对面，都不知道这波团战要怎么输|现在经济已经领先$(diff_economic)，稳住别浪这局还是很稳的|领先$(diff_economic)经济，像刚刚的团战对面根本就打不过了|团队经济领先$(diff_economic),不被单抓，抱团压制这局拿下妥妥的|我们的经济比对面高$(diff_economic)，这波团赢下来后，接下来不被单抓拖节奏，胜率就很大| 我们的经济领先$(diff_economic)，赢下这波很正常，之后多打团，扩大优势|我们的经济优势到了$(diff_economic)，这波团打完优势更大，就这样继续逼团，胜面很大|敌方落后$(diff_economic)经济，来跟我们打团输是肯定的，我们继续逼团，打到他们服|我们经济领先了$(diff_economic)，这波团战正常打没有输的理由，继续抱团压制他们|我方经济已经远超对面$(diff_economic)，团战上完全碾压他们|团队经济领先敌方$(diff_economic)，有钱打起团来就是轻松。|我方经济碾压对面$(diff_economic)，打起团来他们毫无反手之力|对面经济落后我方$(diff_economic)，在团战里只能被我方摁在地上摩擦|我方足足领先对面$(diff_economic)经济，打起团来如鱼得水，对面根本不够打|我方领先对面$(diff_economic)经济，双方发育一个天一个地，对面打起团来只能被我们吊着打|经济领先达$(diff_economic)，轻松吊打对面|我方的经济领先了对面$(diff_economic)，简直就是碾压局，赢下团战就是轻而易举的事情|现在我们的经济比对面高了$(diff_economic)，多逼团，速战速决|对面的经济落后了$(diff_economic)，根本就没有和我们对战的能力，我们要继续扩大优势，笑到最后|经济碾压就是爽，毫不费力就能打爆对面|不知不觉我们的经济已经领先了$(diff_economic)，找机会继续打团，别拖节奏|现在经济领先已达$(diff_economic)，可以争取将雪球滚大。|领先了对面$(diff_economic)的经济，现在的峡谷，我们说了算。|现在我方的经济比对面高了足足有$(diff_economic)，对面估计只敢撤退避战了。|谈笑之间，我方已领先对面$(diff_economic)的经济，看来主宰这场比赛不再是梦。|目前我方已领先对面$(diff_economic)的经济，经济有优势，剑指胜利不在话下。|我方领先了对面$(diff_economic)的经济，对面还不赶紧跪地求饶。|有钱就是任性，我方的经济领先对面$(diff_economic)，打得很轻松|双方的经济差距达到了$(diff_economic)，明显是个碾压局，我方拿下团战的胜利也是情理之中了|现在我们的经济高出了$(diff_economic)，打团的优势会明显，多找机会开团，尽早结束游戏|经济差了$(diff_economic)，对面根本就没有胜利的希望，继续多打团，扩大我们的优势|经济领先了对面$(diff_economic)，成功收获了团战的胜利果实|$(diff_economic)的经济差让对面踹不过气了，保持刚刚团战的节奏，向胜利进发|我方经济已经领先对面$(diff_economic)了，团战不输对面，多抱团推进，赢下这场比赛不是问题|现在我方经济足足领先对面$(diff_economic)了，继续逼团，持续扩大经济优势|这波团战很给力，现在经济已经领先对面$(diff_economic)了，优势这么大，这局稳稳的|敌方现在的经济已经落后我方$(diff_economic)了，打团我们优势大，继续压制他们|现在不仅取得团战胜利，经济也遥遥领先对面$(diff_economic)了，多逼团拆塔，他们想翻身都难|我方优势很大，经济已经领先$(diff_economic)了，这场团战胜利也是在所难免的，继续抱团逼进" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方少两千多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方少两千多难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方少两千多" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="range" />
+                <attribute NAME="value" VALUE="-2500:-1500" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方少两千多/12345" />
+                  <attribute NAME="match_uri" VALUE="fcfa655b19425b0599aad76c839a0e5c"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="经济落后两千还能打个翻身仗，六六六|这局能翻盘。上一波团经济落后两千，节奏好一样能赢|就要这样的节奏，经济是落后了一些，打团稳住还是能翻的|这波团我们少两千多经济，但是打赢了，对面一定慌了，我们稳住，翻盘时机就要到了|我们少两千多经济打赢了，接下来找机会以多打少，翻盘有望|这波我们落后两千多经济打团赢了下来，气势要盖过对面，接下来稳步发育，之后的团战我们胜率会更大|团战比的是合作，就算对面领先我们两千多经济，这波照样输了，只要我们继续发育，不给对面抓单的机会，我们的胜算会越来越大|经济少两千多，团战照样能赢，下一步安稳发育，不要被抓，我们获胜的机会很大" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-zhiqiang音频鼓励/团战胜利/团队经济比敌方少两千多/12345" />
+                  <attribute NAME="match_uri" VALUE="bc7c97b19d100e1a222a0a131f6f4da4"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="match_str" VALUE="" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 团队经济比敌方少两千5以上 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团队经济比敌方少2500以上难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团队经济比敌方少2500以上" />
+                <attribute NAME="element" VALUE="team_economic" />
+                <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+                <attribute NAME="operator" VALUE="lt" />
+                <attribute NAME="value" VALUE="2500" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/团战胜利/团队经济比敌方少2500以上/12345" />
+                  <attribute NAME="match_uri" VALUE="5c07ef46cb075f72b3c2d02095d8cef9"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="本来经济都落后$(diff_economic),刚刚那波是对面冲动了，他们冲动我们就有机会|经济落后有点多，但是也不是没有机会，刚刚那波团就打得不错|这波团太精彩了，有$(diff_economic)的经济劣势还是赢了，好好发育一下，我们机会还是有的|这波团很涨气势，我们落后$(diff_economic)经济，接下来只要抓到敌方输出的失误，我们团战赢面很大|就按照这波团打就好了，我们落后$(diff_economic)经济也没关系，翻盘局牢牢抓在手中|这波团战我们落后$(diff_economic)打赢，下波团战按这次的复制粘贴一下，分分钟教对面做人|这波团我们落后$(diff_economic)经济也打赢了，相信自己，没什么不可能的，再来几次就翻盘了" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 看玩家用的技能 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="看玩家用的技能" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我带的治疗" />
+                <attribute NAME="element" VALUE="hero_summoner_id" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="80102" />
+                <!-- 我用了晕眩 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我用了治疗" />
+                  <attribute NAME="element" VALUE="hero_summoner_cd" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="value" VALUE="105" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="用了治疗难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="用了治疗" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战打赢/用了治疗/12345" />
+                        <attribute NAME="match_uri" VALUE="ab400d84b8593ba2b70a14bc3e878f26"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="match_str" VALUE="主公这一口治疗，恰到好处|主公这个治疗真是妙手回春|主公这把带的治疗还真是有先见之明，拯救了这波团战|主公这一手治疗，让对面目瞪口呆|这个治疗用的时机真是妙极了|主公这波的治疗价值千金" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我的团战ka -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我的团战有2个或以上助攻" />
+                  <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                  <attribute NAME="operator" VALUE="gte" />
+                  <attribute NAME="value" VALUE="2" />
+                  <!-- 牛魔 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="牛魔" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="牛魔" />
+                    <!-- 大招进入cd -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="大招进入cd" />
+                      <attribute NAME="element" VALUE="hero_da_zhao_cd" />
+                      <attribute NAME="operator" VALUE="gt" />
+                      <attribute NAME="value" VALUE="20" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="两个以上助攻难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="两个以上助攻" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-鼓励/团战胜利/我是牛魔/放过大招/两个以上助攻/12345" />
+                            <attribute NAME="match_uri" VALUE="69d545762e281f3c8cc238cd8de9524e"/>
+                            <attribute NAME="score" VALUE="40" />
+                            <attribute NAME="interval" VALUE="180" />
+                            <attribute NAME="match_str" VALUE="主公这个牛魔大招拍出了一场精彩团战|主公这波团战使用的大招非常精彩，控制多人，导致对手溃败|主公这波牛魔大招直接击飞多人，接连控制，团战摧枯拉朽般取得胜利|这波主公获得多个助攻，一个大招控起敌方多人，简直是霸者的存在|主公在这波团战中展示出了牛魔大招的精髓，击飞多人，获得不少的助攻，不愧魔王之称|一个大招，山崩地裂，主公这波团战的大招放的时机和位置都恰到好处" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="zhiqiang音频两个以上助攻难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="两个以上助攻" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-鼓励/团战胜利/我是牛魔/放过大招/两个以上助攻音频/12345" />
+                            <attribute NAME="match_uri" VALUE="2bd81e8048ff9968a900daa8808999c3"/>
+                            <attribute NAME="score" VALUE="91" />
+                            <attribute NAME="interval" VALUE="9999" />
+                            <attribute NAME="match_str" VALUE="" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 吕布 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="吕布" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="吕布" />
+                    <!-- 大招进入cd -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="大招进入cd" />
+                      <attribute NAME="element" VALUE="hero_da_zhao_cd" />
+                      <attribute NAME="operator" VALUE="gt" />
+                      <attribute NAME="value" VALUE="40" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="两个以上助攻难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="两个以上助攻" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-鼓励/团战胜利/我是吕布/放过大招/两个以上助攻/12345" />
+                            <attribute NAME="match_uri" VALUE="eb1ee5b344624522f046644d72c54e1f"/>
+                            <attribute NAME="score" VALUE="40" />
+                            <attribute NAME="interval" VALUE="180" />
+                            <attribute NAME="match_str" VALUE="这波团战全靠一个大招跳蒙了对面所有人|主公这波大招跳下来，对面都傻眼了，全都倒在方天画戟之下，这波团战得用惊艳形容了|这波团战主公大招的释放正如其名，魔神降世，助团战取得胜利|主公的吕布才是真战神，大招一出，战神从天而降，拿下团战|主公这波团战跳出的大招价值千金，瞬间扭转局面|主公这波团战的大招跳出了战神的感觉，直接主导战场" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 扁鹊 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="扁鹊" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="扁鹊" />
+                    <!-- 大招进入cd -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="大招进入cd" />
+                      <attribute NAME="element" VALUE="hero_da_zhao_cd" />
+                      <attribute NAME="operator" VALUE="gt" />
+                      <attribute NAME="value" VALUE="40" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="两个以上助攻难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="两个以上助攻" />
+                          <node TEXT="cond">
+                            <attribute NAME="name" VALUE="-鼓励/团战胜利/我是扁鹊/放过大招/两个以上助攻/12345" />
+                            <attribute NAME="match_uri" VALUE="bee7238d057bca86bc0ec2cf45d73a6f"/>
+                            <attribute NAME="score" VALUE="40" />
+                            <attribute NAME="interval" VALUE="180" />
+                            <attribute NAME="match_str" VALUE="主公这大招真猛，直接让对面痛不欲生|主公大招一放，对面直接溃不成军，美滋滋|主公操作的扁鹊堪比药王，大招一出，任华佗在世也难救对面的人|主公这波团战，大招一出，敌方接连倒下，击杀敌人毫不手软|主公这波团战的大招毒得对面生活不能自理，队友一冲而上，拿下团战胜利|刚刚这波团战，主公不仅能给对手造成伤害，还能给队友回血，大招一出，给队友注入了一剂强心剂，团战摧枯拉朽" />
+                            <attribute NAME="tts_speed" VALUE="1.3" />
+                          </node>
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 玩家死亡了 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家死亡了" />
+              <attribute NAME="element" VALUE="team_fight_hero_is_alive" />
+              <attribute NAME="operator" VALUE="neq" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我带的闪现" />
+                <attribute NAME="element" VALUE="hero_summoner_id" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="80115" />
+                <!-- 我用了闪现-->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没用闪现" />
+                  <attribute NAME="element" VALUE="hero_summoner_cd" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我死了闪现没用难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我死了闪现没用" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了闪现没用/12345" />
+                        <attribute NAME="match_uri" VALUE="c01e21a8cbd8d59473478f2e9e40434c"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="match_str" VALUE="这波闪现都没用出来，有点亏|没关系，这波团战赢了，还省下闪现，留待下一波团战秀翻对手|主公这波闪现没用，影响不大，团战还是胜利了，下波团战这个闪现可能有大用|团战赢了什么都好说，主公这波省了个闪现，下波的发挥空间还很大|主公这波省下闪现，阵亡没关系，团战赢了最要紧|这波主公没交闪现，团战中阵亡，但是最终还是赢下了这波团战，那留下这个闪现在下波团战就很值了" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频我死了闪现没用难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我死了闪现没用" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了闪现没用音频/12345" />
+                        <attribute NAME="match_uri" VALUE="af6ca746aaf44c909e690146a89b85ac"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 我没用大招-->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没用大招" />
+                  <attribute NAME="element" VALUE="hero_has_da_zhao" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <!-- 我是可以大招逃生的英雄 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是可以大招逃生的英雄" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="司马懿|芈月|吕布|元歌|杨玉环|公孙离|鬼谷子|太乙真人|蔡文姬|刘邦|程咬金|夏侯惇|武则天|庄周" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我死了大招没用难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我死了大招没用" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了大招没用/12345" />
+                          <attribute NAME="match_uri" VALUE="73bf072c96c2d416c23f3eec6fb83fc4"/>
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="match_str" VALUE="大招若能开出来，这场团应该有一线生机。|主公这波没用大招仍然获得了团战胜利，下一波主公用出大招可能就要让对面迷失自我了|这波主公没来得及放出大招就牺牲了，但是没关系，这波赢下来了，下波应该更好打|这波赢了团战，但主公倒下了，下波要注意自己的血量，把大招放出来，可能就不会倒下了|主公这波团战用出大招就更完美了，但是问题也不大，赢了团战就好|主公这波让了对面一个大招都打赢了，下波用出来大招那就更轻松了" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我是阿珂 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是阿珂" />
+                <attribute NAME="element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="阿轲" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是阿珂我死了难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是阿珂我死了" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/团战胜利/我是阿珂我死了/12345" />
+                      <attribute NAME="match_uri" VALUE="5c64f0027c779725d9c78afbb37123c1"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="interval" VALUE="999999" />
+                      <attribute NAME="match_str" VALUE="阿轲属于收割型的英雄，进场如果没有办法做到在短时间里面刷新大招，那么进场的意义将会大大降低。|阿轲属于收割型刺客，在团战时，后手进场收割才是精髓|打团时，主公一定不要先手，观察时机，收割残血才是正确做法|主公虽然能秒掉脆皮，但自己也是个脆皮，打团时最好等对方的关键控制交出后再上，不然容易被集火|主公将对面的注意力都吸引到自己身上，虽然倒下了，但是也帮助了队伍拿下了这波团战的胜利|阿轲要在对方残血的时候进场，通过不断刷新技能实现收割，主公下次记得要掌控好入场的时机" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我经济不高" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+                  <attribute NAME="operator" VALUE="gte" />
+                  <attribute NAME="value" VALUE="3" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我经济不高难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我经济不高" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我死亡/我经济不高/12345" />
+                        <attribute NAME="match_uri" VALUE="b68ae5b85bb55cc421945c96cb1af348"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="999999" />
+                        <attribute NAME="match_str" VALUE="阿轲打团请记住，没有经济，绝不先手|主公现在的经济不高，伤害还不是很足，下次团要等待对方有残血时再进场|主公的经济不高，没法秒掉敌人，所以最后入场收割残血才是最佳选择|这波团赢，但主公的刺客经济不高，打不出高伤害，在下波团前要快速补充发育才能展现刺客的风采|主公身为刺客，这时候经济不高就很尴尬了，既秒不了人又很脆，团战很难发挥出作用就倒下了，下波团之前要尽快发育起来|主公这波团战没打出效果就倒下了，原因就是经济太差， 小布建议主公多刷刷野，清清兵，提高经济再来秀" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我是嬴政 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是嬴政" />
+                <attribute NAME="element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="嬴政" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是嬴政难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是嬴政" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战胜利/我死亡/我是嬴政/12345" />
+                        <attribute NAME="match_uri" VALUE="46c036ba3ca9aa5417271cd4ce237a6d"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="嬴政打团要躲在后排，疯狂开大输出，切记，要猥琐|嬴政打团时，要找个安全位置再使用大招扫射|主公下次打团尽量躲在最后面，使用大招攻击敌人|主公使用大招攻击远处敌人时时，也要注意身后是否有敌人|嬴政的技能释放距离相对其他英雄要大很多，主公要妥善利用这个特点，在团战中保护自己。|玩嬴政一点很重要的就是手长，主公要在团战中找到合适的输出位置再进行输出" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 我是李元芳 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了/我是李元芳" />
+                <attribute NAME="element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="李元芳" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是李元芳难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是李元芳" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战胜利/我死亡/我是李元芳/12345" />
+                        <attribute NAME="match_uri" VALUE="c43430a5ada97f18b19062335af18dde"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="李元芳打团注意留2技能，打团被切可以使用二技能躲避敌人部分技能控制和伤害|主公这波虽然阵亡，但是团战胜利了，这里主公的贡献也不小|主公下波团战要注意二技能的释放时机，来躲过致命威胁|主公下波可以用大招来分割战场，二技能躲避刺客攻击，这样生存率会高很多|李元芳的二技能是这个峡谷中为数不多的无敌技能，主公要把握好二技能的使用时机，这样才能在团战中打出更多的伤害|主公的二技能要留着躲避刺客的切入，不要使用二技能冒然追进，那样很容易被反打" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 玩家先死 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家最先死亡" />
+                <attribute NAME="element" VALUE="team_fight_hero_death_sequence" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="1" />
+                <attribute NAME="score" VALUE="40" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家发育好" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+                  <attribute NAME="operator" VALUE="lte" />
+                  <attribute NAME="value" VALUE="2" />
+                  <attribute NAME="score" VALUE="40" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是射手法师难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是射手法师" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我先死/我发育好/我是射手法师/12345" />
+                        <attribute NAME="match_uri" VALUE="312fb04f499f61ef4e7a642000571a79"/>
+                        <attribute NAME="include" VALUE="射手|法师" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="match_str" VALUE="作为发育好的C位，要躲在后面保障自己的生存|输出总是会被针对的，不要因为发育好就一直冲前面|打团缩到后面，像刚刚那样一上来就先倒下了，团队就没输出了|打团往后站，发育再好也是脆皮，要学会找输出环境|虽然这波团战赢了，但是主公身为输出位，还是要留意自己的站位，输出位先倒下的话，团战风险很大|主公身为输出，要注意自己的走位，如果先倒下会对我方团战不利，但还好这波赢了|主公要记得自己是团队输出位，您是对面的主要目标，要时刻警惕，这波团战先阵亡了，但还好影响不大，最后还是团赢了|主公身为输出千万不能冒进走位，不然容易被对手抓到机会先秒掉|主公身为输出，最好跟在保护性强的辅助身边，不然先倒下会对团战很不利" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是刺客难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是刺客" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我先死/我发育好/我是刺客/12345" />
+                        <attribute NAME="match_uri" VALUE="b06eae707ea9e3aefa40abde255c0252"/>
+                        <attribute NAME="include" VALUE="刺客" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="match_str" VALUE="刺客发育再好也不要冲在前面|刺客精髓在于后手收割，发育再好也要记得找好时机|刺客发育好了再收割会更厉害，不一定打团就要冲前面|调整下心态，发育好了也不能太冲动，不然还没等到收割自己就被集火了|若刺客先倒下，敌方的后排会少了很多的压力，主公身为刺客，尽量不要在团战初期进场|主公这局的刺客发育虽好，但是在团战时也不能做先手，不然容易被集火|主公这局的刺客发育很好，但是不要着急进场，最后再进行收割才是一个刺客的职责|一个发育好的刺客对敌方的后排威胁很大，主公一定要注意入场时机，不要过早入场被集火|主公这局的刺客很好，给敌方后排造成了很大的压力，只要注意入场时机，不被集火，这局团战很好打" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是坦克辅助难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是坦克辅助" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我先死/我发育好/我是坦克辅助/12345" />
+                        <attribute NAME="match_uri" VALUE="a5bc0189580a3dddf2932498317e5744"/>
+                        <attribute NAME="include" VALUE="坦克|辅助" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="match_str" VALUE="刚刚团战实力承伤，如果能承受一波伤害后活下来会更好|注意自身和队友的距离，不要过于脱节|打团吸收完伤害就要往后撤，扛伤不代表要扛到没血|主公作为一个坦克辅助，团战中吸收伤害当然很好，如果能在极限的时候撤退出来就更完美了|这波团赢，跟主公吸收大量伤害分不开关系，下波主公要是能在极限血量退出战场就秀翻了|这波团战主公做的很好，身为坦克辅助，牺牲小我，成全团战|这波团战，主公的坦克发挥巨大作用，虽然倒下了，但是帮助队伍取得了团战胜利|主公虽然倒下了，但为团队作出了巨大贡献，吸收了成吨的伤害，换来了团战的胜利" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是战士难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是战士" />
+                      <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/我先死/我发育好/我是战士/12345" />
+                        <attribute NAME="match_uri" VALUE="01c0ebf542f425a18d1cf2661af06a2f"/>
+                        <attribute NAME="include" VALUE="战士" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="match_str" VALUE="团队中，主公现在发育最好，如果您第一个冲上去打团队友会跟不上，你先倒下了团战就没法打了，所以还是要求稳|保持心态，现在就主公发育好，对对面威胁大，打团不能先被集火|主公玩的战士发育这么好，先倒下很吃亏的，下波最好由辅助先手，主公不要承受对面第一轮的伤害|团战胜利，但是主公却率先倒下，下波团战主公要选好入场时机，避免被集火|主公作为发育良好的战士，先进场容易像刚刚那样被集火，虽然这波赢了，但下波最好选择一个最佳入场时机|主公发育这么好，是可以秀的，但是过早入场还是会被集火制裁的，下波先稳一下再进战场|发育这么好的战士，团战率先倒下会有些吃亏，虽然最后还是团赢了，但是下波要注意入场时机，不然可能翻车" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家输出最高难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家输出最高" />
+                  <attribute NAME="element" VALUE="team_fight_$(heroid)_hurt_level" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了/玩家输出最高/12345" />
+                    <attribute NAME="match_uri" VALUE="4d4e09fa7042882c7d7c4eecdaea6ded"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="刚刚团战里的伤害都打足了，最后被切到实在是没办法|队伍输出也就指望你了，生存下来才有输出|刚才团战虽然被换了，但是团战中依旧打出了很高的伤害，这波还是可以的。|您刚才在倒下前还是打出了伤害，队友配合也不错，真是一场精彩的团战|在刚刚的团战里面，您的输出还是很高的，如果最后没倒下那就更完美了|主公这波团打出了足够的输出，虽然倒下了，也没有什么遗憾|这波团战，主公的输出最高，虽然最后倒下了，但您的价值已经体现出来了|主公在这波团里打出了最高的输出，虽然最后倒下了，但您已让对面承受了高额的伤害|主公倒下前把输出打到了极致，帮助队伍获得了团战胜利，还是值得赞叹的|主公在倒下前将输出最大化，能拿下这波团战，主公功不可没" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频鼓励/团战胜利/我死了/玩家输出最高/12345" />
+                    <attribute NAME="match_uri" VALUE="fbe8430f1e479aa8128433212bc7233d"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是c位" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="include" VALUE="射手|法师" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是c位玩家发育差难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是c位玩家发育差" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+                    <attribute NAME="operator" VALUE="gt" />
+                    <attribute NAME="value" VALUE="3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了/我是c位玩家发育差/12345" />
+                      <attribute NAME="match_uri" VALUE="8e0b9b4f1ec9d9200a316c14ea27f562"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="赶紧补发育，$(team_hero_$(heroid)_role)经济差太多在团战里面发挥的作用实在有限|快补上发育，$(team_hero_$(heroid)_role)经济太差了，打团没什么用|主公的发育现在打团很难发挥，还好队友给力拿下团战，主公最好在下次团战之前好好发育一波|主公身为C位，发育有点差，这波团先倒下了，还好有队友撑起了一片天，主公在下波团战前尽快发育才为上策|主公的C位发育不好，需要发育，不然伤害不足|主公目前的发育较差，打团缺乏输出，快补发育吧|主公是C位，是对面主攻的对象，导致发育较差，尽快补上发育才能尽情发挥" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家输出低难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家输出低" />
+                    <attribute NAME="element" VALUE="team_fight_$(heroid)_hurt_level" />
+                    <attribute NAME="operator" VALUE="gt" />
+                    <attribute NAME="value" VALUE="3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/团战胜利/我死了/玩家输出低/12345" />
+                      <attribute NAME="match_uri" VALUE="691d08d46e8dff276ec93d2dc449fbb5"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="刚刚打团输出有些乏力，还是要注意生存持续输出才能打足伤害|打团别先进场，像刚刚那样没打出伤害又倒下的情况，队友要是稍微不给力是会输的|吸取刚刚的教训，打团就在边边上输出，先活下来再慢慢打伤害|这波团虽然胜利，但主公下波要注意站位，只有生存下来才有输出机会|主公要记住，活着才能输出，千万不要站在队伍前方|这波团主公先倒下，没能打出输出，下次要注意自己的输出位置|主公这波没发挥出自己的战力，输出很少，下次注意和队伍的距离，将伤害补回来|主公这波的团战存在感有些低，输出有点少，但是团战还是赢了，下波要注意走位，将伤害打出来，为自己正名" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 玩家换掉 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家杀掉1个人" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家团战没有助攻" />
+                  <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <attribute NAME="score" VALUE="40" />
+                  <!-- 换掉对方c位 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家杀掉对方的c位难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="玩家杀掉对方的c位" />
+                      <attribute NAME="element" VALUE="team_fight_hero_kill_role" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="射手|法师" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-杀一人没助攻/玩家杀掉对方的c位/12345" />
+                        <attribute NAME="match_uri" VALUE="a8170daf24aa2f56d942a9a9f69e8511"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="set_match_to_element" VALUE="match_value" />
+                        <attribute NAME="match_str" VALUE="换掉了对方C位$(match_value)，非常精准|换掉对面的C位$(match_value)很关键，好样的|主公这波优先击败对方的关键c位$(match_value)，很关键|就是要这么打，先进攻对方的c位$(match_value)|这波不错，抓住敌方c位$(match_value)不放，就是要先进攻他|漂亮，团战先进攻c位$(match_value)，对面关键输出不足，团战必败|这波主公意识很清晰，团战必须要先进攻对方c位$(match_value)" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 刺客换坦克辅助 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是刺客" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="include" VALUE="刺客" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杀掉对方的辅助或坦克难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="杀掉对方的辅助或坦克" />
+                        <attribute NAME="element" VALUE="team_fight_hero_kill_role" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="坦克|辅助" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-杀掉对方的辅助或坦克/12345" />
+                          <attribute NAME="match_uri" VALUE="9444804ddda0211b7a084401c3cbae67"/>
+                          <attribute NAME="set_match_to_element" VALUE="match_value" />
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="match_str" VALUE="用刺客换坦克或辅助是很不理智的。|注意后手切入，别拿命换对面$(match_value)这种没威胁的英雄。|多打脆皮，别总盯着$(match_value)打|刺客与$(match_value)换命不太值，下波优先找敌方输出的位置|主公这波出手对象选错了，下波先进攻敌方输出位会更好|主公下波优先进攻输出，结局可能更美好。|刺客的首要任务还是敌方的输出，与$(match_value)互换就显得有些不值了|主公身为刺客，目标最好还是放在对方的输出身上，这波换了$(match_value)总感觉有些小亏" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 换掉对方刺客，我不是C位 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家杀掉对方的刺客" />
+                    <attribute NAME="element" VALUE="team_fight_hero_kill_role" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="刺客" />
+                    <attribute NAME="score" VALUE="40" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我不是c位难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="我不是c位" />
+                        <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                        <attribute NAME="operator" VALUE="not_include" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-我不是c位/12345" />
+                          <attribute NAME="match_uri" VALUE="83ddd2becda8dcdac2e3e2c06b4f9487"/>
+                          <attribute NAME="include" VALUE="射手|法师" />
+                          <attribute NAME="match_str" VALUE="好意识！击败了对方刺客，为我方输出缓解压力|敌方刺客威胁大时，多注意其位置，为我方输出提供输出空间是最合理的选择。|这波主公的选择很优秀，击败了敌方刺客，我方的输出可以大胆进行输出了|主公这波先击败敌方的刺客很关键，我方的输出不用再分心防对面刺客了|主公这波先找到对面刺客位置并将其击败，很赚！|主公这波立功，敌方刺客被击败，我方输出压力少了很多|主公这波先击败了敌方刺客很优秀啊，就要这样打！" />
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 玩家有杀有助攻赚了 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家团战有击杀" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家团战有助攻难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家团战有助攻" />
+                    <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="1" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-有击杀赚了/玩家团战有助攻/12345" />
+                      <attribute NAME="match_uri" VALUE="dc38822e699018af75745dbd6c57d089"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="一换$(team_fight_hero_kill_count)，$(team_fight_hero_asssit_count)个助攻，稳赚不亏|主公一人击败$(team_fight_hero_kill_count)人，还获得$(team_fight_hero_asssit_count)个助攻，这波很赚！|主公的牺牲很值，一换$(team_fight_hero_kill_count)，还有$(team_fight_hero_asssit_count)个助攻，团战就这样打，这局稳稳拿下|主公冲进敌群，击败$(team_fight_hero_kill_count)人并获得$(team_fight_hero_asssit_count)个助攻，对面这波很伤！|主公这波击败$(team_fight_hero_kill_count)人，还获得$(team_fight_hero_asssit_count)个助攻，是这波团的关键先生|主公击败了$(team_fight_hero_kill_count)个人，还有$(team_fight_hero_asssit_count)个助攻，成就了这波团战的胜利" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家团战没有击杀" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家团战没有助攻难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家团战没有助攻" />
+                    <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="0" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家团战没有助攻/12345" />
+                      <attribute NAME="match_uri" VALUE="af456959d91be14cab5f16d278270147"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="这就比较尴尬了，团战发现情况不对及时撤退，不要一个个上|主公如果发现队友大势已去就果断撤退吧，不要做无谓的牺牲|主公切入时，最好观察队友的位置，要在队友能跟上输出时在上|这波团主公牺牲但没什么收获，下波要注意和队友的配合，不然就被对方抓住机会了！|我方没了输出就不要再上了，这样没有意义，倒不如撤退防守|进攻之前要看好队友位置，少人千万不要上，这样上去只会白白送走优势！" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是钟馗难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是钟馗" />
+                  <attribute NAME="element" VALUE="hero_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="钟馗" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-我是钟馗/12345" />
+                    <attribute NAME="match_uri" VALUE="4cd0ab2eb9fe5efca0ce345df1ab4504"/>
+                    <attribute NAME="match_str" VALUE="打团如果已经施放完全套技能，应该立马回撤，等待一二技能冷却后再度加入团战|钟馗的核心技能是二技能，钩中敌人后配合队友将其击败，没中的话还是暂且靠后一些较好|钟馗的二技能能否用好，是玩钟馗的精髓，没有钩中的话就暂时后退等技能CD|钟馗的大招释放后可以闪现调整位置，去找敌方的c位，进行控制和输出|钟馗的大招会被控制技能打断，所以要等敌方的控制技能交完在释放|钟馗的被动在阵亡几秒后对较大范围内存在的敌人造成伤害，所以逃不掉时，阵亡地点尽量选择在战场中心" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="关羽难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="关羽" />
+                  <attribute NAME="element" VALUE="hero_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="关羽" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-关羽/12345" />
+                    <attribute NAME="match_uri" VALUE="16bfe9292ed0d01a2e1e7f7ebadc5a07"/>
+                    <attribute NAME="match_str" VALUE="当你大招推到多人时，为了防止冲锋状态被阻断，你可以直接使用净化，然后行进一小段距离变成冲锋状态后将敌人顶回来。|关羽在使用大招的时候，不一定要正面推，关羽左右一个身位上的目标都会被大招推回来。|关羽打团时尽量绕到敌人后方，将敌方后排推到队友攻击范围内进行集火|关羽的生命值越高，一技能的劈砍伤害越高，所以使用关羽尽可能出肉，提高生命值|关羽不一定要在冲锋状态使用大招，可以先使用冲锋状态下的二技能跳到敌人身后开大招，使用普攻将敌人多次击退，踢到我方阵营内|关羽二技能可以解除控制并加快移速，逃跑时不要忘记使用|关羽在冲锋状态下的一技能可以攻击一定距离外的敌人，不一定要近身使用" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="狄仁杰难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="狄仁杰" />
+                  <attribute NAME="element" VALUE="hero_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="狄仁杰" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-狄仁杰/12345" />
+                    <attribute NAME="match_uri" VALUE="2ffd4668073ab5702f982fcf65aa0190"/>
+                    <attribute NAME="match_str" VALUE="在追击敌人时，尽量避免使用一技能，因为一技能带来的后退以及技能后摇的停顿会耽误追击|狄仁杰的二技能可以解除控制并加速，主公要注意使用时机，保自己性命|狄仁杰的大招不容易命中贴身的敌人，所以最好先用一技能后退一小段距离，在使用大招|狄仁杰的普攻和技能都有穿透效果，打前排就可以了，不要为了攻击敌方后排让对方抓到走位失误|当周围没有其他敌人时可以使用二技能进行追击状态不佳的敌人|狄仁杰的大招可以减少双抗，尽早对敌方前排使用，减少其双抗更容易击败对手！" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 玩家没有死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家没有死" />
+              <attribute NAME="element" VALUE="team_fight_hero_is_alive" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <!-- 击杀掉1人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家杀掉1个人" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家杀掉对方的c位难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家杀掉对方的c位" />
+                    <attribute NAME="element" VALUE="team_fight_hero_kill_role" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="射手|法师" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-杀一人没死/玩家杀掉对方的c位/12345" />
+                      <attribute NAME="match_uri" VALUE="222be52153dee039483a1299a38fa885"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="主公真有先见之明，先击败了对面输出，团战就十拿九稳了|针对好对面的输出就对了|就是要这样先击败对面C位！|这就对了，找准对面输出英雄的位置发起进攻就行了！|主公这波万军丛中击败了对面的c位还全身而退，小布佩服|主公这波团战抓住敌方c位，将其击败后从容撤退，尽显大将风采|主公这波击败敌方c位，来去自如，简直太秀！|主公这波击败敌方关键C位后还能安全撤退，小布脸上一个大写的服送给主公|主公这波伤害计算恰到好处，并能安全撤离，带领我方团战走向胜利，给主公打一百分不过分" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-zhiqiang音频杀一人没死/玩家杀掉对方的c位/12345" />
+                      <attribute NAME="match_uri" VALUE="9707d914c1c8e8587664d19c4810ca41"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="match_str" VALUE="" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家杀掉对方的刺客难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家杀掉对方的刺客" />
+                    <attribute NAME="element" VALUE="team_fight_hero_kill_role" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="刺客" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家杀掉对方的刺客/12345" />
+                      <attribute NAME="match_uri" VALUE="2a8ddcfdb8a86625f49c00bb14833b98"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="优先击败突进的刺客，输出的环境会好得多|刺客向来都是最有威胁的存在，还好主公有先见之明先击败了敌方刺客|主公这波直接带走敌方刺客，吹响了团战胜利的第一声号角|主公优先击败敌方刺客是这波团胜利的重中之重|主公出马，一个顶俩，带走敌方刺客后全身而退，这波团的胜利自然属于我们|主公这波解决了敌方刺客，瞬间解放了我们后排的压力，这波团战的MVP当属主公|这波团战主公先击败敌方刺客而后安全撤离，为我们后排解决掉了后顾之忧，是我方真正的大腿没跑了" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-zhiqiang音频玩家杀掉对方的刺客/12345" />
+                      <attribute NAME="match_uri" VALUE="b157d3bc9db31d055bbf576a2d14110f"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="match_str" VALUE="" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 有击杀有助攻 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家团战有击杀" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家团战有助攻难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="玩家团战有助攻" />
+                    <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="1" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-有击杀有助攻/玩家团战有助攻/12345" />
+                      <attribute NAME="match_uri" VALUE="47883a12a8323fc7f9f89d70f0da56f0"/>
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="match_str" VALUE="六六六，一场团战$(team_fight_hero_kill_count)个击杀，$(team_fight_hero_asssit_count)个助攻，还能全身而退。|主公这波细节处理很秀，一波团战拿到$(team_fight_hero_kill_count)个击杀，$(team_fight_hero_asssit_count)个助攻，最重要的是安全撤退，对面要气炸了|主公这波团战的伤害计算很准确，进人群轻取$(team_fight_hero_kill_count)人和$(team_fight_hero_asssit_count)个助攻，最后安然离去，两个字，潇洒|这波团战，对面看着主公拿下$(team_fight_hero_kill_count)个击杀和$(team_fight_hero_asssit_count)个助攻，却不能将主公留下，被秀一脸，想必对手也是一脸无奈|主公这波团战击败$(team_fight_hero_kill_count)人还拿到$(team_fight_hero_asssit_count)个助攻，最后挥一挥衣袖，潇洒离去，最爽快的事莫过如此|主公这波杀入敌群，拿下$(team_fight_hero_kill_count)个击杀和$(team_fight_hero_asssit_count)个助攻，全身而退，天秀操作让小布忍不住回去之后多回放几遍" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 没有击杀没有助攻 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家团战没有击杀" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家团战没有助攻" />
+                  <attribute NAME="element" VALUE="team_fight_hero_asssit_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <attribute NAME="score" VALUE="40" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="通用难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="通用" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战没击杀/没助攻/通用/12345" />
+                        <attribute NAME="match_uri" VALUE="5f26815ab3b0a4c1021f057ab5716833"/>
+                        <attribute NAME="match_str" VALUE="团战可以激进一点，队友都还比较给力|主公在这波团战提供眼神助攻，下波看好队友位置可以上前一些，队友还是靠得住的|主公这波团战没有获得太高收益，下波可以多配合队友击败对手！|这波主公打的有些保守了，小布建议下波团战主公放开一些，争取击败多点敌人！|这波团战主公没有向大家证明到自己的实力，下波要加把劲，击败多些敌人！|主公下波可以强势一些，队友还是给力的" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 团战没击杀通用-->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是狄仁杰难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是狄仁杰" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="狄仁杰" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战没击杀/我是狄仁杰/12345" />
+                        <attribute NAME="match_uri" VALUE="22310e72db88fc021ac0c8a6c2f163e9"/>
+                        <attribute NAME="match_str" VALUE="如果敌方残血，您可以使用二技能加速追击，然后使用大招控住敌人后进行收尾！|如果遇到残血，您可以用二技能加速追击，结合大招控住敌人后用平A即可！|团战中狄仁杰可以用大招黄牌直接开团，二技能可以加速也可以解除控制，反杀追击都是兼备的。|狄仁杰的大招可以将敌人眩晕，再配合上普攻和一技能会有很高的伤害。|团战中狄仁杰要注意跟上队友节奏，不断的走位，普攻中穿插着技能的释放，会有不错的伤害。|打团前可以先把被动叠加起来，这样子对打团会更有利，团战开启后注意二技能的运用，既可以解除敌人控制，也可以加速追击残血。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="赵云难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="赵云" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="赵云" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战没击杀/赵云/12345" />
+                        <attribute NAME="match_uri" VALUE="cff380f7c22ec1d6d146d0140a72174a"/>
+                        <attribute NAME="match_str" VALUE="团战主要切敌方后排英雄，利用一技能和大招的远距离位移进场，大招击飞后再使用二技能，可以提高二技能的命中率。|赵云团战首要任务是切敌方后排英雄，可以利用一技能和大招的超远距离位移进场，大招击飞后再使用二技能，这样二技能的命中率会很高。|团战中赵云主要任务就是切后排，可以用大招击飞后再使用二技能输出，打完一套伤害后用一技能先撤退一下，等待技能cd后再入场。|赵云在团战中可以先用一二技能帮队友打肉，留着大招，等对面后排出现了再走位准备大对面的脆皮，尽量不要把大招用在肉盾身上，这样意义不大。|打团时可以先用一二技能和对面消耗一下，等对方交出关键性位移技能后再用大招，这能保证大招的命中率。|赵云团战的时候要紧盯着对面脆皮英雄。然后看准机会一个大招飞过去配合技能击杀对方的后排，这样往往有不错成效。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="鬼谷子难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="鬼谷子" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="鬼谷子" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战没击杀/鬼谷子/12345" />
+                        <attribute NAME="match_uri" VALUE="f8ee71f323e9134e2af0f3c42a3750b5"/>
+                        <attribute NAME="match_str" VALUE="团战时，先开启大招照亮视野，观察动向，开启一技能二段加速减敌方双抗，开启二技能吸住控制敌方，可利用闪现切入到敌方后排进行控制。|鬼谷子全身都是辅助技能，先开启大招照亮视野，观察敌人动向并让自身隐身，一技能可以配合大招二次加速，二技能可以吸住并眩晕敌方一秒，视情况利用闪现切入到敌方后排进行控制。|鬼谷子打团时要算好二技能的时机，只要二技能结束时能命中敌人，周围队友都能获得护盾，在控制敌人保护队友上二技能都非常给力。|团战中，鬼谷子的大招尽量在更多的队友周围释放。这样子团战容易打对面一个措手不及。|鬼谷子团战中可以利用一技能加速然后开启二技能，进入敌方人堆进行晕眩，然后撤退回我方后排等下一次技能cd后再入场。|鬼谷子开启大招时尽量在与敌人距离不远时释放，这样可以保证队友在伪装持续时间内到达最近的敌人身旁，再配合一技能加速效果和二技能的群体控制可以打出不错的团战效果。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是钟馗难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是钟馗" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="钟馗" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-团战没击杀/我是钟馗/12345" />
+                        <attribute NAME="match_uri" VALUE="ea3fa1bfa722483c4a2710f768801492"/>
+                        <attribute NAME="match_str" VALUE="大招开启时敌人逃出大招范围，可闪现接近敌方英雄，此时大招不会被打断，可继续对敌方造成伤害|钟馗的二技能和大招都有一些延迟，需要一定的预判，可提前预测下敌方的走位再释放技能，这样命中率会增大。|钟馗的二技能可以作为先手技能开团，要尽可能拉中敌方输出，同时大招要看好时机，尽量命中敌方的输出位。|团战中钟馗要找准位置用二技能勾人，一旦能勾到敌人就瞬间开启大招接上连续控制，最后再用一技能补充上伤害。|钟馗可以尝试躲在草丛中，在草丛中用二技能勾敌方英雄会让敌方防不胜防，作为开团利器是非常有效的。|钟馗大招开启后敌人如果不在大招范围，可闪现接近敌方英雄，此时大招仍旧继续，可继续对敌方造成伤害。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是女娲" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="女娲" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="女娲" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/团战没击杀没助攻/女娲/通用1" />
+                        <attribute NAME="match_uri" VALUE="737c0272bd570f1a64c71c687091aba2"/>
+                        <attribute NAME="match_str" VALUE="支援打团可以使用三技能，直接落在敌人身上，造成晕眩效果|女娲如果离团战爆发地点较远可以使用三技能，直接落在敌人身上，既能快速到达战场，又能造成群体晕眩效果，但要注意对自身的保护。|玩女娲时要多留意小地图上有无团战爆发，团战爆发后如果自身状态良好可以使用三技能支援队友，若状态不好可以利用自己的超远距离大招为队友补上伤害。|团战前女娲尽量存上多个二技能在手中，团战爆发后将多个矩形空间放置在战场中，配合其它技能的释放，能很有效的限制敌方的走位并打出高额伤害。|在追击敌方英雄时，可以用三技能传送到敌方的身边，再接二一技能连招，可以打出不错的控制和伤害，但是要注意对敌方走位的预判。|女娲的技能都有一定的延迟性，团战中要多注意对敌人走位的预判。女娲的其它技能触碰到二技能的矩形空间后会对范围内敌人造成二次伤害，这也是女娲输出的一大核心。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="女娲2" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/团战没击杀没助攻/女娲/通用2" />
+                        <attribute NAME="match_uri" VALUE="d904bc9bd5a4a4e650d4915a3f8d8457"/>
+                        <attribute NAME="match_str" VALUE="当您想要远程利用大招攻击敌人时，您可以使用左手食指点击小地图，瞄准敌人后，释放技能|当您想要利用大招攻击敌人时，您可以尝试用左手食指点击小地图，瞄准敌人后，再释放技能，准确率会提高很多。有点难度，多试几次。|团战开启后，女娲可以用三技能迅速赶到队友身边，配合二技能在敌人进攻或是撤退的方向释放以限制敌人走位，最后利用一技能将敌人击退，技能连招的较高伤害足以将敌人打残，最后预判敌人走位释放大招，将敌人带走。|女娲的大招范围是全图的，团战结束后如果有残血跑了，您可以通过预判其走位并用大招将其击杀。|女娲的二技能在团战前不要随意使用，在团战中多个二技能联用能够更好限制敌方英雄的走位，在阻挡其进攻或撤退上都有很好的作用。|女娲的大招是击败丝血敌人的神器，如果自身释放的二技能矩阵空间旁边有敌方英雄，用大招瞄准其并释放，大招命中后能够联合矩形空间打出二次伤害。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="没打出伤害" />
+                <attribute NAME="element" VALUE="team_fight_$(heroid)_hurt_level" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="4" />
+                <attribute NAME="score" VALUE="40" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="达摩难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="达摩" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="达摩" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-没打出伤害/达摩/12345" />
+                      <attribute NAME="match_uri" VALUE="ffa56056498a1d2eed053ecf1ec77f98"/>
+                      <attribute NAME="match_str" VALUE="大招命中敌方且对其造成眩晕时，接二技能可以减少他的护甲，使大招的第二段伤害输出最大化|团战爆发时达摩可以先躲在草丛中，当敌方英雄聚集时，可以直接释放一技能突进到敌方英雄身边，接着释放三技能将敌方英雄击退。|达摩打团时关键要做的事情就是找机会突进到敌人身边，然后开大招尽量将多个敌人击退到墙上造成眩晕效果。控制敌人越多，胜率越大。|团战开启后，当看到敌方大多数敌人状态不佳时，可用一技能突进到敌人身边，然后快速释放大招将敌人击飞到墙上造成晕眩，再打出二技能的伤害，此时敌方护甲还会减少，如果有残血逃跑的敌人，可以使用大招的第二段位移将其带走。|达摩打团时，大招务必要将敌方打在地形边缘，这样既能对其造成晕眩，还能触发大招第二段效果，再次释放时可以用来追击敌人，也可以用来撤退。" />
+                      <attribute NAME="score" VALUE="40" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是c位" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="include" VALUE="法师|射手" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是孙尚香难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是孙尚香" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="孙尚香" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-我是孙尚香/12345" />
+                        <attribute NAME="match_uri" VALUE="93001deb42010f43b9428a7281e43dc1"/>
+                        <attribute NAME="match_str" VALUE="团战时，要朝两侧释放一技能，再朝人群点击普攻，不要直接就翻滚到人群之中|团战时，要朝两侧释放一技能，再朝人群点击普攻，不要直接就翻滚到人群之中，不然很容易给秒掉。|一技能是大小姐的关键性技能，注意对它的灵活使用，进可攻，退可跑。|香香在释放一技能后的第一下普通攻击拥有逆天的伤害，能对一条线上敌人都打出爆炸输出，这下普攻甚至能在防御塔攻击范围外点塔，注意对其的巧妙运用。|打团前先确定好敌方刺客的位置，防止被切，团战开启后从敌方侧翼输出，使用一技能后的第一下普通攻击有很强的的poke能力。|大小姐的机动性很强，团战中可以多次运用一技能走位，调整出最舒适最安全的输出位置，打出高额伤害。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是嬴政难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是嬴政" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="嬴政" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-我是嬴政/12345" />
+                        <attribute NAME="match_uri" VALUE="a791866bbb17db76c34e370f1176ac68"/>
+                        <attribute NAME="match_str" VALUE="开团的时候，可以早点开启大招，消耗敌方，争取一波团战打出两次以上的大招|嬴政的大招cd在中期之后不会很久，团战初期可以先开启大招消耗敌方一波血量，这样一波团战一般能打出两次或以上的大招。|嬴政在释放大招时有个小技巧，在很多情况下可以斜45度角释放，这样子敌方比较难以走位躲避。|嬴政的二技能除了给自身加一层护盾外，还能提高自身法强及移速，如果蓝量允许，应当时刻注意保持形态，不能破裂。|嬴政的一技能是有短暂的延时的。想直接并持续命中很难，需要有一定的预判，必要时可以用一技能来阻挡敌方走位。|嬴政的大招攻击距离极远。团战时选择好安全位置，通过大招的极限距离打出伤害。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是貂蝉难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="我是貂蝉" />
+                      <attribute NAME="element" VALUE="hero_name" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="貂蝉" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-我是貂蝉/12345" />
+                        <attribute NAME="match_uri" VALUE="dfed219435cfc99ccdc598221ab9641a"/>
+                        <attribute NAME="match_str" VALUE="打团大招施放的最佳位置应在团战位置边缘，圆心沿半径向前可以切入团战，圆心沿半径往后可以撤离，尽量在大招范围内施放技能|貂蝉打团时大招施放的最佳位置应在团战位置边缘，圆心沿半径向前可以切入团战，圆心沿半径往后可以撤离，尽量在大招范围内施放技能。|貂蝉的二技能可以瞬间位移并躲闪敌方的技能，操作得当还可以免疫防御塔的伤害。|团战时，在释放完一二技能后释放大招，能够使貂蝉的一二技能的冷却时间大幅度减少，在团战中可以频繁释放技能，有走位，有输出，稳！|貂蝉在大招范围内可以通过自身不断来回或顺时针方向位移，一技能向敌方多人地方丢出去，能够打出一个贯穿的效果，在对面站在一起的情况下貂蝉被动的小范围真伤爆炸可以炸到敌方每一个人，造成的伤害非常可观。|貂蝉使用二技能时应当始终在大招边缘输出，一技能往团战中释放，与敌方保持一定的距离，能够达到无伤打输出的效果。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="通用难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="通用" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-通用/12345" />
+                        <attribute NAME="match_uri" VALUE="b964f90a2e1f4f1d791a67be40bb16c8"/>
+                        <attribute NAME="match_str" VALUE="这场团全靠队友了，作为$(team_hero_$(heroid)_role)这场团的输出不够看，跟好队友可以适当激进一点|主公的$(team_hero_$(heroid)_role)，在团战中没能打出自己应有的输出，主公要在一波团中向所有人证明自己的实力|这场团战主公的输出没有很到位，可以找准合适时机参与团战。|刚刚的团战主公输出量不是很给力，可以打得再稍微有侵略性一点。|这场团战主公的伤害量不是很足，下一波找好输出位置争取打出高额伤害。|这把的输出都靠队友了，作为$(team_hero_$(heroid)_role)应该要打出更可观的输出。" />
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是女娲难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是女娲" />
+                  <attribute NAME="element" VALUE="hero_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="女娲" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-我是女娲/12345" />
+                    <attribute NAME="match_uri" VALUE="6a38373c31fdbb571b1a2f5844874307"/>
+                    <attribute NAME="match_str" VALUE="女娲打团有保护能力，使用一技能帮助击退敌人，并使用二技能的矩阵空间，限制敌人走位|女娲既有输出又有很强的保护能力，使用一技能帮助队友击退敌人，而二技能的矩阵空间，能限制敌人走位，三技能更是能造成群体晕眩。|女娲的二技能能够很好限制敌人的走位，并且在移动过程中也能随时释放。|女娲的二技能不仅能阻挡敌方走位，当女娲的其余技能触碰到二技能时还能造成一次爆炸效果。|女娲不仅有可观的伤害，一二三技能对队友也有很强的保护能力，一技能击退，二技能阻挡，三技能眩晕，注意对其合理运用。|女娲是个法术炮台，每个技能的施法范围都很长，可以在超远处攻击敌人而难以被击打，可以发挥敌在明，我在暗的奇效。" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 全员击杀 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="全员击杀难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="全员击杀" />
+                <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-全员击杀/12345" />
+                  <attribute NAME="match_uri" VALUE="fbbeed8ec9875d136510fe5100a96063"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="精彩的收尾，小布为您点赞！|一个人主宰战场，厉害厉害！|面对主公这样的团战能力，小布也不敢接您的团！|精彩的团战，敌方全员被击败，胜利就在眼前。|精彩的收尾，敌方均被击杀，主公强如神！|面对主公这样的团战能力，小布也不敢接您的团！|完美团战，主公和队友都很给力！|完美团战，来了一波大节奏，主公把握好。" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- 无伤打赢团战 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="打完团对面剩下不到一人" />
+              <attribute NAME="element" VALUE="team_fight_opponent_death_hero_count" />
+              <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+              <attribute NAME="operator" VALUE="gte" />
+              <attribute NAME="value" VALUE="-1" />
+              <attribute NAME="score" VALUE="40" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方只死了不超过一个人难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方只死了不超过一个人" />
+                  <attribute NAME="element" VALUE="team_fight_our_death_hero_count" />
+                  <attribute NAME="operator" VALUE="lte" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-我方只死了不超过一个人/12345" />
+                    <attribute NAME="match_uri" VALUE="c04d7ef03bbabb2a4fa9a76c63305046"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="这波$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)很赚|这波团战漂亮，完全压制了对手。|这波$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)很赚，现在节奏不错。|这波团战漂亮，完全压制了对手。对面。|这波团战很给力，一波$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)，大节奏来了。|一波$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)，太赚了，再接再厉。|这波$(team_fight_our_death_hero_count)换$(team_fight_opponent_death_hero_count)，很舒服。" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 打出团灭 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方参团至少存活一人" />
+              <attribute NAME="element" VALUE="team_fight_our_death_hero_count" />
+              <attribute NAME="compare_element" VALUE="team_fight_our_hero_count" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="score" VALUE="40" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方也差点团灭难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方也差点团灭" />
+                  <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+                  <attribute NAME="compare_element" VALUE="team_fight_opponent_death_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-我方也差点团灭/12345" />
+                    <attribute NAME="match_uri" VALUE="e49af3a2ff3df7d7666c16a74796211d"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="好激烈，简直是要秀操作的架势。|送对面一波团灭，告诉对面什么叫做真本事。|一波精彩团灭，告诉对面何谓强敌。|好激烈，简直是要秀操作的架势。|一波漂亮的Ace，完美。|精彩操作，送对面团灭。" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频我方也差点团灭/12345" />
+                    <attribute NAME="match_uri" VALUE="f212d8824bf10d819c82ae49fe087654"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="打到对面团灭通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="打到对面团灭通用" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-打到对面团灭通用/12345" />
+                    <attribute NAME="match_uri" VALUE="ccfe3290c702e1e97e65fae2115010c8"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="主公打得好，来多少都别想跑|好一波小团灭|一波小团灭，是个大节奏。|敌方众人失去战力，主公功不可没！|来了多少都清掉，保持冷酷不要笑" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 被gank -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方参团1人" />
+          <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方参团2人或以上" />
+            <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="gte" />
+            <attribute NAME="value" VALUE="2" />
+            <!-- 玩家没有死 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家没有死" />
+              <attribute NAME="element" VALUE="team_fight_hero_is_alive" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <attribute NAME="score" VALUE="40" />
+              <attribute NAME="sub_cond_mutex" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="血量见底难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="血量见底" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+                  <attribute NAME="operator" VALUE="range" />
+                  <attribute NAME="value" VALUE="1:20" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-血量见底/12345" />
+                    <attribute NAME="match_uri" VALUE="1384c2fb1467abc0fe1276a5da48222b"/>
+                    <attribute NAME="match_str" VALUE="真男人从不回头看gank|好险好险，这把很赚|可以，这把操作很极限|厉害，兄弟，秀了一波极限操作|厉害，兄弟，秀了一波极限操作|主公差点被送回泉水，吓得我赶紧喝了口82年的雪碧压压惊|哇，主公这都逃走了，天秀|可以，这把操作很极限|厉害，兄弟，秀了一波极限操作|厉害，兄弟，秀了一波极限操作|主公差点被敌人带走，还好我们占尽天时地利人和。|牛！主公这都逃走了，蒂花之秀。|好险好险，这把很赚，吸引敌方那么多注意力。" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频血量见底/12345" />
+                    <attribute NAME="match_uri" VALUE="52e723436b0a5b1c0427a78f4548d0db"/>
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我没死难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没死" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-团战/我被gank/我没死/12345" />
+                    <attribute NAME="match_uri" VALUE="c5be1c6c9bf982cb647fef1579edb043"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="120" />
+                    <attribute NAME="match_str" VALUE="好操作，但是还是要求稳不要一打多。|还是一如既往的秀，这波操作该被记下来|$(team_fight_opponent_heros)虽然被主人压制，主人同时也要顾虑其他敌人的发育情况！|主公一个人对付$(team_fight_opponent_heros)都能讨到便宜，队友如果一起对面也就没得玩了，抱团搞起|没有一个连的兵力还想gank主公，开玩笑|主公一波好操作，但是还是要求稳，不要被对面多打少。|主公还是一如既往的秀，这波操作该被记下来。|$(team_fight_opponent_heros)虽然被主人压制，主人同时也要顾虑其他敌人的发育情况！。|主公一个人对付$(team_fight_opponent_hero_count)人都能讨到便宜，队友如果在的话，对面早就没得玩了。|没有一个连的兵力还想gank主公，开玩笑。" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 玩家死亡 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家死了" />
+              <attribute NAME="element" VALUE="team_fight_hero_is_alive" />
+              <attribute NAME="operator" VALUE="neq" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="武则天难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="武则天" />
+                  <attribute NAME="element" VALUE="hero_name" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="武则天" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-武则天/12345" />
+                    <attribute NAME="match_uri" VALUE="cab3656c2f3d042b16e78dd9798479bb"/>
+                    <attribute NAME="match_str" VALUE="离群孤雁飞不远，一个人团力气短，下回看到人多，赶紧跑|感觉主公受到了针对，总有人想陷害主公！|如果敌方英雄消失在小地图上太久，及时使用大招观察敌方动向，防止敌方英雄埋伏|主公一个人就牵制住对方几个人，给队友制造了机会，这就是优秀的表现啊|优秀的代价，就是成为敌人的眼中钉，我看对面就是嫉妒主公长得好看|武则天的大招有探视野作用，主公若发现敌方英雄消失许久，可用大招找找视野。|对面就是爱针对强敌，多人一起来gank，闲得慌吧。|主公一人吸引了敌方多人火力，队友可以安心发育，不算很亏。|没想到对面这么机灵，主公下次用好二技能，不让对面靠近您。|形单影只容易被捉，主公注意对自己的保护，多关注小地图，一有不妥赶紧撤。" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频武则天/12345" />
+                    <attribute NAME="match_uri" VALUE="439ef1f1d0f9e3df4ef633ffac894cb0"/>
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <!-- 玩家没有击杀 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家没有击杀难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家没有击杀" />
+                  <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家没有击杀/12345" />
+                    <attribute NAME="match_uri" VALUE="5b4a27fb492becf4210bf00fb0bcc7de"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="不要走单，有塔在要选择靠近塔的位置活动|敌人可不会手下留情，多关注小地图，怂一点防止又被gank|主公不要落单了，敌人如果消失多人要选择靠近塔的位置活动。|主公独自一人时要多关注小地图，以防敌方耍一些小聪明来gank您。|虽然主公实力在线，但是少打多还是有点敌不寡众，多加注意不让对面多打少。|主公注意多关注敌方英雄动态，以少打多节奏容易崩。|敌方真狡猾，多人一起来gank主公，主公下次要多留心。" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <!-- 换掉一个 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家有1个击杀难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家有1个击杀" />
+                  <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家有1个击杀/12345" />
+                    <attribute NAME="match_uri" VALUE="2341d5fa3cf58e169fbffbc116c6e677"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="主公性子就是刚烈，被抓一定要换一个，从不打吃亏的仗|主人虽败犹荣，下次再打回来！|换掉一个$(team_fight_hero_kill)也算不亏了|已经很极限了，被gank还换掉一个$(team_fight_hero_kill)|主公就是强，就算被抓，对面也必须付出代价|这波我们不亏，换掉对面$(team_fight_hero_kill)，还吸引了敌方多人火力，队友赶紧偷发育。|主公就是有实力，以一敌多还能换掉$(team_fight_hero_kill)，对面甘拜下风。|主公这波华丽操作，被包围的情况之下还能换掉$(team_fight_hero_kill)，很给力。|主公被gank还能换掉$(team_fight_hero_kill)，队友现在信心十足。|以一敌多，还能换掉对面的$(team_fight_hero_kill)，主公告诉对面什么叫真本事。" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-zhiqiang音频玩家有1个击杀/12345" />
+                    <attribute NAME="match_uri" VALUE="b4f0e9578f6f6093f81755653107ef7a"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="match_str" VALUE="" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <!-- 换掉好几个 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家有多个击杀难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="玩家有多个击杀" />
+                  <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家有多个击杀/12345" />
+                    <attribute NAME="match_uri" VALUE="38d39042c7bedbdd4ef209c098bcba7e"/>
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="match_str" VALUE="主公，你现在的内心一定还沉寂在击败敌人的感觉里吧！|主公，你操作这么6你家里人知道吗|主公，末将为你疯狂打call|古有云长温酒斩华雄，今有敌方千里送优势。在下佩服，佩服|主公这波灵性操作，击败对手并获取优势，再接再厉！|主公这波一挑多，绝对是王者操作啊|主公这波一挑多操作让我有点眼花缭乱|苍茫峡谷，谁主沉浮？唯我主公|一挑多，还能击败多人，赚得很了|一挑多，还能击败多人，赚得很了|这波一打多真的秀|谁给对面的勇气打主公啊，梁静茹吗|一挑多，还能击败多人，赚得很了|一挑多，还能击败多人，赚得很了|这波一打多真的秀|敌人看来是没有算到主公现在的装备如此强劲了吧！|以一挑多还能击败敌方多人，主公秀出一片天。|主公这波一挑多还能换掉敌方的英雄，这波操作还有谁，还有谁。|这波漂亮的反击，可让对手有点吃不消了！|漂亮，这波反击令对手猝不及防！|主公这波神级操作，被gank还能成功反击，此刻您就是大腿。" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="音频难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-音频/玩家有多个击杀/12345" />
+                      <attribute NAME="match_uri" VALUE="44fe66f0c6ba099e634b8af5ecbc2be0"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="match_str" VALUE="苍茫峡谷，谁主沉浮？唯我主公" />
+                      <attribute NAME="audio" VALUE="C19" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="audio_play" VALUE="before:1.5" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- gank敌方 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方参团2人或以上" />
+          <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+          <attribute NAME="operator" VALUE="gte" />
+          <attribute NAME="value" VALUE="2" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方参团1人" />
+            <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="弈星难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="弈星" />
+                <attribute NAME="element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="弈星" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-弈星/12345" />
+                  <attribute NAME="match_uri" VALUE="67cb9bb32b2ee5f9ad3589d05af3d0d3"/>
+                  <attribute NAME="match_str" VALUE="去gank的时候，可以利用1技能和2技能相互吸引产生的减速效果，可以快速把1技能和2技能往敌方身边扔，这样可以达到减速效果，方便追击。|用弈星要注意一二技能的联用，黑白棋子相互吸引可造成范围减速及高额伤害，是个留住敌人的神器。|弈星的大招能将敌人困住一段时间出不去，大招中心对准敌人不易让他跑掉。|弈星的被动有类似名刀司命的效果，受到致命伤害后的短暂无敌会有奇效，但要注意是要冷却时间的。|玩好弈星就像下好一盘棋，黑白棋子的阵型要提前考虑好。|弈星的一二技能既有伤害又能减速敌方，可用来追击敌人，如有不妙也可用来辅助撤退。" />
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <!-- gank成功 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家存活" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方没人死亡" />
+                <attribute NAME="element" VALUE="team_fight_our_death_hero_count" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="0" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方死人了" />
+                  <attribute NAME="element" VALUE="team_fight_opponent_death_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方死人了难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="敌方死人了" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/gank成功/玩家存活/我方没人死亡/敌方死人了/12345" />
+                        <attribute NAME="match_uri" VALUE="c064ce94450688e891f1cf75c9d1191a"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="180" />
+                        <attribute NAME="match_str" VALUE="抓人，就是要这样快准狠，让人没有一点准备|对面走过的最长的路，估计就是你们的套路|完美gank，打完休息一下，准备下一波|以多打少是一种战术的体现，也是一种智商上的压制|团队行动是一种策略的体现！|没错，荣耀，从来就不是一个人的游戏。|要建立优势，抓人就得像这样抓出节奏|多抱团抓人，像这样多抓几波，优势就起来了|多抱团抓人，像这样多抓几波敌人的心态就会受到影响！|多抱团抓人，像这样多抓几波敌人的心态就会受到影响！|实力gank，抓得漂亮|就是要这样多抓少，慢慢建立优势|以多打少比较稳，打出属于我们的节奏|还是要抱团行动才稳！|一人之力，当然无法与一群人相比！|围攻他们，一举拿下团战胜利，加油|看来主公已经知道团队合作的重要性！|团队的力量永远比个人力量要强大！|抓得好|这波抓$(team_fight_opponent_death_hero_name)很漂亮|这波抓单很给力|对嘛，就要这样去抓落单的嘛|成功gank$(team_fight_opponent_death_hero_name)，干得漂亮|成功gank$(team_fight_opponent_death_hero_name)，干得漂亮|没错，荣耀，从来就不是一个人的游戏。|要建立优势，抓人就得像这样抓出节奏|多抱团抓人，像这样多抓几波，优势就起来了|多抱团抓人，像这样多抓几波敌人的心态就会受到影响！|多抱团抓人，像这样多抓几波敌人的心态就会受到影响！|实力gank，抓得漂亮|就是要这样多抓少，慢慢建立优势|以多打少比较稳，打出属于我们的节奏|还是要抱团行动才稳！|一人之力，当然无法与一群人相比！|围攻他们，一举拿下团战胜利，加油|看来主公已经知道团队合作的重要性！|团队的力量永远比个人力量要强大！|抓得好，胜利，就是从一点一滴的优势里积累起来的|这波抓$(team_fight_opponent_death_hero_name)很漂亮|这波抓单很给力|对嘛，就要这样去抓落单的嘛|成功gank$(team_fight_opponent_death_hero_name)，干得漂亮|成功gank$(team_fight_opponent_death_hero_name)，干得漂亮|gank成功就是如此的妙不可言，$(team_fight_opponent_death_hero_name)在您强大身躯面前速速缴械投降。|这波抓人能拿满分，隔着屏幕都能看到$(team_fight_opponent_death_hero_name)在滴泪。|主公这波gank堪称完美，$(team_fight_opponent_death_hero_name)被主公轻松带走。|以多打少说明主公意识到位，$(team_fight_opponent_death_hero_name)万万没想到主公现在如此强势！|优势哪里来，就靠主公这波完美gank。|这波gank就是标准教学模板，抓得对面的$(team_fight_opponent_death_hero_name)束手无策|我方这波成功gank对面的$(team_fight_opponent_death_hero_name)，一抓一个准|这波成功抓到对面$(team_fight_opponent_death_hero_name)，以多打少大获全胜，真是美滋滋|我方成功击杀对面$(team_fight_opponent_death_hero_name)，多抓人，多gank，节奏就是这么起来的|我方这波配合简直完美，一起包围了对面$(team_fight_opponent_death_hero_name)，让他无路可逃|这波群殴对面$(team_fight_opponent_death_hero_name)真是太爽，让他尝尝一个人单带的后果|教科书式的gank，以多打少，速战速决，吓得$(team_fight_opponent_death_hero_name)瑟瑟发抖|这波成功的gank就是我方实力碾压对面的证明，稳住别浪，找机会继续抓人|主公的实力很强，懂得和队友配合抓人，$(team_fight_opponent_death_hero_name)死就死在意识太差|突然被多人包夹，$(team_fight_opponent_death_hero_name)估计都有心理阴影了|这波节奏不错，配合队友完成了一次完美的gank，限制了$(team_fight_opponent_death_hero_name)的发育，再接再厉|这种gank很关键，干扰了$(team_fight_opponent_death_hero_name)，最重要的是拿到了优势|这波gank堪称完美，就是要把对面的$(team_fight_opponent_death_hero_name)抓得颜面无存。|刚才得这波gank看得在下内心澎湃，我们就是要让对面的$(team_fight_opponent_death_hero_name)没有任何发育的机会。|有配合意识才能以多打少，就是要把对面的$(team_fight_opponent_death_hero_name)gank得生不如死。|这波gank简直完美，让对面的$(team_fight_opponent_death_hero_name)不敢出门。|这波gank很霸气，让对面的$(team_fight_opponent_death_hero_name)都有删游戏的冲动了。|这波gank配合默契，让对面的$(team_fight_opponent_death_hero_name)颜面扫地。|这波gank就像是一个抓人教学，多人配合包夹，瞬间秒杀，$(team_fight_opponent_death_hero_name)都还没反应过来发生了什么，就凉凉了|这简直就是碾压式的gank，$(team_fight_opponent_death_hero_name)根本就没有逃跑的空间|主公的意识和操作都非常不错，这波配合队友成功抓到$(team_fight_opponent_death_hero_name)就是很好的证明|突无端端被gank，$(team_fight_opponent_death_hero_name)表示很无奈|成功gank了$(team_fight_opponent_death_hero_name)一次，压制其发育，这波很赚|精彩的gank，打得$(team_fight_opponent_death_hero_name)满地找牙，这波很涨士气|抓人就是应该这样，多抓几次，抓到对面心态爆炸。|这波gank很给力，限制好$(team_fight_opponent_death_hero_name)的发育|这波抓人可以，看得出对面$(team_fight_opponent_death_hero_name)眼神里充满了绝望|继续来多几次抓单，优势就是应该这样来搭建|像这种抓单是最舒服了，一抓一个准，对面$(team_fight_opponent_death_hero_name)内心应该是奔溃的|继续多抱团抓人，不仅能限制敌人发育，节奏起来也会快一些" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频敌方死人了难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="敌方死人了" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/gank成功/玩家存活/我方没人死亡/敌方死人了音频/12345" />
+                        <attribute NAME="match_uri" VALUE="367c1c042cfb5d596ea97120c1daf4ea"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="抓单次数多" />
+                    <attribute NAME="element" VALUE="hero_zhuadan_count" />
+                    <attribute NAME="operator" VALUE="gte" />
+                    <attribute NAME="value" VALUE="3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="抓单次数多难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="抓单次数多" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-鼓励/团战胜利/gank成功/玩家存活/我方没人死亡/抓单次数多/12345" />
+                          <attribute NAME="match_uri" VALUE="b58f7c53d4dc80c618b728ce63152966"/>
+                          <attribute NAME="score" VALUE="40" />
+                          <attribute NAME="interval" VALUE="600" />
+                          <attribute NAME="match_str" VALUE="抓单$(hero_zhuadan_count)次，卓有成效，意识不错|一局抓单$(hero_zhuadan_count)次，主公您就是对面的绝望之眼。|一局抓单$(hero_zhuadan_count)次，对您来说不在话下。|一局抓单$(hero_zhuadan_count)次，对面已经不敢走出塔。|抓单$(hero_zhuadan_count)次，您就是落单敌人的克星！|单局抓单$(hero_zhuadan_count)次，就问对面服不服。" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方死人了cnt" />
+                  <attribute NAME="element" VALUE="team_fight_opponent_death_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <attribute NAME="statistic_operator" VALUE="eq" />
+                  <attribute NAME="statistic_value" VALUE="3" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="超过3次难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="超过3次" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/团战胜利/gank成功/玩家存活/我方没人死亡/敌方死人了/超过3次/12345" />
+                        <attribute NAME="match_uri" VALUE="5590c26df4d08671e20f44287651a213"/>
+                        <attribute NAME="score" VALUE="40" />
+                        <attribute NAME="interval" VALUE="120" />
+                        <attribute NAME="match_str" VALUE="几次了？3次了吧，对面也该被抓单抓到怀疑人生了|这样抓着抓着，差距就能让对面崩盘了|这都被抓无数次了吧，对面能不能给点力，主公不想打人机。|这样抓下去，胜利不会遥远。|对面一局下来疯狂被您抓，对面猥琐一点都不会。|一局下来抓单对面这么多次，主公意识给满分。|这局抓单次数很多，主公实力真心强，强过战斗机。" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- gank失败 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方有人死亡" />
+              <attribute NAME="element" VALUE="team_fight_our_death_hero_count" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方死亡难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方死亡" />
+                  <attribute NAME="element" VALUE="team_fight_opponent_death_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-敌方死亡/12345" />
+                    <attribute NAME="match_uri" VALUE="3f4a5c0634fa1d5baadfb13696457de2"/>
+                    <attribute NAME="match_str" VALUE="这波有点亏，还被换掉了，下次要多注意。|这波竟然给对面换掉了一个，一点小亏，不过问题不大。|有一点小尴尬，还给对面换掉一个，待会主公卷土重来。|这波一点小失误，给对面这个机灵鬼换掉一个，不过没事儿。|对面可以啊，这都能换掉一个，主公要注意了。|对面还是有点水准的，危难之中换掉一个，这把有点意思。" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方没死亡难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方没死亡" />
+                  <attribute NAME="element" VALUE="team_fight_opponent_death_hero_count" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-敌方没死亡/12345" />
+                    <attribute NAME="match_uri" VALUE="5ad6bfbe9e0bab8f41c071c0ee78db64"/>
+                    <attribute NAME="match_str" VALUE="这波配合有问题，下次要多注意。|对方有些强势，避其锋芒，发育后再战！|运气不好，主公一会告诉他什么叫本事。|一点小尴尬，没事没事，主公一会来个蒂花之秀。|有点出乎意料，不过问题不大，主公一会也秀他一波。|给反杀了有点小尴尬，主公考虑一下不要那么激进了，对面还是有点水平的。" />
+                    <attribute NAME="score" VALUE="40" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 我方两人，敌方2345 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方参团2人" />
+          <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="2" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方参团2345人" />
+            <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="比对面人少的小规模团战难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="比对面人少的小规模团战" />
+                <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+                <attribute NAME="compare_element" VALUE="team_fight_opponent_hero_count" />
+                <attribute NAME="operator" VALUE="lt" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-比对面人少的小规模团战/12345" />
+                  <attribute NAME="match_uri" VALUE="7adf378732b2e080f00d1eb67650e3fa"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="match_str" VALUE="像刚刚那样，只要配合足够好，少人也不慌|刚刚$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，少人还打赢了，真给力|以少打多还能打赢，主公实力不在话下。|$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)还打赢，这波气势非常足。|以少打多的胜利，一波霸气的节奏。|以$(team_fight_our_hero_count)敌$(team_fight_opponent_hero_count)，这波团战行云流水。|以少打多都打赢，主公坐阵妥妥的。" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="小规模通用难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="小规模通用" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-两个打对面多个/小规模通用/12345" />
+                  <attribute NAME="match_uri" VALUE="8739eedcd79b1783498b668249a34034"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="match_str" VALUE="$(team_fight_our_heros)两个人一起走还是能讨到便宜的|$(team_fight_our_heros)的配合蛮到位的|我们两个人对面都难应付，一起抱团现在看来胜算还是很大的|刚刚和队友的配合够强|刚刚人少都打赢了，有队友在打团就是有底气|刚刚的配合不错，小规模团战无敌|刚刚的配合还真是挺亮眼的|跟队友之前还真是有配合呢|$(team_fight_our_heros)玩得挺好的嘛，当然主公更厉害。|主公刚刚和$(team_fight_our_heros)的配合完美。|天秀，有我们两个人在，团战不怕赢不了。|真是一波十分默契的配合。|对面拿我们两个没办法了，多和$(team_fight_our_heros)一起。" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 我方2345，敌方2人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方参团345" />
+          <attribute NAME="element" VALUE="team_fight_our_hero_count" />
+          <attribute NAME="operator" VALUE="gte" />
+          <attribute NAME="value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="敌方参团2人" />
+            <attribute NAME="element" VALUE="team_fight_opponent_hero_count" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="2" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="小规模通用难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="小规模通用" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-小规模通用/12345" />
+                  <attribute NAME="match_uri" VALUE="85984be26dd503a5d53b132c3d40e6a1"/>
+                  <attribute NAME="match_str" VALUE="笑看主公多打少，对面一个别想跑|刚刚我们$(team_fight_our_hero_count)个人一起抓对面，保证人数比对面多，赢的概率就会大|刚刚那波抓对面两个抓得不错|刚刚那波$(team_fight_our_hero_count)打$(team_fight_opponent_hero_count)，人数优势打团胜算就是高|对了嘛，人比对面多的时候怎么打都好打|人少打人多挺好打的，趁着对面还没来的及抱团赶紧把优势滚起来|我们$(team_fight_our_hero_count)个人刚成功地抓死了对面，这样以多打少是最聪明的打法，多多益善。|多和队友$(team_fight_our_hero_count)个人一起游走，保持这样的节奏。|在我们$(team_fight_our_hero_count)个人的包抄下，敌方两人成了瓮中之鳖，一个都跑不了。|人数多就是最大的优势，趁对面还没反应过来，赶紧抱团推塔。|我们$(team_fight_our_hero_count)个人刚才的配合很完美，多留意小地图，捉住敌方英雄落单的机会。|这波我们多打少，$(team_fight_our_hero_count)人集合一起抓对面，一抓一个准|我方$(team_fight_our_hero_count)人这波配合gank对面，用人数优势拿下这场小规模团战|我方$(team_fight_our_hero_count)人又一次配合打团，趁人多，不用怂就是刚|我们$(team_fight_our_hero_count)人这波配合抓人很给力，优势就是抓出来的|我方$(team_fight_our_hero_count)人又一次一起gank对面，真是不错过任何多打少的机会|这波对面少人，被我方$(team_fight_our_hero_count)人抓了一波，他们的节奏又崩了一次|这波我们$(team_fight_our_hero_count)人成功包抄对面，他们区区两个人跑不掉的|人多就是优势，$(team_fight_our_hero_count)个人一起上，对面默默吃了个大亏|我们$(team_fight_our_hero_count)人这波配合抓人真是太给力了，对面跑都跑不掉|我们$(team_fight_our_hero_count)人又一次在一起gank，这波对面才两个人，很难有反抗的机会|这波我方$(team_fight_our_heros)人的配合，简直是天衣无缝啊。|我方这波gank，$(team_fight_our_heros)的表现抢眼，默契配合赚足眼球。|我方$(team_fight_our_heros)这波配合gank，敌人就算插上翅膀也跑不掉的。|我方这波$(team_fight_our_heros)的完美合作，对手简直束手无策，只能默默挨打。|$(team_fight_our_heros)配合起来简直完美，这波gank可以拿来当教材了。|我方这波$(team_fight_our_heros)配合，给对面上演了一次教科书般的gank行动。|这波我方$(team_fight_our_heros)的配合不要太完美，真挺对手感受心痛。|我方这波$(team_fight_our_heros)的配合，完美诠释了团队合作的重要性，顺便给对手上了一课。|人多力量大，我方这波$(team_fight_our_heros)的配合，抵过千军万马|我方这波$(team_fight_our_heros)人，成功拿下敌方两人，重重地戳伤对手，看他们还敢不敢乱跑。|这波$(team_fight_our_hero_count)个人，以多打少，对面反抗不了|人多力量大，我们$(team_fight_our_hero_count)人集合抓对面，对面想跑也跑不了|这波我们$(team_fight_our_hero_count)个人配合很给力，打得对面措手不及|这波$(team_fight_our_hero_count)个人的配合很完美，拿下敌人，节奏稳稳的|刚刚这波团战我方$(team_fight_our_hero_count)个人的配合相当默契，对面只能乖乖缴械投降|刚才那波团战我方凭借着人数优势拿下了胜利，这也少不了我方$(team_fight_our_hero_count)个人默契配合的功劳|这波$(team_fight_our_hero_count)个人的团战很给力，多多配合，优势很快就能分明|我方这波$(team_fight_our_hero_count)的配合真是无懈可击，直接包抄敌人想跑都难|我们刚才$(team_fight_our_hero_count)个人的gank相当漂亮，打出了很完美的配合，敌人只能束手就擒|刚才$(team_fight_our_hero_count)个人的团战，人数上碾压敌人，打出优势就不难|这波我方$(team_fight_our_hero_count)人的配合非常完美，以多打少，打得对手毫无还手之力|人数优势非常明显，我们$(team_fight_our_hero_count)人齐心协力，快速收下敌人的人头|堪称教科书式的gank！刚刚我方$(team_fight_our_hero_count)人合理利用了人数上的优势，打得对面只能乖乖缴械。|这波我方$(team_fight_our_hero_count)人配合，包抄敌人，简直就是职业级别的gank|这波配合可以说是天衣无缝，$(team_fight_our_hero_count)人分工明确，轻松收获敌人的首级|$(team_fight_our_hero_count)人合力gank敌人，非常精彩，游戏就该这么玩|刚刚这波我方$(team_fight_our_hero_count)人全力包抄，敌人根本无路可逃，实为峡谷最佳配合|给这波gank点个赞，$(team_fight_our_hero_count)人完美配合，打得敌人落花流水|众人拾柴火焰高，这波我们$(team_fight_our_hero_count)人顺利抓到敌人，真的太漂亮了|团结的力量真伟大，这波我方$(team_fight_our_hero_count)人打出了精彩的配合，成功拿下敌人的人头|刚刚我方占到了人数优势，$(team_fight_our_hero_count)人集结，打了对面一个措手不及。|刚刚我方$(team_fight_our_hero_count)人，打出了完美配合，让对面猝不及防。|刚刚我方凭借着人数优势，让对面两人直接结伴回泉水。|我方$(team_fight_our_hero_count)人默契配合，成功抓死对面两人，以多打少是最保险的做法。|刚刚我方$(team_fight_our_hero_count)人的配合滴水不漏，打了对面一个人数劣势，这个节奏很稳。|刚刚我方$(team_fight_our_hero_count)人的配合无懈可击，让对面的两人束手无策。|刚刚我方$(team_fight_our_hero_count)人打出了一波默契配合，抓了对面一个始料不及，来了一波小节奏。|在我方$(team_fight_our_hero_count)人的配合之下，成功抓死对面两人，这样默契的配合来多几个，告破水晶就不再是梦。|刚刚我方$(team_fight_our_hero_count)人的默契在下给打满分，完全不怕你们骄傲。|刚刚抓了对面两人一波人数劣势，这样的配合多多益善。" />
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="180" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 团战打完我丝血 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我血量极低" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+          <attribute NAME="operator" VALUE="range" />
+          <attribute NAME="value" VALUE="1:15" />
+          <attribute NAME="set_element" VALUE="song_just_runaway_10"/>
+          <attribute NAME="set_value" VALUE="1"/>
+          <attribute NAME="set_element_timeout" VALUE="10000"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我丝血难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我丝血" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-团战/胜利/我丝血/12345" />
+                  <attribute NAME="match_uri" VALUE="c23fb2d08a2645861b85eda2fea3f7a5"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="哦哟，这血量，很极限|这波主公玩出一个丝血逃生，太秀了吧|噢耶，团赢了，还剩丝血，刺不刺激，好不好玩|主公绝处逢生，让敌人咬牙切齿。|丝血逃生，主公的极限走位很秀啊。|真是一次刺激的团战，主公请赶快回城，回复血量。|主公这一波丝血逃生的极限操作秀到对面头皮发麻。|团战胜利，丝血存活，主公的操作六六六。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 团战打完我残血 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我血量比较低" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+          <attribute NAME="operator" VALUE="range" />
+          <attribute NAME="value" VALUE="15:35" />
+          <attribute NAME="set_element" VALUE="song_just_runaway_10"/>
+          <attribute NAME="set_value" VALUE="1"/>
+          <attribute NAME="set_element_timeout" VALUE="10000"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我残血难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我残血" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-团战/胜利/我残血/12345" />
+                  <attribute NAME="match_uri" VALUE="a871369fd12c9d42f283c51dc9fd88bd"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="刚才这波操作可以啊主公，不过血量不多了，接下来小心点|有惊无险的团战胜利，主公注意自身血量，及时回复。|真是漂亮的操作，不过主公现在残血，要及时回城。|操作不错啊，现在主公血量有点少，小心一点。|恭喜主公成功拿下这波团战，不过当前主公状态不佳，接下来需谨慎操作，不要给敌人一丝一毫的机会。|刚才的团战主公发挥不错，现在剩少量的血，若没有回血能力，要赶快回城。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 团战胜利但塔数小落后 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="塔数小落后" />
+          <attribute NAME="element" VALUE="team_tower_count" />
+          <attribute NAME="compare_element" VALUE="opponent_team_tower_count" />
+          <attribute NAME="operator" VALUE="range" />
+          <attribute NAME="value" VALUE="-3:-2" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="但塔数小落后难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="但塔数小落后" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-团战/胜利/但塔数小落后/12345" />
+                  <attribute NAME="match_uri" VALUE="ba9a793e7a79c130e97bb7a41e87e69b"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="推掉防御塔，趁热打铁，扩大优势|防御塔落后$(diff_tower)座，此时不推，更待何时|打架赢了也别忘了推塔，塔数还落后$(diff_tower)座，趁此机会扳回一城|赢了团战，赶紧去推塔，把塔数追回来。|目前我方塔数落后$(diff_tower)座，趁团战获胜，把劣势扳回。|现在赶紧推塔，一气呵成地取回塔数优势。|把落后的$(diff_tower)座推回来，不要浪费机会。|团战赢了，主公不要忘了趁机推塔哦。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 团战胜利但塔数大落后 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="塔数大落后" />
+          <attribute NAME="element" VALUE="team_tower_count" />
+          <attribute NAME="compare_element" VALUE="opponent_team_tower_count" />
+          <attribute NAME="operator" VALUE="lt" />
+          <attribute NAME="value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="但塔数大落后难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="但塔数大落后" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-团战/胜利/但塔数大落后/12345" />
+                  <attribute NAME="match_uri" VALUE="c01cb16f451904869ca4b77b82f47c14"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="塔数落后$(diff_tower)座，快趁团战赢了推一波|主公快带队友推塔，王者说到底还是个推塔游戏，要想赢，先推塔|目前我方塔数大劣势，落后了$(diff_tower)座之多，主公赶紧推一波。|这是推塔的游戏，主公团战胜利，不要忘了推塔。|漂亮的团战胜利，机不可失，火速推一波防御塔，把落后的$(diff_tower)座塔推回来。|推塔才是获胜的根本，赶快推塔，扳回落后的$(diff_tower)座塔。|现在我们还落后了$(diff_tower)座塔，趁敌方无法守塔，快速推进一波，不能错失良机。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 我是团战MVP -->
+        <!-- 我是C位 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我是C位" />
+          <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="法师|射手" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我输出第一" />
+            <attribute NAME="element" VALUE="team_fight_$(heroid)_hurt_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我拿1个以上人头" />
+              <attribute NAME="element" VALUE="team_fight_hero_kill_count" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-团战胜利/我是C位/输出第一/我拿1个以上人头/12345" />
+                  <attribute NAME="match_uri" VALUE="3b3937009bf0307df68b85f7c6c0c2f8"/>
+                  <attribute NAME="score" VALUE="40" />
+                  <attribute NAME="interval" VALUE="120" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="主公也太秀了吧，输出第一，顺带击败$(team_fight_hero_kill_count)人，当之无愧的团战MVP，实力C位|完美的输出和杀敌，这次团战的胜利全靠您。|团战所向披靡，疯狂输出，击杀敌人，主公不愧是峡谷第一的C位。|这次的团战主公超神发挥，输出第一，无敌。|这波团主公依靠超强的操作，打出了最高输出，继续保持，攻破敌方水晶也不是个事。|主公这么优秀的操作，让对手束手无策，在下佩服。" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

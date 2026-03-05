@@ -1,0 +1,2021 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 即将发生战斗 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="即将发生战斗" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="40" />
+      <!-- 我存活状态 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我存活状态"/>
+        <attribute NAME="element" VALUE="team_hero_$(heroid)_is_alive"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="1"/>
+        <!-- 1对1 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="1对1战斗" />
+          <attribute NAME="element" VALUE="hero_will_happen_fight_type" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="1" />
+          <!-- 非常打不过 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="非常打不过" />
+            <attribute NAME="element" VALUE="hero_will_happen_fight_winpercent" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="value" VALUE="40" />
+            <!-- 我血量不好 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我血量不好" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+              <attribute NAME="operator" VALUE="range" />
+              <attribute NAME="value" VALUE="10:50" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="血量不好难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="血量不好" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/1对1/非常打不过/血量不好/12345" />
+                    <attribute NAME="match_uri" VALUE="8b8520f237b7c1f625b3f4298b3f89b0"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="血量不佳不会浪，那你就是很棒棒，血量不好还要浪，主公也许真的强。|血量不佳别发起进攻，想赢就要猥琐发育。|莽夫图一时之快，智者看长期得失。状态不好就不要浪，血量不足别乱上。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 时间5分钟 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="时间5分钟" />
+              <attribute NAME="element" VALUE="game_time" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="300" />
+              <!-- 我没大招 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我没大招" />
+                <attribute NAME="element" VALUE="hero_da_zhao_cd" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="30000" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我没大招难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我没大招" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-预测/1对1/非常打不过/我没大招/12345" />
+                      <attribute NAME="match_uri" VALUE="ab3073bc074a10c2e2847b29b829338a"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="360" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="大招不在手，就要稳点走，大招就在手，浪输也出丑。|大招放得好，打架赢一半，大招都没有，要拿什么秀。|$(hero_name)的大，用好了也可怕，有大招在手，绝对是战斗取胜的关键。" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 我现在没闪  -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我带的闪现" />
+              <attribute NAME="element" VALUE="hero_summoner_id" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="80115" />
+              <!-- 闪现没好 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="闪现没好" />
+                <attribute NAME="element" VALUE="hero_summoner_cd" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="30000" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="现在没闪难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="现在没闪" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-预测/1对1/非常打不过/现在没闪/12345" />
+                      <attribute NAME="match_uri" VALUE="cb7d1dee68890d5eda8b5bcb9fda820c"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="360" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="有闪进退都轻松，没闪千万别放松，万一敌人走上来，轻易就容易狗带。|闪现好，闪现好，就算打不过也能跑。没有闪现怎么办，猥琐一些别乱窜。" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/1对1/非常打不过/通用/12345" />
+                  <attribute NAME="match_uri" VALUE="49f91cace5350bf5b1af7b5d2ab1efa8"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="360" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="冲动是魔鬼，智者知进退|无招通常能胜有招，不跟你打是最无敌的，打不过猥琐起来，谁怕谁" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="pry音频难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-预测/1对1/非常打不过/通用音频/12345"/>
+                <attribute NAME="match_uri" VALUE="e1c03e901bb3c1f802a27d43f143ce06"/>
+                <attribute NAME="score" VALUE="91"/>
+                <attribute NAME="interval" VALUE = "9999"/>
+                <attribute NAME="match_str" VALUE=""/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 一定打得过 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="一定打得过" />
+            <attribute NAME="element" VALUE="hero_will_happen_fight_winpercent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="60" />
+            <!-- 不是说过的英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="最近没报过"/>
+              <attribute NAME="element" VALUE="song_can_fight_hero_name"/>
+              <attribute NAME="operator" VALUE="not_exist"/>
+              <!-- 时间5分钟 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="时间5分钟" />
+                <attribute NAME="element" VALUE="game_time" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="300" />
+                <!-- 我没大招 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我有大招" />
+                  <attribute NAME="element" VALUE="hero_da_zhao_cd" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <!-- 我带的闪现 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我带的闪现" />
+                    <attribute NAME="element" VALUE="hero_summoner_id" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="80115" />
+                    <!-- 闪现好 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="闪现好了" />
+                      <attribute NAME="element" VALUE="hero_summoner_cd" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="有大有闪难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-预测/1对1/一定打得过/有大有闪/12345" />
+                          <attribute NAME="match_uri" VALUE="69d08b7a23fdeaa9a4aa26665b513c55"/>
+                          <attribute NAME="score" VALUE="30" />
+                          <attribute NAME="interval" VALUE="180" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                          <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                          <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                          <attribute NAME="set_element_timeout" VALUE="180000"/>
+                          <attribute NAME="match_str" VALUE="一套完美的击杀，通常源于有闪又有大，技能的衔接配合才展现真正的手速。|进能对拼开大，退能闪现走人，底气是什么，底气就是闪现在手，大招我有" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 我带的斩杀 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我带的终结" />
+                    <attribute NAME="element" VALUE="hero_summoner_id" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="80108" />
+                    <!-- 闪现好 -->
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="终结好了" />
+                      <attribute NAME="element" VALUE="hero_summoner_cd" />
+                      <attribute NAME="operator" VALUE="eq" />
+                      <attribute NAME="value" VALUE="0" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="有大有终结难度12345" />
+                        <attribute NAME="element" VALUE="user_diffcult_level" />
+                        <attribute NAME="operator" VALUE="include" />
+                        <attribute NAME="value" VALUE="1|2|3|4|5" />
+                        <node TEXT="cond">
+                          <attribute NAME="name" VALUE="-预测/1对1/一定打得过/有大有终结/12345" />
+                          <attribute NAME="match_uri" VALUE="b054ac74512fd66f0951df754f9f9aa5"/>
+                          <attribute NAME="score" VALUE="30" />
+                          <attribute NAME="interval" VALUE="360" />
+                          <attribute NAME="tts_speed" VALUE="1.3" />
+                          <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                          <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                          <attribute NAME="set_element_timeout" VALUE="180000"/>
+                          <attribute NAME="match_str" VALUE="要问怎么拿击杀，留好终结最后丢，终结在敌方血量低的时候使用效果更佳。|大招带不走，终结推一手，敌方血量越低，终结效果越好。" />
+                        </node>
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 根据对手情况 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="根据对手情况"/>
+                <!-- 它是个脆皮 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="它是个脆皮"/>
+                  <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_heronames"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="奕星|裴擒虎|杨玉环|公孙离|女娲|百里玄策|百里守约|大乔|成吉思汗|明世隐|钟馗|虞姬|李元芳|刘备|后羿|孙悟空|橘右京|娜可露露|不知火舞|张良|花木兰|兰陵王|王昭君|韩信|姜子牙|露娜|安琪拉|貂蝉|武则天|狄仁杰|马可波罗|李白|甄姬|周瑜|扁鹊|孙膑|阿轲|高渐离|鲁班七号|孙尚香|嬴政|妲己|墨子|小乔|沈梦溪|司马懿"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-即将战斗/打得过/对面是脆皮/12345"/>
+                      <attribute NAME="match_uri" VALUE="e5e0e7f168f64cd46abc3ae4d855f9ba"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="脆弱的身板，可口的味道，$(hero_will_happen_fight_enemy_heronames)只要被抓到，主公肯定能将他击倒。|最危险的事，就是独自一人出现在主公面前，$(hero_will_happen_fight_enemy_heronames)一定是个胆子特别大的人。|静静，悄悄，默默，靠近，$(hero_will_happen_fight_enemy_heronames)陷入了危险边缘，他的世界需要一场狂风暴雨。|$(hero_will_happen_fight_enemy_heronames)遇上主公那定是飞蛾扑火，别说什么胜负难测。|$(hero_will_happen_fight_enemy_heronames)每次靠近都是飞蛾扑火，明知是祸，为何还不知所措。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                      <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                      <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                      <attribute NAME="set_element_timeout" VALUE="180000"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 它是个肉 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="它是个肉"/>
+                  <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_heronames"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="梦奇|苏烈|铠|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|白起|钟无艳|刘禅|庄周|廉颇|盾山"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-即将战斗/打得过/对面是肉/12345"/>
+                      <attribute NAME="match_uri" VALUE="6ddaccf2f5b61d81bca168c107f8e8dd"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="任他$(hero_will_happen_fight_enemy_heronames)血厚防高，主公也能将他放倒。|管他脆皮坦克，主公都能踏破。|主公气势不可挡，就算坦克又怎样"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                      <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                      <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                      <attribute NAME="set_element_timeout" VALUE="180000"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 它是对面发育最差 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="他是对面发育最差"/>
+                  <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_heronames"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="compare_element" VALUE="opponent_team_low_economic_hero"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-即将战斗/打得过/对面发育最差的12345"/>
+                      <attribute NAME="match_uri" VALUE="4ef6672c0ecb6fe7fad1286813609696"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="这个经济水平的$(hero_will_happen_fight_enemy_heronames)，主公估计能打十个。|威胁最小的$(hero_will_happen_fight_enemy_heronames),怎么会是主公的对手。|哟，经济最差的$(hero_will_happen_fight_enemy_heronames)又出来一个人遛弯了，主公有没有想法。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                      <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                      <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                      <attribute NAME="set_element_timeout" VALUE="180000"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 它是对面发育最好 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="他是对面发育最高"/>
+                  <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_heronames"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="compare_element" VALUE="opponent_team_high_economic_hero"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-即将战斗/打得过/对面发育最高的12345"/>
+                      <attribute NAME="match_uri" VALUE="a1a5edf9779034fcc9a2066ce5f9604b"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="match_str" VALUE="对面$(hero_will_happen_fight_enemy_heronames)再强任他强，主公面前都是清风拂山岗。|遇强则强是主公，$(hero_will_happen_fight_enemy_heronames)是虎，主公就是武松。|$(hero_will_happen_fight_enemy_heronames)这局发育得不错，可是，主公放倒他从来不会啰嗦。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                      <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                      <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                      <attribute NAME="set_element_timeout" VALUE="180000"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/1对1/打得过/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="793d71eaa4d2bb4cc155d09c9f8acfc7"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="set_element" VALUE="song_can_fight_hero_name"/>
+                    <attribute NAME="set_value" VALUE="$(hero_will_happen_fight_enemy_heronames)"/>
+                    <attribute NAME="set_element_timeout" VALUE="180000"/>
+                    <attribute NAME="match_str" VALUE="勇是心里有数，勇是果断威武，战场瞬息万变，决策要更果断。|节奏拖沓变数多，沉稳迅捷别啰嗦，该出手时就出手，击杀助攻全都有。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 即将发生的团战 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="即将发生的团战" />
+          <attribute NAME="element" VALUE="hero_will_happen_fight_type" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="2" />
+          <!-- 打得过的团战 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="打得过的团战" />
+            <attribute NAME="element" VALUE="hero_will_happen_fight_winpercent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="60" />
+            <!-- 人多的团战 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="人多的团战" />
+              <attribute NAME="element" VALUE="hero_will_happen_fight_our_herocount" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="compare_element" VALUE="hero_will_happen_fight_enemy_herocount" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我们人多难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我们人多" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打得过/我们人多/12345" />
+                    <attribute NAME="match_uri" VALUE="8e42a949fec2a286598ec6ce16a067ea"/>
+                    <attribute NAME="score" VALUE="60" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="孙子曰，十则围之,五则攻之,倍则战之，注意知识点，打团最好人数上有优势|兵法有云，能以众击寡者,则吾之所与战者约矣，说白了，就是人多好打团|优势要团，人多要团，队友拉不住，最好也跟团。|能战，而不敢，是为弱。能战，而不愿，是为善。主公可自知。|人数往往是团战致胜的最大筹码|人多则势众，有了气势才能凶。|节奏就是抓住每一个人多打人少的机会，压制对面|人多就可以为所欲为吗，没错，现在局势下，抱团人多就是可以为所欲为。|战友是王者取胜最大的依靠，一定要跟好队友的步调。" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="pry音频难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/团战/打得过/我们人多音频/12345"/>
+                  <attribute NAME="match_uri" VALUE="a24616f0342a1cd0c9d83c725780dceb"/>
+                  <attribute NAME="score" VALUE="91"/>
+                  <attribute NAME="interval" VALUE = "9999"/>
+                  <attribute NAME="match_str" VALUE=""/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 顺风的团战 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="顺风的团战" />
+              <attribute NAME="element" VALUE="team_economic" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+              <attribute NAME="value" VALUE="2000" />
+              <!-- 敌方1个人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方1个人" />
+                <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_herocount" />
+                <attribute NAME="operator" VALUE="eq" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方1人难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方1人" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-预测/团战/打得过/顺风团战/敌方1人/12345" />
+                      <attribute NAME="match_uri" VALUE="1b20875d91172183b4623c6f2badcbf2"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="180" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="抓单是门艺术，抓出优势不要止步|通常最稳妥的打法就是多人抓单，然后找准机会推塔拿龙打支援。" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 敌方不止1人 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="敌方不止1人" />
+                <attribute NAME="element" VALUE="hero_will_happen_fight_enemy_herocount" />
+                <attribute NAME="operator" VALUE="gt" />
+                <attribute NAME="value" VALUE="1" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="敌方多人难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="敌方多人" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-预测/团战/打得过/顺风团战/敌方多人/12345" />
+                      <attribute NAME="match_uri" VALUE="97ff9d0761454f1726150258322c487d"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="360" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="竞技让小布酣畅淋漓，希望主公也能在战斗中感受到这种激情|纵千万人吾往矣，何况背后有兄弟，把握每一场团战，做自己。" />
+                    </node>
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="pry音频难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打得过/顺风团战/敌方多人音频/12345"/>
+                    <attribute NAME="match_uri" VALUE="c567335bd24b28bbbf81bfa0af65435b"/>
+                    <attribute NAME="score" VALUE="91"/>
+                    <attribute NAME="interval" VALUE = "9999"/>
+                    <attribute NAME="match_str" VALUE=""/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 打不过的团战 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="打不过的团战" />
+            <attribute NAME="element" VALUE="hero_will_happen_fight_winpercent" />
+            <attribute NAME="operator" VALUE="lt" />
+            <attribute NAME="value" VALUE="30" />
+            <!-- 逆风的团战 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="逆风的团战" />
+              <attribute NAME="element" VALUE="team_economic" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="compare_element" VALUE="opponent_team_economic" />
+              <attribute NAME="value" VALUE="2000" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="经济落后难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="经济落后" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打不过/经济落后/12345" />
+                    <attribute NAME="match_uri" VALUE="489e6f980fb19aeab159152450b4edea"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="180" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="别团，经济落后$(diff_economic),打团输了容易被滚雪球|经济落后不要团，再打输了很麻烦|经济落后$(diff_economic)，想赢要避免团战，先发育|现在经济比对面低，打团赢面不大|经济落后$(diff_economic)，先想办法避战补经济|现在不能打团战，我们经济落后$(diff_economic)，要先发育，到后期再进行决战" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="pry音频难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/团战/打不过/经济落后音频/12345"/>
+                  <attribute NAME="match_uri" VALUE="2ec1938b882ddfd4b73c3c67878260b1"/>
+                  <attribute NAME="score" VALUE="91"/>
+                  <attribute NAME="interval" VALUE = "9999"/>
+                  <attribute NAME="match_str" VALUE=""/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 团战少人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="团战少人" />
+              <attribute NAME="element" VALUE="hero_will_happen_fight_our_herocount" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="compare_element" VALUE="hero_will_happen_fight_enemy_herocount" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="团战少人难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="团战少人" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打不过/团战少人/12345" />
+                    <attribute NAME="match_uri" VALUE="b3b2c1f615484ab6d7217e1b3d59b46d"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="少人慎团，双拳难敌四手，何必非要献丑。|打团嘛，当然要一队人整整齐齐才对，少人的团打起来有个什么意思" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="pry音频难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/团战/打不过/团战少人音频/12345"/>
+                  <attribute NAME="match_uri" VALUE="01b366db52640f6ba4b8a7c9424319a2"/>
+                  <attribute NAME="score" VALUE="91"/>
+                  <attribute NAME="interval" VALUE = "9999"/>
+                  <attribute NAME="match_str" VALUE=""/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 状态不好 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="状态不好" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_blood_percent" />
+              <attribute NAME="operator" VALUE="lt" />
+              <attribute NAME="value" VALUE="40" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="血量少难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="血量少" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打不过/血量少/12345" />
+                    <attribute NAME="match_uri" VALUE="b182b858f309d08ee0cb9ec0fae26228"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="留得青山在不怕没柴烧，生存、拿资源、推塔才是正确的路径|这是一场竞技，少点个人英雄主义，血少不要乱皮。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 被抓单 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="被抓单" />
+              <attribute NAME="element" VALUE="hero_will_happen_fight_our_herocount_withoutme" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我被抓单难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我被抓单" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-预测/团战/打不过/我被抓单/12345" />
+                    <attribute NAME="match_uri" VALUE="1ef29592751ca5d3666f3e249609195b"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="三十六计走为上，以一敌多叫做莽。|技术的体现不一定在于击杀，在多人围攻下逃出生天，也是一种秀法。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 通用图兜底 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用兜底难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用兜底" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/团战/打不过/通用兜底/12345" />
+                  <attribute NAME="match_uri" VALUE="b032ea45daf7ed946c64e1fae594f254"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="360" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="现在局面，退一步想一想。比赛还长，来日方长。|因为不想输，才叫主公退一步。|别嫌我啰嗦，小布就是觉得打不过。|估摸打不过，进一步绝壁悬崖，退一步天宽地阔|往前一步是心碎，后退一步是寂寞，但是寂寞又有什么不好|遇到强敌向前冲，这叫做勇，但也要懂得退一步，海阔天空|冷静难能可贵，退一步海阔天空。|能不能打多掂量，进要果断，退也别慌张。|打不过，就以退为进，打得过，要让对面无路可退。这就是取胜精髓。" />
+                </node>
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="yzq音频通用兜底难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用兜底" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-预测/团战/打不过/通用兜底音频/12345" />
+                  <attribute NAME="match_uri" VALUE="4d6647d96db041d9eef98539bfb68a3d"/>
+                  <attribute NAME="score" VALUE="91" />
+                  <attribute NAME="interval" VALUE="9999" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- texing中后期 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="中后期"/>
+      <attribute NAME="element" VALUE="game_time"/>
+      <attribute NAME="operator" VALUE="gt"/>
+      <attribute NAME="value" VALUE="300"/>
+      <!-- 玩家遭到埋伏 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="玩家遭到埋伏"/>
+        <attribute NAME="element" VALUE="event"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="48"/>
+        <!-- 埋伏人数不低于1人 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="埋伏人数不低于1人"/>
+          <attribute NAME="element" VALUE="team_ambush_hero_counts"/>
+          <attribute NAME="operator" VALUE="gte"/>
+          <attribute NAME="value" VALUE="1"/>
+          <!-- 玩家不是坦克辅助 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家不是坦克辅助"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="not_include"/>
+            <attribute NAME="value" VALUE="坦克|辅助"/>
+            <!-- 埋伏人中有刺客 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="埋伏人中有刺客"/>
+              <attribute NAME="element" VALUE="team_ambush_hero_roles"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="刺客"/>
+              <!-- 按特定英雄分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按特定英雄分"/>
+                <attribute NAME="element" VALUE="team_ambush_hero_names"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="阿轲|娜可露露|孙悟空|元歌"/>
+                <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                <!-- 阿轲 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="阿轲"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="阿轲"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有刺客/阿轲/12345"/>
+                      <attribute NAME="match_uri" VALUE="22982f1603499110187225175920b015"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="敌方阿轲长时间不见，主公小心她的隐身突进。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 娜可露露 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="娜可露露"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="娜可露露"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有刺客/娜可露露/12345"/>
+                      <attribute NAME="match_uri" VALUE="0ea8f8fad6c3250f91c0cc99a106dfdb"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="敌方娜可露露长时间不见，主公千万要小心他的偷袭。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 孙悟空 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="孙悟空"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="孙悟空"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有刺客/孙悟空/12345"/>
+                      <attribute NAME="match_uri" VALUE="74e8406cbee5a45d79d262011698a510"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="敌方的孙悟空好像很长时间没有露面了，不会是在哪里埋伏主公吧。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 通用 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有刺客/通用/12345"/>
+                    <attribute NAME="match_uri" VALUE="fd1237e9a8afeff6d110aa5f584c4dfe"/>
+                    <attribute NAME="score" VALUE="30"/>
+                    <attribute NAME="interval" VALUE = "300"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="敌方刺客长时间不见，主公小心埋伏。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 埋伏人中有战士 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="埋伏人中有战士"/>
+              <attribute NAME="element" VALUE="team_ambush_hero_roles"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="战士"/>
+              <!-- 按特定英雄分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按特定英雄分"/>
+                <attribute NAME="element" VALUE="team_ambush_hero_names"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="花木兰|达摩|铠|典韦|曹操"/>
+                <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                <!-- 花木兰 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="花木兰"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="花木兰"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/花木兰/12345"/>
+                      <attribute NAME="match_uri" VALUE="4155953071e9e88eb2e608325791de2a"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="敌方的花木兰去哪了呢，不会在蹲主公吧。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 达摩 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="达摩"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="达摩"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/达摩/12345"/>
+                      <attribute NAME="match_uri" VALUE="7c9ed3e46c806b1d806520e5029837c8"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="达摩最喜欢蹲草丛了，他那么久不露面，应该是在蹲人了。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 铠 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="铠"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="铠"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/铠/12345"/>
+                      <attribute NAME="match_uri" VALUE="a473b4f3105aa82b25fdeb2f2ecb5cc7"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="我好久没有看到对面的铠了，真怕他躲在草里蹲人，主公要小心点。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 典韦 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="典韦"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="典韦"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/典韦/12345"/>
+                      <attribute NAME="match_uri" VALUE="cf8fffba2aa23014c74b934292458cf7"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="典韦不知道躲到哪里了，那么长时间不露面，主公要小心埋伏。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 曹操 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="曹操"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="曹操"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/曹操/12345"/>
+                      <attribute NAME="match_uri" VALUE="f0ae053d796db7f761e363d951d483b5"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公要小心对面的曹操，他不知道跑哪去了。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 通用 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有战士/通用/12345"/>
+                    <attribute NAME="match_uri" VALUE="29bf6e6143ce7bc9a9b2412951cf83ee"/>
+                    <attribute NAME="score" VALUE="30"/>
+                    <attribute NAME="interval" VALUE = "300"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="敌方战士长时间不见，主公小心埋伏。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 埋伏人中有法师 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="埋伏人中有法师"/>
+              <attribute NAME="element" VALUE="team_ambush_hero_roles"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="法师"/>
+              <!-- 按特定英雄分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按特定英雄分"/>
+                <attribute NAME="element" VALUE="team_ambush_hero_names"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="妲己|王昭君|安琪拉|小乔|不知火舞|甄姬"/>
+                <attribute NAME="set_match_to_element" VALUE="match_value"/>
+                <!-- 妲己 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="妲己"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="妲己"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/妲己/12345"/>
+                      <attribute NAME="match_uri" VALUE="45437b578e085560d70c89714cb8ba69"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="小妲己是出了名的草丛杀手，主公千万要小心草丛突然来的爱心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 王昭君 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="王昭君"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="王昭君"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/王昭君/12345"/>
+                      <attribute NAME="match_uri" VALUE="6fd4cfa8b10c4a14e0314417b8fef334"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="王昭君喜欢躲草丛冰冻别人，希望她别来埋伏主公。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 安琪拉 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="安琪拉"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="安琪拉"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/安琪拉/12345"/>
+                      <attribute NAME="match_uri" VALUE="adda3672e462b56f0006550463d71d55"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="安琪拉的一套技能的伤害很高，好久没看见他了，主公要小心他埋伏。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 小乔 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="小乔"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="小乔"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/小乔/12345"/>
+                      <attribute NAME="match_uri" VALUE="a728c95c02444d6c3c779631cceefaa5"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="敌方小乔不知去哪了，主公不要被蹲了，注意走位。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 不知火舞 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="不知火舞"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="不知火舞"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/不知火舞/12345"/>
+                      <attribute NAME="match_uri" VALUE="1800d2b1635146235fa4a12f2efd6687"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="对面不知火舞好久没有露面，不会突然从草丛跳出来吧，主公小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 甄姬 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="甄姬"/>
+                  <attribute NAME="element" VALUE="match_value"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="甄姬"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/甄姬/12345"/>
+                      <attribute NAME="match_uri" VALUE="6eef9d42b055560cc0db7a1a434376a7"/>
+                      <attribute NAME="score" VALUE="31"/>
+                      <attribute NAME="interval" VALUE = "300"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公小心，对面的甄姬不知道跑哪里去了，我怕他在埋伏，我来保护你吧。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <!-- 通用 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="通用"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人有法师/通用/12345"/>
+                    <attribute NAME="match_uri" VALUE="cd1949d557bb59fcdf4a46a67be109c7"/>
+                    <attribute NAME="score" VALUE="30"/>
+                    <attribute NAME="interval" VALUE = "90"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="敌方法师长时间不见，有可能在蹲草，主公小心埋伏。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 通用 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用/难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人/不是坦克辅助/通用/12345"/>
+                <attribute NAME="match_uri" VALUE="153e2e14ec6cae8c94bc4b0d4b143399"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "300"/>
+                <attribute NAME="global_interval" VALUE = "3600"/>
+                <attribute NAME="match_str" VALUE="主公注意小地图，有敌人消失很久了，你是团队主要输出者，很怕被敌人在暗中针对。"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+          <!-- 玩家是坦克辅助 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家是坦克辅助"/>
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_role"/>
+            <attribute NAME="operator" VALUE="include"/>
+            <attribute NAME="value" VALUE="坦克|辅助"/>
+            <!-- 通用 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家遭到埋伏/埋伏人/是坦克辅助/通用/难度12345"/>
+              <attribute NAME="element" VALUE="user_diffcult_level"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1|2|3|4|5"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-玩家遭到埋伏/埋伏人/通用/12345"/>
+                <attribute NAME="match_uri" VALUE="9e00877069570b331ac66cee3478d641"/>
+                <attribute NAME="score" VALUE="30"/>
+                <attribute NAME="interval" VALUE = "300"/>
+                <attribute NAME="global_interval" VALUE = "3600"/>
+                <attribute NAME="match_str" VALUE="主公要起到给队友探视野的作用，排除草丛或视野外，跃跃欲试，不怀好意的敌人"/>
+                <attribute NAME="tts_speed" VALUE="1.3"/>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- texing打龙 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="打龙"/>
+      <attribute NAME="element" VALUE="event"/>
+      <attribute NAME="operator" VALUE="eq"/>
+      <attribute NAME="value" VALUE="8"/>
+      <!-- 打主宰 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="打主宰"/>
+        <attribute NAME="element" VALUE="event_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="主宰"/>
+        <!-- 按视野可不可见 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="按视野可不可见"/>
+          <!-- 视野可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 我方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑5w内 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w内"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="10000：50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/我方打龙/主宰/我离龙坑5w内/12345"/>
+                    <attribute NAME="match_uri" VALUE="2c9ad2f85c2d2f2184624158bbbad6b5"/>
+                    <attribute NAME="score" VALUE="70"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，我方队友$(team_dragon_event_hero_names)正在打主宰，你可以关注一下，适当支援。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="neq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑2w-5w -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑2w-5w"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="20000:50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/主宰/我离龙坑2w到5w/12345"/>
+                    <attribute NAME="match_uri" VALUE="7054182e85a1b8079873b0c350e9c781"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打龙，要不要召集一下队友，不要让他们拿龙。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 我离龙坑5w外 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w外"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="gt"/>
+                <attribute NAME="value" VALUE="50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/主宰/我离龙坑5w外/12345"/>
+                    <attribute NAME="match_uri" VALUE="20f08567098259e4a71d6d8cf308224e"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打龙，你要保持谨慎，能反则反，不能反不要硬上。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 视野不可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野不可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 通用 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打主宰/视野不可见/12345"/>
+                  <attribute NAME="match_uri" VALUE="9d6903f470e04439ab5d1a9f213c3830"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "300"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公我感觉对面好像有人不见了，他去哪了，不会是去偷龙了吧。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方刺客不在视野内 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方刺客不在视野内"/>
+              <attribute NAME="element" VALUE="team_ambush_insigh_hero_names"/>
+              <attribute NAME="operator" VALUE="not_include"/>
+              <attribute NAME="value" VALUE="上官婉儿|李信|司马懿|元歌|裴擒虎|百里玄策|百里守约|孙悟空|橘右京|娜可露露|不知火舞|花木兰|兰陵王|韩信|貂蝉|李白|阿珂|赵云"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打龙/主宰/视野不可见/敌方刺客不在视野内/12345"/>
+                  <attribute NAME="match_uri" VALUE="8b5c4dfb9e611de1745175a3f0449404"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "360"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公，对面刺客不见了，我猜他不是在刷野埋伏，就是在偷龙。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 打暴君 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="打暴君"/>
+        <attribute NAME="element" VALUE="event_name"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="暴君"/>
+        <!-- 按视野可不可见 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="按视野可不可见"/>
+          <!-- 视野可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 我方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑5w内 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w内"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="10000：50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/我方打龙/暴君/我离龙坑5w内/12345"/>
+                    <attribute NAME="match_uri" VALUE="93f7cccb1fee4f3a9feab7390bfa03ae"/>
+                    <attribute NAME="score" VALUE="70"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，我方队友$(team_dragon_event_hero_names)正在打暴君，适当支援，争取拿到这一野区资源。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="neq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑2w-5w -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑2w-5w"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="20000:50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/暴君/我离龙坑2w到5w/12345"/>
+                    <attribute NAME="match_uri" VALUE="6f9a754847ea9d86239e016b10c8d555"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打暴君，要不要召集一下队友，干扰一下他们，别让他们太舒服了。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 我离龙坑5w外 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w外"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="gt"/>
+                <attribute NAME="value" VALUE="50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/暴君/我离龙坑5w外/12345"/>
+                    <attribute NAME="match_uri" VALUE="10927096c12e7ce6bc372c179d504acc"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打暴君，小心，保证自身安全最重要，能反则反，不能也不要勉强。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 视野不可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野不可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 通用 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打暴君/视野不可见/12345"/>
+                  <attribute NAME="match_uri" VALUE="66d3f5d72963a0e7edd0f83d8b3c6002"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "300"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公，对面好像有人消失在视野里了，他去哪了，不会是去偷暴君了吧。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方刺客不在视野内 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方刺客不在视野内"/>
+              <attribute NAME="element" VALUE="team_ambush_insigh_hero_names"/>
+              <attribute NAME="operator" VALUE="not_include"/>
+              <attribute NAME="value" VALUE="上官婉儿|李信|司马懿|元歌|裴擒虎|百里玄策|百里守约|孙悟空|橘右京|娜可露露|不知火舞|花木兰|兰陵王|韩信|貂蝉|李白|阿珂|赵云"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打龙/暴君/视野不可见/敌方刺客不在视野内/12345"/>
+                  <attribute NAME="match_uri" VALUE="45ea4e812bd23e868bb0279014f49fd7"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "360"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公，对面刺客不见了，主公小心被埋伏了，多注意野区以及龙坑的视野。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 打黑暗暴君 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="打黑暗暴君"/>
+        <attribute NAME="element" VALUE="event_name"/>
+        <attribute NAME="operator" VALUE="eq"/>
+        <attribute NAME="value" VALUE="黑暗暴君"/>
+        <!-- 按视野可不可见 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="按视野可不可见"/>
+          <!-- 视野可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 我方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="eq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑5w内 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w内"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="10000:50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/我方打龙/黑暗暴君/我离龙坑5w内/12345"/>
+                    <attribute NAME="match_uri" VALUE="d165afb03f8dd127d2cfcdb646858dae"/>
+                    <attribute NAME="score" VALUE="70"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，我方队友$(team_dragon_event_hero_names)正在挑战黑暗暴君，及时支援，如果能够拿下这条黑暗暴君，对我方增益很大。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方打龙 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方打龙"/>
+              <attribute NAME="element" VALUE="event_camp"/>
+              <attribute NAME="operator" VALUE="neq"/>
+              <attribute NAME="compare_element" VALUE="hero_camp"/>
+              <!-- 我离龙坑2w-5w -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑2w-5w"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="range"/>
+                <attribute NAME="value" VALUE="20000:50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/黑暗暴君/我离龙坑2w到5w/12345"/>
+                    <attribute NAME="match_uri" VALUE="3d35ea7232a04be6b46c866e1e7c3d9b"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打黑暗暴君，好像不能让他们那么舒服拿下啊，要好好想想办法了。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 我离龙坑5w外 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我离龙坑5w外"/>
+                <attribute NAME="element" VALUE="team_dragon_event_me_distance"/>
+                <attribute NAME="operator" VALUE="gt"/>
+                <attribute NAME="value" VALUE="50000"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-视野可见/敌方打龙/黑暗暴君/我离龙坑5w外/12345"/>
+                    <attribute NAME="match_uri" VALUE="06e14b9c9efaa8278e4ee9d413cc3daa"/>
+                    <attribute NAME="score" VALUE="71"/>
+                    <attribute NAME="interval" VALUE = "120"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="主公，敌方$(team_dragon_event_hero_names)正在打黑暗暴君，小心，黑暗暴君能够增益全队的输出，是很重要的野区资源。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 视野不可见 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="视野不可见"/>
+            <attribute NAME="element" VALUE="team_dragon_event_dragon_insigh"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 通用 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="通用"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打黑暗暴君/视野不可见/12345"/>
+                  <attribute NAME="match_uri" VALUE="53f026138d9d1a5cc1732feddf658d5b"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "300"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公，对面好像有人消失在视野里了，他去哪了，黑暗暴君已经刷新，对面不会是蠢蠢欲动了吧。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+            <!-- 敌方刺客不在视野内 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="敌方刺客不在视野内"/>
+              <attribute NAME="element" VALUE="team_ambush_insigh_hero_names"/>
+              <attribute NAME="operator" VALUE="not_include"/>
+              <attribute NAME="value" VALUE="上官婉儿|李信|司马懿|元歌|裴擒虎|百里玄策|百里守约|孙悟空|橘右京|娜可露露|不知火舞|花木兰|兰陵王|韩信|貂蝉|李白|阿珂|赵云"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-正在打龙/黑暗暴君/视野不可见/敌方刺客不在视野内/12345"/>
+                  <attribute NAME="match_uri" VALUE="b836008813fb11e131b28e78e64016d7"/>
+                  <attribute NAME="score" VALUE="10"/>
+                  <attribute NAME="interval" VALUE = "360"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公，对面刺客不见了，您要多加小心，保护自己，关注一下野区资源动态，小心对面偷发育。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <!-- texing兵线预警 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="zhiqiang兵线预警"/>
+      <attribute NAME="element" VALUE="event"/>
+      <attribute NAME="operator" VALUE="eq"/>
+      <attribute NAME="value" VALUE="49"/>
+      <!-- 兵线预警位置 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="兵线预警位置"/>
+        <!-- 我方上路 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方上路1塔"/>
+          <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="我方上路"/>
+          <!-- 1塔在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="1塔在"/>
+            <attribute NAME="element" VALUE="upload_1tower_alive"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置是1塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置是1塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1塔"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-兵线预警/兵线在上路1塔/周围无我方英雄/上路1塔还在/12345"/>
+                  <attribute NAME="match_uri" VALUE="1befa0b66bc7ff29aa56dfc54adbf83b"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="危险危险，主公我方上路1塔的兵线不好，你可以去清理一下。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 1塔不在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔不在"/>
+            <attribute NAME="element" VALUE="upload_1tower_alive"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置在2塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置在2塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="2塔"/>
+              <!-- 2塔在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔在"/>
+                <attribute NAME="element" VALUE="upload_2tower_alive"/>
+                <attribute NAME="operator" VALUE="eq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-兵线到达上路1塔/1塔不在/2塔在/12345"/>
+                    <attribute NAME="match_uri" VALUE="1b3988230435be205a5c3cbe8a05bf51"/>
+                    <attribute NAME="score" VALUE="80"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="危险啊危险，上路2塔的兵线不太好，主公要不要去清理一下。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 2塔不在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔不在"/>
+                <attribute NAME="element" VALUE="upload_2tower_alive"/>
+                <attribute NAME="operator" VALUE="neq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <!-- 2塔附近有敌方英雄1人 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近的敌方英雄数"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="1"/>
+                  <!-- 是带线英雄 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是带线英雄"/>
+                    <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_names"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="程咬金|哪吒|刘邦|韩信|庄周"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-兵线预警/上路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方带线英雄/12345"/>
+                        <attribute NAME="match_uri" VALUE="5f233e37905bcf80e6a2795b4510b2c1"/>
+                        <attribute NAME="score" VALUE="80"/>
+                        <attribute NAME="interval" VALUE = "360"/>
+                        <attribute NAME="global_interval" VALUE = "3600"/>
+                        <attribute NAME="match_str" VALUE="对面的$(team_soldier_danger_nearby_enemy_hero_names)好像在我们上路2塔附近，不会想去带线推高地吧，主公去看看。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 通用 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/上路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方英雄/通用/12345"/>
+                      <attribute NAME="match_uri" VALUE="c5eaa0b8fff491e7d112208eb17d794f"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公，上路二塔的兵线不太好，要想办法整理一下，不过刚刚我好像看到$(team_soldier_danger_nearby_enemy_hero_names)在附近。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 2塔附近没有敌方英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近没有敌方英雄"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="0"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/上路2塔不在/2塔附近兵线周围无我方英雄/无敌方英雄/12345"/>
+                      <attribute NAME="match_uri" VALUE="c723e00cf84468b98b989496442978d3"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "360"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公上路二塔的兵线太差了，要想办法赶紧去清兵了。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 我方中路 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方中路1塔"/>
+          <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="我方中路"/>
+          <!-- 1塔在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔在"/>
+            <attribute NAME="element" VALUE="midload_1tower_alive"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置是1塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置是1塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1塔"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-兵线预警/兵线在中路1塔/周围无我方英雄/中路1塔还在/12345"/>
+                  <attribute NAME="match_uri" VALUE="624195e7a32e03a944c0b290d7d12096"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="主公我方中路1塔没人防守，中路的位置很重要，要多加小心。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 1塔不在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔不在"/>
+            <attribute NAME="element" VALUE="midload_1tower_alive"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置在2塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置在2塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="2塔"/>
+              <!-- 2塔在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔在"/>
+                <attribute NAME="element" VALUE="midload_2tower_alive"/>
+                <attribute NAME="operator" VALUE="eq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-兵线到达中路2塔/1塔不在/2塔在/12345"/>
+                    <attribute NAME="match_uri" VALUE="fcfd1a50ddc2a244339e6d069914ab7c"/>
+                    <attribute NAME="score" VALUE="80"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="中路2塔的兵线不太好，塔还是十分重要的，要多注意运营。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 2塔不在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔不在"/>
+                <attribute NAME="element" VALUE="upload_2tower_alive"/>
+                <attribute NAME="operator" VALUE="neq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <!-- 2塔附近有敌方英雄1人 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近的敌方英雄数"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="1"/>
+                  <!-- 是带线英雄 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是带线英雄"/>
+                    <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_names"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="程咬金|哪吒|刘邦|韩信|庄周"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-兵线预警/中路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方带线英雄/12345"/>
+                        <attribute NAME="match_uri" VALUE="8b82c3030618bf064dfe47b8c11bad1c"/>
+                        <attribute NAME="score" VALUE="80"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="global_interval" VALUE = "3600"/>
+                        <attribute NAME="match_str" VALUE="对面的$(team_soldier_danger_nearby_enemy_hero_names)带线推塔能力很强，中路2塔附近兵线不好，要小心他。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 通用 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/中路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方英雄/通用/12345"/>
+                      <attribute NAME="match_uri" VALUE="fd03a0ddd49d5cd6da9aeb29d2b8aaf5"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公，中路二塔的兵线不太好，要想办法整理一下，不过刚刚好像$(team_soldier_danger_nearby_enemy_hero_names)在那附近露面了，要小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 2塔附近没有敌方英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近没有敌方英雄"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="0"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/中路2塔不在/2塔附近兵线周围无我方英雄/无敌方英雄/12345"/>
+                      <attribute NAME="match_uri" VALUE="d88c0c5d109b34877786ba44cb5750f6"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公中路的兵线太差了，就快压进高地了，一定要小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 我方下路 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方下路1塔"/>
+          <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="我方下路"/>
+          <!-- 1塔在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔在"/>
+            <attribute NAME="element" VALUE="download_1tower_alive"/>
+            <attribute NAME="operator" VALUE="eq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置是1塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置是1塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="1塔"/>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-兵线预警/兵线在下路1塔/周围无我方英雄/下路1塔还在/12345"/>
+                  <attribute NAME="match_uri" VALUE="163a3676f37240e5a8af32a262dc3650"/>
+                  <attribute NAME="score" VALUE="80"/>
+                  <attribute NAME="interval" VALUE = "180"/>
+                  <attribute NAME="global_interval" VALUE = "3600"/>
+                  <attribute NAME="match_str" VALUE="下路一塔的兵线主公要多注意了，要分心清理一下了。"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 1塔不在 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="塔不在"/>
+            <attribute NAME="element" VALUE="download_1tower_alive"/>
+            <attribute NAME="operator" VALUE="neq"/>
+            <attribute NAME="value" VALUE="1"/>
+            <!-- 预警位置在2塔 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="预警位置在2塔"/>
+              <attribute NAME="element" VALUE="team_soldier_danger_location_name"/>
+              <attribute NAME="operator" VALUE="include"/>
+              <attribute NAME="value" VALUE="2塔"/>
+              <!-- 2塔在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔在"/>
+                <attribute NAME="element" VALUE="download_2tower_alive"/>
+                <attribute NAME="operator" VALUE="eq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-兵线到达下路2塔/1塔不在/2塔在/12345"/>
+                    <attribute NAME="match_uri" VALUE="50f01362ca827b7cac1e15215a093943"/>
+                    <attribute NAME="score" VALUE="80"/>
+                    <attribute NAME="interval" VALUE = "180"/>
+                    <attribute NAME="global_interval" VALUE = "3600"/>
+                    <attribute NAME="match_str" VALUE="多注意下路兵线的运营，敌方的小兵已经到下路二塔了。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 2塔不在 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="2塔不在"/>
+                <attribute NAME="element" VALUE="download_2tower_alive"/>
+                <attribute NAME="operator" VALUE="neq"/>
+                <attribute NAME="value" VALUE="1"/>
+                <!-- 2塔附近有敌方英雄1人 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近的敌方英雄数"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="1"/>
+                  <!-- 是带线英雄 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="是带线英雄"/>
+                    <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_names"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="程咬金|哪吒|刘邦|韩信|庄周"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345"/>
+                      <attribute NAME="element" VALUE="user_diffcult_level"/>
+                      <attribute NAME="operator" VALUE="include"/>
+                      <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-兵线预警/下路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方带线英雄/12345"/>
+                        <attribute NAME="match_uri" VALUE="630ce3bc8d2747e11ab4f43107014f2d"/>
+                        <attribute NAME="score" VALUE="80"/>
+                        <attribute NAME="interval" VALUE = "180"/>
+                        <attribute NAME="global_interval" VALUE = "3600"/>
+                        <attribute NAME="match_str" VALUE="我刚刚看到对面的$(team_soldier_danger_nearby_enemy_hero_names)在下路徘徊，他应该是要带线牵扯，主公要多注意下路兵线。"/>
+                        <attribute NAME="tts_speed" VALUE="1.3"/>
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 通用 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/下路2塔不在/2塔附近兵线周围无我方英雄/有一个敌方英雄/通用/12345"/>
+                      <attribute NAME="match_uri" VALUE="db91b49fee9164a412e0e053197e76ec"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="我好像在下路2塔的位置看到了$(team_soldier_danger_nearby_enemy_hero_names)，那附近兵线不好，主公小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+                <!-- 2塔附近没有敌方英雄 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="2塔附近没有敌方英雄"/>
+                  <attribute NAME="element" VALUE="team_soldier_danger_nearby_enemy_hero_counts"/>
+                  <attribute NAME="operator" VALUE="eq"/>
+                  <attribute NAME="value" VALUE="0"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345"/>
+                    <attribute NAME="element" VALUE="user_diffcult_level"/>
+                    <attribute NAME="operator" VALUE="include"/>
+                    <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-兵线预警/下路2塔不在/2塔附近兵线周围无我方英雄/无敌方英雄/12345"/>
+                      <attribute NAME="match_uri" VALUE="09b11b0ebc17dae18599b84b70f1f9e8"/>
+                      <attribute NAME="score" VALUE="80"/>
+                      <attribute NAME="interval" VALUE = "180"/>
+                      <attribute NAME="global_interval" VALUE = "3600"/>
+                      <attribute NAME="match_str" VALUE="主公，下路的兵线有点差，再不处理就要逼近高地了，你千万小心。"/>
+                      <attribute NAME="tts_speed" VALUE="1.3"/>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

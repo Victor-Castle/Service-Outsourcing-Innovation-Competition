@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据"/>
+    <attribute NAME="sub_cond_mutex" VALUE="0"/>
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="行为策略点"/>
+      <attribute NAME="element" VALUE="event"/>
+      <attribute NAME="operator" VALUE="eq"/>
+      <attribute NAME="value" VALUE="27"/>
+      <!-- 清野 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是我方野区"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="我方上方野区|我方下方野区"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/清野"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去$(match_value)半野区，清野防入侵|$(match_value)半区的野怪留着干嘛，快去清掉|对付敌人入侵野区的最好办法就是一个野怪不留，看看看，$(match_value)半野区的野怪留着干嘛，快去清理掉"/>
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 反野敌方野区 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是敌方野区"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="敌方上方野区|敌方下方野区"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/反野"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去敌方$(match_value)半野区，试试能不能入侵抢夺资源|主公偷偷去对面$(match_value)半野区逛一逛，偷到东西就是赚|主公可以去对面的$(match_value)半野区扫荡一波，放心，稳赚不赔"/>
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方buff -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是敌方buff"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="敌方红buff区域|敌方蓝buff区域"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是红还是下蓝"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="红|蓝"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/敌方红蓝"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去敌方$(match_value)buff区，入侵野区，抢夺buff|去敌方的$(match_value)buff区转转，帮他们照顾下这个$(match_value)|敌方$(match_value)区走一走，抢个buff咱就走"/>
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 我方buff -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是我方buff"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="我方红buff区域|我方蓝buff区域"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是红还是下蓝"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="红|蓝"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/我方红蓝"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去我方$(match_value)buff区，保护野区，控制buff|我们$(match_value)区还是要守护一下的，这个$(match_value)buff可不能随便给出去|主公冲鸭，守护$(match_value)buff，人人有责"/>
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 主宰 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="大龙" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="大龙区域"/>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="-问答/英雄行为/主宰"/>
+          <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+          <attribute NAME="set_value" VALUE="主公现在最好去大龙区，有机会拿下大龙，别给对面机会|大龙区看一看，打掉大龙血赚，打不掉也不亏，反正别让对面拿了|去大龙区逛一会儿，有机会打大龙就不要手软，这个大龙别让对面有机会拿下"/>
+          <attribute NAME="set_element_timeout" VALUE="15000"/>
+        </node>
+      </node>
+      <!-- 暴君 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="小龙" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="小龙区域"/>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="-问答/英雄行为/暴君"/>
+          <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+          <attribute NAME="set_value" VALUE="主公现在最好去暴君区，找机会拿下暴君，别让给对面|打下暴君给你暴富，多去暴君区走一走，拿下来最好不过|多在暴君区转一转，没准就找到机会拿下一条暴君" />
+          <attribute NAME="set_element_timeout" VALUE="15000"/>
+        </node>
+      </node>
+      <!-- 我方1塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在我方1塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="我方上路1塔|我方中路1塔|我方下路1塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/1塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去我方$(match_value)路1塔防守一波，保护防御塔|主公去$(match_value)路一塔守一守，掉了一塔，气势会被压在下风|防守防守，$(match_value)路1塔有空挡，主公麻溜去，守下一塔" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 我方2塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在我方2塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="我方上路2塔|我方中路2塔|我方下路2塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/我方2塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去我方$(match_value)路2塔防守，2塔被推掉就被动了|主公去守$(match_value)路2塔，这个2塔掉了，高地就露出来了，这样不妙啊|对面欺人太甚了啊，都打到2塔了，主公去$(match_value)守住2塔" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 我方3塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在我方3塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="我方上路3塔|我方中路3塔|我方下路3塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/我方3塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去我方$(match_value)路高地塔防守，高地如果被退兵线的压力会应接不暇|$(match_value)路高地可不能失守啊，主公快去清兵守塔|头可断血可流，$(match_value)路高地必须守，就是现在立刻马上，去$(match_value)路守高地" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方1塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在敌方1塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="敌方上路1塔|敌方中路1塔|敌方下路1塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/敌方1塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去敌方$(match_value)路1塔，找机会推掉加快节奏|敌方的$(match_value)路一塔趁早拔掉，立在那里好碍眼|主公到敌方$(match_value)路一塔等待时机，一举推掉" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方2塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在敌方2塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="敌方上路2塔|敌方中路2塔|敌方下路2塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/敌方2塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去推敌方$(match_value)路2塔，对敌方高低的威胁大大增加|我们要威胁一下敌方$(match_value)路二塔，这个重任只能靠主公了|主公去上路，敌方的上路二塔趁早拿下，才能威胁高地" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 敌方3塔 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置在敌方3塔"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="敌方上路3塔|敌方中路3塔|敌方下路3塔"/>
+        <!-- 具体是上、中还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上、中还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|中|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/敌方3塔"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去敌方$(match_value)路高地，找机会拿下，步步运营，运筹帷幄|主公是时候干些大事了，去把对面$(match_value)路高地拿下，展示一下自己的实力|主公快去$(match_value)路，攻占敌方高地，先下一城" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 上下路河道草丛 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是上下路河道草丛"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="上路河道草丛|下路河道草丛"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/河道"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去$(match_value)河道草丛，抢占视野，赢得团战先机|主公去站站$(match_value)河道草丛，给队友提供些视野|主公看到了河道$(match_value)方的草丛了么？先下手为强，站在那里抢占视野，打团偷袭好有个先手时机" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 中路上下河道草丛 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="策略位置名字是中路上下河道草丛"/>
+        <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+        <attribute NAME="operator" VALUE="include"/>
+        <attribute NAME="value" VALUE="中路上方河道草丛|中路下方河道草丛"/>
+        <!-- 具体是上还是下 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="具体是上还是下"/>
+          <attribute NAME="element" VALUE="team_strategy_pos_name"/>
+          <attribute NAME="operator" VALUE="include"/>
+          <attribute NAME="value" VALUE="上|下"/>
+          <attribute NAME="set_match_to_element" VALUE="match_value"/>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="-问答/英雄行为/中路上下草丛"/>
+            <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+            <attribute NAME="set_value" VALUE="主公现在最好去$(match_value)河道草丛，抢占视野，赢得团战先机|主公去站站中路$(match_value)河道草丛，给队友提供些视野" />
+            <attribute NAME="set_element_timeout" VALUE="15000"/>
+          </node>
+        </node>
+      </node>
+      <!-- 我方水晶 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="位置是我方水晶" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="我方水晶" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="-问答/英雄行为/我方水晶/没有敌方英雄/12345"/>
+          <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+          <attribute NAME="set_value" VALUE="主公现在最好去我方水晶下，保护水晶，防止被偷|我方水晶不安全，主公该去保护一下|我们的水晶有被偷的风险，主公现在最好回去防守" />
+        </node>
+      </node>
+      <!-- 敌方水晶 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="位置是敌方水晶" />
+        <attribute NAME="element" VALUE="team_strategy_pos_name" />
+        <attribute NAME="operator" VALUE="include" />
+        <attribute NAME="value" VALUE="敌方水晶" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="-问答/英雄行为/敌方水晶/没有敌方英雄/12345"/>
+          <attribute NAME="set_element" VALUE="set_what_should_i_do"/>
+          <attribute NAME="set_value" VALUE="主公现在快去推敌方水晶，一举拿下胜利|对面水晶暴露在外，主公快去破坏，胜利马上打手啦|主公现在去打爆对面水晶，胜利由主公掌握" />
+          <attribute NAME="set_element_timeout" VALUE="15000"/>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

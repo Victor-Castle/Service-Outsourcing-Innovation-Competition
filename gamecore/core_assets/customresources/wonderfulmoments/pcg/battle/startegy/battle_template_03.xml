@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 秒杀:ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="秒杀" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="37" />
+      <!-- 我完成秒杀 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="对面被秒" />
+        <attribute NAME="element" VALUE="event_camp" />
+        <attribute NAME="operator" VALUE="neq" />
+        <attribute NAME="compare_element" VALUE="hero_camp" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我杀的人" />
+          <attribute NAME="element" VALUE="event_kill_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <!-- 我输出排名第一  -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我输出排名第一" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_hurt_level" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/我秒杀/我输出最高/12345" />
+                <attribute NAME="match_uri" VALUE="d7ddd7fb644d099049c6bfb126acf64c"/>
+                <attribute NAME="score" VALUE="90" />
+                <attribute NAME="interval" VALUE="60" />
+                <attribute NAME="match_str" VALUE="不愧是全队的输出担当，拿下一个人头都是眨眼之间。|今天算是在主公这里，见识到了传说中的血条消失术了|这就是输出爆表，全队领跑的$(hero_name)该有的输出吗，太恐怖了。|主公简直就是一台输出机器，每一下输出都让敌人痛苦|主公的$(hero_name)打出了狂暴的输出，峡谷中的灭霸！|敌人血条瞬间变空，您的这个输出太可怕了|输出太爆炸了，敌人毫无还手之力|主公瞬间打出高额输出，实力超强！" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+              <attribute NAME="element" VALUE="user_diffcult_level" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="1|2|3|4|5" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="-鼓励/我秒杀/我输出最高音频/12345" />
+                <attribute NAME="match_uri" VALUE="0f41cc05a25e606785d026161b84151d"/>
+                <attribute NAME="score" VALUE="91" />
+                <attribute NAME="interval" VALUE="9999" />
+                <attribute NAME="match_str" VALUE="" />
+                <attribute NAME="tts_speed" VALUE="1.3" />
+              </node>
+            </node>
+          </node>
+          <!-- 我人头排名第一 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我人头排名前二" />
+            <attribute NAME="element" VALUE="team_hero_$(heroid)_kill_level" />
+            <attribute NAME="operator" VALUE="lte" />
+            <attribute NAME="value" VALUE="2" />
+            <!-- 我的人头数多 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我的人头数多" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill" />
+              <attribute NAME="operator" VALUE="gte" />
+              <attribute NAME="value" VALUE="8" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-鼓励/我秒杀/我人头很多/12345" />
+                  <attribute NAME="match_uri" VALUE="abb90dc8e274990fce002f6ee12b9db5"/>
+                  <attribute NAME="score" VALUE="90" />
+                  <attribute NAME="interval" VALUE="60" />
+                  <attribute NAME="match_str" VALUE="手起刀落，干脆利落，难怪可以拿这么多人头|轻松秒杀敌人，主公的操作天秀|这简直就是主公的个人刺杀秀|收割人头从不手软，主公的实力毋庸置疑|杀人于无形之中，对手瑟瑟发抖|主公的刺杀秀太精彩了，敌人毫无还手之力" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/击杀/我秒杀/12345" />
+              <attribute NAME="match_uri" VALUE="76618fc134bf673179e5f0e9b251ce29"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="15" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="手速惊人，伤害爆炸，已经见人就能秒了|天下武功，唯快不破，看来$(event_hero_name)对$(event_kill_hero_name)的伤害一无所知啊|来去如电，杀人如麻，见人就秒，厉害了|看来对面的$(event_hero_name)怕是不知道您$(event_kill_hero_name)的伤害有多高|对面的$(event_hero_name)怕是连水晶都不敢出了|您这伤害看不懂啊，厉害啊|咦，对面$(event_hero_name)是没有血条的吗？被您瞬间秒杀，厉害|一刀就把对面秒了，不愧是王者$(hero_name)|瞬间秒杀，这完美的连招您是怎么做到的？|秒天秒地秒空气，好爆炸的伤害" />
+            </node>
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我秒人计数" />
+          <attribute NAME="element" VALUE="event_kill_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <attribute NAME="statistic_operator" VALUE="eq" />
+          <attribute NAME="statistic_value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-鼓励/击杀/我多次秒杀/12345" />
+              <attribute NAME="match_uri" VALUE="f40bc79dc6f949eed05444a1eea5c8ff"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="60" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="主公已经能秒全场了，哪个不知死活的敢出现，分分钟秒掉没商量|完全进入到主公的秒杀节奏了，感觉对面来10个也可以照杀不误|对面出多少肉装，都抵不过您的伤害，您已经杀飘了|对面去哪都躲着您，遇到您都是被您秒杀的节奏|已经到达秒天秒地秒空气的状态了，厉害|看您这伤害，下一波可以再来多次戏剧性的$(event_name)了|神挡杀神，佛挡杀佛，见谁秒谁|主公您的气场太强大了，对面没有谁敢正面和您对刚了|您这般行云流水的秒杀，是家常便饭了吗？好厉害|这简直是在屠杀对面，我只能给您六六六" />
+            </node>
+          </node>
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="音频难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-音频/鼓励/击杀/我多次秒杀/12345" />
+              <attribute NAME="match_uri" VALUE="79b112a46b122e9ac24cfb43e06a9092"/>
+              <attribute NAME="score" VALUE="91" />
+              <attribute NAME="interval" VALUE="9999" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="主公已经能秒全场了" />
+              <attribute NAME="audio" VALUE="A12" />
+              <attribute NAME="audio_play" VALUE="running:-0.5" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我被秒 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我被秒" />
+        <attribute NAME="element" VALUE="event_camp" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="compare_element" VALUE="hero_camp" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我被杀了" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-安抚/击杀/我被秒/12345" />
+              <attribute NAME="match_uri" VALUE="b0bb34931c54d1181009a05f9e5c02e3"/>
+              <attribute NAME="score" VALUE="90" />
+              <attribute NAME="interval" VALUE="15" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="$(event_kill_hero_name)伤害有点高，您要认怂了，心态不要爆炸|$(event_kill_hero_name)怎么这么肥了，伤害好爆炸啊，您要抓紧时间发育，避免$(event_kill_hero_name)下次再秒您|稳住，多跟队友走一起，好好发育|想不到啊，对面$(event_kill_hero_name)伤害怎么这么高，怂一点|对面$(event_kill_hero_name)爆发太高，避免正面硬刚|这种局势，多看看小地图，关注对面$(event_kill_hero_name)的位置，减少被秒的可能性，别慌稳住|什么大风大浪没见过，只要您稳住发育，到了后期再教$(event_kill_hero_name)做人|打团时，多注意站位，小心点就好|主公，只要您团战注意对面$(event_kill_hero_name)的位置，$(event_kill_hero_name)就很难再秒您了，稳住" />
+            </node>
+          </node>
+        </node>
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我被秒计数" />
+          <attribute NAME="element" VALUE="event_hero_name" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="compare_element" VALUE="hero_name" />
+          <attribute NAME="statistic_operator" VALUE="eq" />
+          <attribute NAME="statistic_value" VALUE="3" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="难度12345" />
+            <attribute NAME="element" VALUE="user_diffcult_level" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="1|2|3|4|5" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-安抚/击杀/我多次被秒/12345" />
+              <attribute NAME="match_uri" VALUE="cf7847d265acaca51046563e497b8ccf"/>
+              <attribute NAME="score" VALUE="100" />
+              <attribute NAME="interval" VALUE="60" />
+              <attribute NAME="tts_speed" VALUE="1.3" />
+              <attribute NAME="match_str" VALUE="怂住怂住，感觉露头就被秒|对面这伤害有点不科学，好像都在针对主公啊，不要灰心，稳住心态|要认怂了，多跟团，小心给对面$(event_kill_hero_name)再秒掉|心态不要爆炸，只要不放弃，还能打，打钱发育，跟紧队友抱团|没事的，出点肉装，撑撑血量|只要主公不放弃，守好塔，继续发育，虽被秒了很多次，心态也要稳住，这是个推塔游戏，加油|坚持住，还能打，好好发育，只要塔在就还剩一线希望|学会避开对面的$(event_kill_hero_name)，防止再次被秒，影响自己发育|多次被秒了，也不要灰心，稳住心态，好好继续发育，多注意$(event_kill_hero_name)的位置，尽量避开|被秒了这么多次，怂一点，跟队友一起走，不要太慌哦" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

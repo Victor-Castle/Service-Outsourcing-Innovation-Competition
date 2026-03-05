@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="src" id="0" isTemp="false" />
+    <TemplateObject objectName="atker" id="1" isTemp="false" />
+    <TemplateObject objectName="camera" id="2" isTemp="false" />
+    <TemplateObject objectName="camerRoot" id="3" isTemp="false" />
+    <TemplateObject objectName="boss" id="4" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="8.000" loop="false">
+    <Track trackName="SwitchCameraDuration0" eventType="SwitchCameraDuration" guid="1a9403f9-29be-4196-aa10-a9c140f13d21" enabled="false" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.700" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SwitchCameraDuration" time="0.000" length="2.000" isDuration="true" guid="26f0f51d-7a23-42a0-85ae-54086ece2fb5">
+        <TemplateObject name="cameraId" objectName="camera" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="2000" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SendGameEventTick0" eventType="SendGameEventTick" guid="d8997c67-f7a7-45b2-b371-7993eb7f331f" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.700" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SendGameEventTick" time="2.016" isDuration="false" guid="793bf3aa-3d05-4ba9-b633-2e1ebbc04fef">
+        <Enum name="eventType" value="0" refParamName="" useRefParam="false">
+          <uint name="游戏结束" />
+          <uint name="战斗结束" />
+          <uint name="准备开战" />
+          <uint name="开战" />
+        </Enum>
+        <TemplateObject name="eventSrcId" objectName="src" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="eventAtkerId" objectName="atker" id="1" isTemp="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick0" eventType="PlayAnimationTick" guid="1e255b90-ea4d-44db-9bc9-8cb45b72f966" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.233" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="0.000" isDuration="false" guid="677e7913-5a05-44c7-856e-595be4f82d9f">
+        <TemplateObject name="targetId" objectName="boss" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Dead" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.100" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="1" refParamName="" useRefParam="false" />
+        <bool name="loop" value="false" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick0" eventType="PlaySoundTick" guid="9c1cf7f0-e403-4009-99d2-670eb92fd36b" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.667" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="0.000" isDuration="false" guid="3ed64038-90cb-4645-b469-d667a77e6679">
+        <TemplateObject name="targetId" objectName="boss" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_XiaoLong_Dead" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TimeScalerDuration0" eventType="TimeScalerDuration" guid="fc1481a7-a368-4cf9-bf17-d9e70d31ded5" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.683" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TimeScalerDuration" time="0.000" length="1.500" isDuration="true" guid="6a1da7c3-2bbe-4c10-9756-81750cae10b3">
+        <float name="TimeScale" value="0.500" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="RadialBlurDuration0" eventType="RadialBlurDuration" guid="3d1f4bb4-29ac-4a4b-8047-28ba2c3023ba" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.067" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="RadialBlurDuration" time="0.000" length="1.500" isDuration="true" guid="d5726877-e796-4dd7-8d6f-00e36b21b856">
+        <float name="falloffExp" value="2.200" refParamName="" useRefParam="false" />
+        <float name="blurScale" value="50.000" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="刷野热点策略点" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="27" />
+      <!-- 时间6分钟以后 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="时间6分钟以后"/>
+        <attribute NAME="element" VALUE="game_time"/>
+        <attribute NAME="operator" VALUE="gt"/>
+        <attribute NAME="value" VALUE="360"/>
+        <!-- 刷野 -->
+        <!-- 策略位置名字是 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="策略位置名字是我方野区" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="我方上方野区|我方下方野区" />
+          <!-- 我的位置离策略距离远 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我的位置离策略距离远" />
+            <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="15000" />
+            <!-- 有野怪可以打 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="有野怪可以打" />
+              <attribute NAME="element" VALUE="team_strategy_pos_has_monster" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <!-- 我是坦克辅助 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是坦克辅助" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="坦克|辅助" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/我方刷野/距离远/坦克辅助/345"/>
+                    <attribute NAME="match_uri" VALUE="12d6c9deaa5a707a6743a1ac361e971f"/>
+                    <attribute NAME="score" VALUE="20"/>
+                    <attribute NAME="interval" VALUE = "300"/>
+                    <attribute NAME="match_str" VALUE="主公，注意保护我方野区资源。|我方野区资源需要保护。|保护我方野区资源，给到C位英雄。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+              <!-- 我不是坦克辅助 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我不是坦克辅助" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="value" VALUE="坦克|辅助" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345"/>
+                  <attribute NAME="element" VALUE="user_diffcult_level"/>
+                  <attribute NAME="operator" VALUE="include"/>
+                  <attribute NAME="value" VALUE="3|4|5"/>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/我方刷野/距离远/非坦克辅助/345"/>
+                    <attribute NAME="match_uri" VALUE="13660fa7b4a152185aa3f2d74b34e87e"/>
+                    <attribute NAME="score" VALUE="20"/>
+                    <attribute NAME="interval" VALUE = "300"/>
+                    <attribute NAME="match_str" VALUE="野区资源很宝贵，千万别浪费|野区资源不要浪费，经济是一点一点刷起来的。|珍贵的野区资源是峡谷给到召唤师们的礼物。"/>
+                    <attribute NAME="tts_speed" VALUE="1.3"/>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!--反野-->
+        <!-- 策略位置名字是 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="策略位置名字是敌方野区" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="敌方上方野区|敌方下方野区" />
+          <!-- 我的位置离策略距离远 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我的位置离策略距离远" />
+            <attribute NAME="element" VALUE="team_strategy_pos_distance" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="15000" />
+            <!-- 有野怪可以打 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="有野怪可以打" />
+              <attribute NAME="element" VALUE="team_strategy_pos_has_monster" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/敌方刷野/距离远/345"/>
+                  <attribute NAME="match_uri" VALUE="1e89b4c5369de7ddeea4d368d715d606"/>
+                  <attribute NAME="score" VALUE="20"/>
+                  <attribute NAME="interval" VALUE = "300"/>
+                  <attribute NAME="match_str" VALUE="敌方的野区资源同样珍贵，主公千万别错过|敌方野区资源也可化为己用，这是拉开经济差距的方法之一"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

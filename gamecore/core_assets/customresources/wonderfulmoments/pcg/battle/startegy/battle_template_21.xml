@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 僵持 -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="僵持" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="32" />
+      <!-- 时间到后期的播报 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="时间在6分钟后" />
+        <attribute NAME="element" VALUE="game_time" />
+        <attribute NAME="operator" VALUE="gt" />
+        <attribute NAME="value" VALUE="360" />
+      </node>
+      <!-- 我附近有敌人 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我附近有敌人" />
+        <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+        <attribute NAME="operator" VALUE="range" />
+        <attribute NAME="value" VALUE="1:2" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="难度12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="附近有1到两个人" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-攻略/陷入僵持/附近有1到两个人/12345" />
+              <attribute NAME="match_uri" VALUE="eda1d4c28f8d771f575b6020ab8e1d2a"/>
+              <attribute NAME="score" VALUE="10" />
+              <attribute NAME="interval" VALUE="150" />
+              <attribute NAME="tts_speed" VALUE="1.4" />
+              <attribute NAME="match_str" VALUE="果断点，不能上就去发育|又对上了，不能打就果断撤，这时候僵持是没有意义的打不了就去发育，这么浪费时间可不好|在这僵持毫无意义，去带线打野是更好的选择|不要在这里盲目僵持，打不起来就去发育|别在这里僵持了，发育要紧啊|别发呆僵持了，撤退去发育" />
+            </node>
+          </node>
+        </node>
+      </node>
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我附近没有敌人" />
+        <attribute NAME="element" VALUE="hero_nearby_enemy_count" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="0" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="难度12345" />
+          <attribute NAME="element" VALUE="user_diffcult_level" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="1|2|3|4|5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="附近没有敌人" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="-攻略/陷入僵持/附近没有敌人/12345" />
+              <attribute NAME="match_uri" VALUE="4786e9524a26fe8124c7f44a7643d337"/>
+              <attribute NAME="score" VALUE="10" />
+              <attribute NAME="interval" VALUE="150" />
+              <attribute NAME="tts_speed" VALUE="1.4" />
+              <attribute NAME="match_str" VALUE="时间不等待，发育要尽快|发呆没有意义，不如把兵线带出去|不知道做什么事的时候，就去带带兵线，打打野怪|主公不要迷茫，打不起来就去发育|主公不要愣着了，快去清兵发育吧|局面似乎陷入僵持，主公这时候该去带线发育，给对面兵线压力|当局面陷入僵持的时候，主公只要时刻记得发育为首就对了" />
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="src" id="0" isTemp="false" />
+    <TemplateObject objectName="atker" id="1" isTemp="false" />
+    <TemplateObject objectName="camera" id="2" isTemp="false" />
+    <TemplateObject objectName="camerRoot" id="3" isTemp="false" />
+    <TemplateObject objectName="boss" id="4" isTemp="false" />
+    <TemplateObject objectName="winActor0" id="5" isTemp="false" />
+    <TemplateObject objectName="winActor1" id="6" isTemp="false" />
+    <TemplateObject objectName="winActor2" id="7" isTemp="false" />
+    <TemplateObject objectName="winActor3" id="8" isTemp="false" />
+    <TemplateObject objectName="winActor4" id="9" isTemp="false" />
+    <TemplateObject objectName="telePos0" id="10" isTemp="false" />
+    <TemplateObject objectName="telePos1" id="11" isTemp="false" />
+    <TemplateObject objectName="telePos2" id="12" isTemp="false" />
+    <TemplateObject objectName="telePos3" id="13" isTemp="false" />
+    <TemplateObject objectName="telePos4" id="14" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="10.500" loop="false">
+    <Track trackName="SwitchCameraDuration0" eventType="SwitchCameraDuration" guid="1a9403f9-29be-4196-aa10-a9c140f13d21" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.700" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SwitchCameraDuration" time="2.000" length="0.200" isDuration="true" guid="1f2949ee-d353-4f01-ad9c-64d2dbd606dc">
+        <TemplateObject name="cameraId" objectName="camera" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="0" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SendGameEventTick0" eventType="SendGameEventTick" guid="d8997c67-f7a7-45b2-b371-7993eb7f331f" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.700" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SendGameEventTick" time="10.400" isDuration="false" guid="e01d6d46-aafc-455c-9bfa-9ad0ecae50bf">
+        <Enum name="eventType" value="0" refParamName="" useRefParam="false">
+          <uint name="游戏结束" />
+          <uint name="战斗结束" />
+          <uint name="准备开战" />
+          <uint name="开战" />
+        </Enum>
+        <TemplateObject name="eventSrcId" objectName="src" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="eventAtkerId" objectName="atker" id="1" isTemp="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick0" eventType="PlaySoundTick" guid="9c1cf7f0-e403-4009-99d2-670eb92fd36b" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.667" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="2.000" isDuration="false" guid="98137cc6-c7de-4ae6-a2eb-57d84311afef">
+        <TemplateObject name="targetId" objectName="camerRoot" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_yanmie_dead" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TriggerParticle1" eventType="TriggerParticle" guid="73279df0-29b7-4d77-aa59-9c1fcbd9ae4a" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.917" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerParticle" time="2.000" length="8.400" isDuration="true" guid="d778b924-2edb-47a6-814a-a21f0935b5e3">
+        <TemplateObject name="targetId" objectName="camerRoot" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="bIgnoreParticleWhenTargetDead" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDirNotFollowedByParent" value="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="resourceName" value="prefab_characters/prefab_monster/taosha_baofengzhiyan/taosha_baofengzhiyandeadonly" refParamName="" useRefParam="false" />
+        <String name="bindPointName" value="" refParamName="" useRefParam="false" />
+        <Vector3 name="bindPosOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <EulerAngle name="bindRotOffset" x="0.000" y="180.000" z="0.000" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="bEnableOptCull" value="false" refParamName="" useRefParam="false" />
+        <bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+        <String name="tag" value="" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+        <int name="extend" value="10" refParamName="" useRefParam="false" />
+        <bool name="bOnlyFollowPos" value="true" refParamName="" useRefParam="false" />
+        <bool name="bUseSkin" value="false" refParamName="" useRefParam="false" />
+        <int name="iDelayDisappearTime" value="0" refParamName="" useRefParam="false" />
+        <bool name="bPartyDelayDisppear" value="false" refParamName="" useRefParam="false" />
+        <int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+        <bool name="bAffectedByParentLogic" value="false" refParamName="" useRefParam="false" />
+        <int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+        <int name="particleScaleDynamicGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeleportActorTick0" eventType="TeleportActorTick" guid="aca6e58b-3824-46d2-9606-fd0265af3850" enabled="true" useRefParam="false" refParamName="" r="0.867" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeleportActorTick" time="2.000" isDuration="false" guid="8f6639d6-e929-4af6-a205-7f2975ad2216">
+        <TemplateObject name="srcId" objectName="winActor0" id="5" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="telePos0" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="RemoveBuff" value="false" refParamName="" useRefParam="false" />
+        <int name="BuffID1" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID2" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID3" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID4" value="0" refParamName="" useRefParam="false" />
+        <bool name="RemoveAllBuff" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeleportActorTick1" eventType="TeleportActorTick" guid="3a1e5fd6-572a-43da-80db-a86441ac0af7" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.367" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeleportActorTick" time="2.000" isDuration="false" guid="d357d547-af3a-4a98-b08a-ab265ba70ab9">
+        <TemplateObject name="srcId" objectName="winActor1" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="telePos1" id="11" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="RemoveBuff" value="false" refParamName="" useRefParam="false" />
+        <int name="BuffID1" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID2" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID3" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID4" value="0" refParamName="" useRefParam="false" />
+        <bool name="RemoveAllBuff" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeleportActorTick2" eventType="TeleportActorTick" guid="7a8300f7-5745-416b-9ac6-5733f1031e88" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.350" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeleportActorTick" time="2.000" isDuration="false" guid="0aad6120-1456-43c3-ad91-079bfff1c900">
+        <TemplateObject name="srcId" objectName="winActor2" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="telePos2" id="12" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="RemoveBuff" value="false" refParamName="" useRefParam="false" />
+        <int name="BuffID1" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID2" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID3" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID4" value="0" refParamName="" useRefParam="false" />
+        <bool name="RemoveAllBuff" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeleportActorTick3" eventType="TeleportActorTick" guid="5ee662b7-26ee-4c24-b9ea-ec914e78eb44" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.067" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeleportActorTick" time="2.000" isDuration="false" guid="334c731e-6bee-40f9-92f3-d37820d97d4f">
+        <TemplateObject name="srcId" objectName="winActor3" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="telePos3" id="13" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="RemoveBuff" value="false" refParamName="" useRefParam="false" />
+        <int name="BuffID1" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID2" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID3" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID4" value="0" refParamName="" useRefParam="false" />
+        <bool name="RemoveAllBuff" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeleportActorTick4" eventType="TeleportActorTick" guid="5a2d1119-f68c-41d1-b418-3349f0ec72be" enabled="true" useRefParam="false" refParamName="" r="0.633" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeleportActorTick" time="2.000" isDuration="false" guid="617f6ce9-49d4-4717-b15a-7f3633cc7ef4">
+        <TemplateObject name="srcId" objectName="winActor4" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="telePos4" id="14" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="RemoveBuff" value="false" refParamName="" useRefParam="false" />
+        <int name="BuffID1" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID2" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID3" value="0" refParamName="" useRefParam="false" />
+        <int name="BuffID4" value="0" refParamName="" useRefParam="false" />
+        <bool name="RemoveAllBuff" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick0" eventType="PlayAnimationTick" guid="ffb2c76e-157d-40c9-9bb9-4de7bfaf51aa" enabled="true" useRefParam="false" refParamName="" r="0.417" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="2.500" isDuration="false" guid="176aff2b-3678-416f-b94c-c724481c0b82">
+        <TemplateObject name="targetId" objectName="winActor0" id="5" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Idle" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="loop" value="true" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick2" eventType="PlayAnimationTick" guid="3114027a-9eee-42f5-99e5-a05ceb658c35" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.100" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="2.500" isDuration="false" guid="cd035d71-8244-46d3-a1e8-cda9d296c916">
+        <TemplateObject name="targetId" objectName="winActor1" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Idle" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="loop" value="true" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick3" eventType="PlayAnimationTick" guid="0c71162f-3e50-48b2-904f-5cd6b98c07e9" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.183" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="2.500" isDuration="false" guid="86ad36ab-354a-4cc9-aaa1-bf05d70640e4">
+        <TemplateObject name="targetId" objectName="winActor2" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Idle" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="loop" value="true" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick4" eventType="PlayAnimationTick" guid="7768309b-babb-449c-bff6-3bf7d57c6020" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.300" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="2.500" isDuration="false" guid="f64f416b-deb4-4cf9-8572-f5862dbd3f2a">
+        <TemplateObject name="targetId" objectName="winActor3" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Idle" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="loop" value="true" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick5" eventType="PlayAnimationTick" guid="029f4a94-673c-4de0-ace9-4034a71948c9" enabled="true" useRefParam="false" refParamName="" r="0.850" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="2.500" isDuration="false" guid="b78b95ae-ed45-48d8-af44-e659a4a69198">
+        <TemplateObject name="targetId" objectName="winActor4" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Idle" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="loop" value="true" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility0" eventType="SetVisibility" guid="eb45ebdf-0e9b-4f18-b4b2-669458bb05fc" enabled="true" useRefParam="false" refParamName="" r="0.133" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="2.500" isDuration="false" guid="77aafb81-3c61-4b59-bdae-e5145c5729f8">
+        <TemplateObject name="targetId" objectName="winActor0" id="5" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="true" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="true" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility1" eventType="SetVisibility" guid="759205c5-46e9-4148-971a-344f11ebec64" enabled="true" useRefParam="false" refParamName="" r="0.217" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="2.500" isDuration="false" guid="f55fa5c7-d2fa-4fc5-9518-49e3ae750b50">
+        <TemplateObject name="targetId" objectName="winActor1" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="true" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="true" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility2" eventType="SetVisibility" guid="5620cc47-15dd-4339-9555-6b95ffb1162c" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.317" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="2.500" isDuration="false" guid="df39aed6-6c49-4b1c-ab17-179f06afd784">
+        <TemplateObject name="targetId" objectName="winActor2" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="true" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="true" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility3" eventType="SetVisibility" guid="660d7814-89e1-41cd-ab20-03ce114fe952" enabled="true" useRefParam="false" refParamName="" r="0.083" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="2.500" isDuration="false" guid="6ab57aba-67e7-40c3-806d-bea450cff7b1">
+        <TemplateObject name="targetId" objectName="winActor3" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="true" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="true" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility4" eventType="SetVisibility" guid="a31786d7-1499-4538-bdc8-45b078cca0bc" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.900" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="2.500" isDuration="false" guid="d707e9b9-8e9f-410c-8db9-33f1d1e275a9">
+        <TemplateObject name="targetId" objectName="winActor4" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="true" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="true" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="TimeScalerDuration0" eventType="TimeScalerDuration" guid="c89baeb4-d7aa-4612-a556-e2db92e099a2" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.433" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TimeScalerDuration" time="0.000" length="1.500" isDuration="true" guid="e0bee60f-756a-4474-8d6f-0f411a250c53">
+        <float name="TimeScale" value="0.500" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="RadialBlurDuration0" eventType="RadialBlurDuration" guid="fc241c30-78b7-420f-af24-d8a3a1937cb3" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.117" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="RadialBlurDuration" time="0.000" length="1.500" isDuration="true" guid="f7d38270-f534-4f5d-a1ad-f43d8d9fd3a8">
+        <float name="falloffExp" value="2.200" refParamName="" useRefParam="false" />
+        <float name="blurScale" value="50.000" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="CameraShakeDuration0" eventType="CameraShakeDuration" guid="8a0c8baa-dddd-457a-b2d1-ca8504253f65" enabled="true" useRefParam="false" refParamName="" r="0.383" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CameraShakeDuration" time="3.500" length="0.300" isDuration="true" guid="4b17dbf6-6318-494c-a12c-af29caf60bb2">
+        <bool name="useMainCamera" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="shakeRange" x="0.200" y="0.200" z="0.200" refParamName="" useRefParam="false" />
+        <bool name="filter_self" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_target" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_enemy" value="false" refParamName="" useRefParam="false" />
+        <bool name="filter_allies" value="false" refParamName="" useRefParam="false" />
+        <bool name="useAccumOffset" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="CameraShakeDuration0" eventType="CameraShakeDuration" guid="13d25a9f-c0bb-4f17-80d0-e1bb0be00450" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.033" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CameraShakeDuration" time="4.500" length="1.000" isDuration="true" guid="bc50cd3a-6e9f-43ea-913b-f46f7dbb2db4">
+        <bool name="useMainCamera" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="shakeRange" x="0.400" y="0.400" z="0.400" refParamName="" useRefParam="false" />
+        <bool name="filter_self" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_target" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_enemy" value="false" refParamName="" useRefParam="false" />
+        <bool name="filter_allies" value="false" refParamName="" useRefParam="false" />
+        <bool name="useAccumOffset" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="CameraShakeDuration0" eventType="CameraShakeDuration" guid="5311235e-47de-4a3c-bc8c-d5ccb102c3f5" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.367" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CameraShakeDuration" time="5.500" length="1.000" isDuration="true" guid="909c7309-72b5-4129-86cd-887b21fb2801">
+        <bool name="useMainCamera" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="shakeRange" x="0.400" y="0.400" z="0.400" refParamName="" useRefParam="false" />
+        <bool name="filter_self" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_target" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_enemy" value="false" refParamName="" useRefParam="false" />
+        <bool name="filter_allies" value="false" refParamName="" useRefParam="false" />
+        <bool name="useAccumOffset" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="CameraShakeDuration0" eventType="CameraShakeDuration" guid="23cd8733-5d0d-44ab-bf72-20ff090ef0f4" enabled="true" useRefParam="false" refParamName="" r="1.000" g="0.000" b="0.067" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CameraShakeDuration" time="6.500" length="1.000" isDuration="true" guid="de8c7efd-6f59-48fd-b76c-f0536bedc716">
+        <bool name="useMainCamera" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="shakeRange" x="0.400" y="0.400" z="0.400" refParamName="" useRefParam="false" />
+        <bool name="filter_self" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_target" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_enemy" value="false" refParamName="" useRefParam="false" />
+        <bool name="filter_allies" value="false" refParamName="" useRefParam="false" />
+        <bool name="useAccumOffset" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="CameraShakeDuration0" eventType="CameraShakeDuration" guid="e5b10f59-bc3c-436b-baba-32aac2a78018" enabled="true" useRefParam="false" refParamName="" r="0.633" g="0.000" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="CameraShakeDuration" time="7.500" length="0.500" isDuration="true" guid="ab3bb3fa-ebd1-40a1-a9be-2cd970fc54c5">
+        <bool name="useMainCamera" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="shakeRange" x="0.800" y="0.800" z="0.800" refParamName="" useRefParam="false" />
+        <bool name="filter_self" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_target" value="true" refParamName="" useRefParam="false" />
+        <bool name="filter_enemy" value="false" refParamName="" useRefParam="false" />
+        <bool name="filter_allies" value="false" refParamName="" useRefParam="false" />
+        <bool name="useAccumOffset" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="RadialBlurDuration0" eventType="RadialBlurDuration" guid="91f3b374-b7f6-47f5-8088-bd01655ffbcc" enabled="true" useRefParam="false" refParamName="" r="0.000" g="1.000" b="0.100" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="RadialBlurDuration" time="7.500" length="0.500" isDuration="true" guid="96799ad6-6932-4fdc-81fc-f9d0a715d340">
+        <float name="falloffExp" value="1.200" refParamName="" useRefParam="false" />
+        <float name="blurScale" value="30.000" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

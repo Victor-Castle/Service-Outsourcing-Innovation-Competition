@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="self" id="0" isTemp="false" />
+    <TemplateObject objectName="binder" id="1" isTemp="false" />
+    <TemplateObject objectName="attacker" id="2" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList>
+    <Vector3i name="target_pos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+    <Vector3i name="start_pos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+  </RefParamList>
+  <Action tag="" length="3.500" loop="false">
+    <Track trackName="DestroyActorTick0" eventType="DestroyActorTick" guid="7bb3de5b-7892-49e2-88c3-df87ffd1ea52" enabled="true" useRefParam="false" refParamName="" r="0.083" g="1.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="DestroyActorTick" time="3.010" isDuration="false" guid="c1b7b2d0-cd9c-4b21-8262-cf5699837b89">
+        <TemplateObject name="TargetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="autoRecycle" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="attackerId" objectName="attacker" id="2" isTemp="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ModifyUnityObjectTransform0" eventType="ModifyUnityObjectTransform" guid="edfab29b-fccc-4df8-a3ab-2653913cf08b" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.333" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ModifyUnityObjectTransform" time="3.170" isDuration="false" guid="b204311c-13a6-42f2-9db2-3348710ebc05">
+        <TemplateObject name="targetId" objectName="binder" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="enable" value="false" refParamName="" useRefParam="false" />
+        <bool name="enableTranslation" value="false" refParamName="" useRefParam="false" />
+        <Enum name="moveType" value="0" refParamName="" useRefParam="false">
+          <uint name="指定目标" />
+          <uint name="指定位置" />
+        </Enum>
+        <TemplateObject name="translationDestId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3i name="targetPosition" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+        <bool name="enableRotate" value="false" refParamName="" useRefParam="false" />
+        <Enum name="rotateType" value="0" refParamName="" useRefParam="false">
+          <uint name="指定目标" />
+          <uint name="指定位置" />
+          <uint name="指定方向" />
+        </Enum>
+        <TemplateObject name="rotDestId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3i name="rotDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+        <bool name="bCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="setLookAt" value="false" refParamName="" useRefParam="false" />
+        <Vector3i name="lookAtDir" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick0" eventType="PlaySoundTick" guid="4c61f568-ee23-4628-a87f-e19af5a6d394" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.333" b="1.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="3.000" isDuration="false" guid="e892173d-1c82-40b2-aa02-62aff011f337">
+        <TemplateObject name="targetId" objectName="self" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_open_box" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 我的第一个人头:ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="我的第一个人头" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方阵营死亡" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我击杀的" />
+            <attribute NAME="element" VALUE="event_kill_hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="杀后的击杀数是1" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_kill" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="1" />
+              <!-- 按局势分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按局势分" />
+                <!-- 我方人头数落后于敌方 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头比敌方少" />
+                  <attribute NAME="element" VALUE="team_kill" />
+                  <attribute NAME="operator" VALUE="lt" />
+                  <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我方人头比敌方少难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我方人头比敌方少/12345" />
+                      <attribute NAME="match_uri" VALUE="fa3a3989024952e77d84e620a57cfb0a"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="好样的，成功收下一个人头，挽回了一些局面劣势|扳回一城，继续打好防守反击|逆风拿人头，才是真本事|干的漂亮，稳住局势，逐步追上|您的击杀给队友带来了胜利的信心|这一个关键性击杀，为后面的胜利奠定了基础|准备节奏带起来，慢慢追上对面，加油|这次击杀是一个很好的开头，把战局重新把控到自己手中|您的击杀成功的激励了队友，胜利不远了|比分追上对面只是时间问题，这次击杀就是一个很好的开始，加油|主公为我方扳回一城，这个首杀价值千金|主公这个首杀，为队伍添了一份大礼，信心大增|虽然队伍比分落后，但丝毫不削减主公求生的欲望，这个首杀为队伍挽回气势|主公这个首杀，告诉队友现在比分落后不要紧，主公即将强势归来|局面劣势的情况下，主公这个首杀为队伍吹响了反击的号角|队伍的比分有些落后，主公这时候的首杀就是一剂强心针，拯救队友于危难之间|主公首杀来了，来得早不如来得巧，此时队伍比分落后，这个首杀很涨气势|主公在队伍劣势下取得首杀，接下来就是主公反击时间了|主公的首杀来得恰到好处，缓解了队伍比分落后的萎靡气氛|比分虽然落后，但是气势不能落入下风，主公的这个首杀展示出了自己的强势一面|主公这个逆风首杀拿得好，壮大了队伍的信心，实在是振奋人心|主公逆风拿下首杀，激发了队伍对胜利的渴望，相信翻盘不难|虽然局势不佳，但主公这个首杀相当关键，激励了我方取胜的信念|对方虽有优势在手，但主公也毫不示弱，用实力拿下首杀，稳住，反超不是梦|主公实力拿下首杀，逆风局拿人头才是真正的实力，一点人头数落后而已，经济起来照样能打|局势落后，但主公这一波首杀来的刚好，不仅灭了敌人士气，我方气势也高涨起来了|主公成功拿下首杀，局势追回了一点，节奏稳住，比分迟早能追回来|主公的首杀是个好的开始，保持好状态，扳回比分不难|比分虽落后，但主公这时斩获首杀，气势不输|主公这个首杀打出了气势，更激发了队伍前进的动力，相信逆风是能打回来的|主公这波实力在线，拿下首杀，为我方落后的比分扳回了一城|短暂的逆风不算什么，主公拿下首杀，局势也慢慢追回来了，好戏刚刚开始|主公拿下首杀，为队伍扳回了一城|主公的这个首杀真关键，有助于团队抢回优势|强势拿下首杀，吹响了我方反击的号角|成功拿下属于您的第一个人头，稳住了局势|您的这个首杀真漂亮，保持状态，重新掌握场上的节奏|主公的首杀就是好的开端，不要松懈，为胜利奋力拼搏|首杀到手！主公用行动激励了队友，翻盘不是梦|纵使比分落后，主公依然保持自己的节奏，拿下首杀，帮助队伍向前进|主公成功收获首杀，打出了气势，相信逆风只是暂时的事情|您的这个首杀来得真及时，刚好可以挫挫对面的锐气|这个首杀为队伍挽住了局势，有主公在，队伍节奏就会慢慢回来。|这波首杀就是队伍逆境之中的一针强心剂。|主公这个首杀打出了气势，相信比分落后只是暂时的事情。|这个首杀就是雪中送炭般的存在，缓解了队伍压力。|主公的这个首杀为队伍扳回一城，反击的号角此刻吹响。|这个首杀来得正是时候，比分落后不用虚，依您的实力，追平反超是迟早的事。|这个首杀给队伍带来了一波小节奏，主公实力在线，比分反超指日可待。|首杀拿得干净利落，队友因此重振旗鼓，看来比分反超为期不远。|这波首杀拿到手，看来比分反超问题不大。|您的首杀引领了队伍一波节奏，有您在，相信可以做到比分反超。|主公的首杀，为团队扳回比分劣势做出贡献|您的首杀给队友打下了强心剂，逆风翻盘也不是事。|好样的，主公不仅拿下首杀，还为团队追平比分献了一把力。|主公这次漂亮的首杀吹响了队伍逆袭的号角。|恭喜主公成功拿下首杀，为队伍追回了一些劣势，我们能赢的。|主公拿下第一个人头，给队伍止了一波血，干得不错。|主公抗住了逆风的压力，勇拿首杀，为队伍打出了气势。|逆风都是暂时的，主公的首杀稳住了局势，翻盘也是迟早的事。|主公献上的这波漂亮首杀，带起了节奏，保持住，将局势扳回来。|主公的首杀带领队伍走出劣势的阴影，相信最后可以走向胜利！" />
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="音频难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的第一个击杀/我方人头比敌方少/12345" />
+                      <attribute NAME="match_uri" VALUE="6f805d5d59a278fcdd953e33af303604"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="match_str" VALUE="强势拿下首杀，吹响了我方反击的号角" />
+                      <attribute NAME="audio" VALUE="C11" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="audio_play" VALUE="before:4.5" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 我方人头数多于敌方 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我方人头比敌方多" />
+                  <attribute NAME="element" VALUE="team_kill" />
+                  <attribute NAME="operator" VALUE="gt" />
+                  <attribute NAME="compare_element" VALUE="opponent_team_kill" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我方人头比敌方多难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我方人头比敌方多/12345" />
+                      <attribute NAME="match_uri" VALUE="6f7bc8ecd225157dd8f3d1d07986d844"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="优势又扩大了，继续下去，对面心态就崩了|又来一个，我们这是给对面好好的上了一课|对面有点晕头转向了，收了对面的人头，这把稳了|这把一看比分数，就是稳赢的局，收下第一个人头，将局势掌控在自己手中|对面非要送，您也不要客气，尽情收下|实力操作，成功拿下第一个人头|这个人头拿的不算晚，还是拿的很漂亮|人头拿得正是时候，想拒绝都拒绝不了|成功拿下属于您的第一个击杀，这局很稳|恭喜，拿下您的第一个人头，这是一个很好的开局，稳住|主公拿到属于您的第一个人头，为队伍进一步扩大优势，给力|主公拿到属于您的第一个人头，同时为队伍进账一分，磨灭了对手信心，做得漂亮|主公拿到这个首杀，加快了队伍迈向胜利的步伐|队伍已是优势局面，主公的这个首杀使队伍优势更上一层楼，取得胜利只是时间的问题罢了|主公拿到属于自己的第一个击杀，拉近了我方与胜利的距离|队伍有优势，主公也不会沉寂，拿到个人首杀，宣誓自己的强大实力|主公获取首杀，代表队中又有一个大腿站了出来|队伍优势，主公也不甘寂寞，强势拿下个人首杀，争当队伍领军人物|主公拿到首杀，队伍再次扩大优势，军心大定|属于主公的第一个击杀到手，队伍优势，局势大好，拿下胜利不会太难|恭喜主公开门红，拿下首杀，优势持续扩大，胜利在望|这个首杀，主公拿的刚刚好，不仅局势上碾压对方，连气势也更胜一筹了|主公拿下首杀，贡献出了自己的一份力量，本来局势不错，现在更加顺了|主公强势拿下属于自己的第一个击杀，又是顺风局，稳点何愁不赢|局面略微优势，再主公拿下这个首杀后，队伍士气定是大增|主公强势回归，拿下首杀，令本来不错的局势更加如鱼得水了|局势不错，主公还顺势拿下了首杀，气场上足以碾压对方|属于主公的首杀到账，更是扩大了我方的优势，相信拿下这局不难|主公强势拿下个人首杀，局面已经给了对面不少的压力，这个首杀更是压得对面喘不过气|主公实力收下第一个人头，使得原有的优势更是锦上添花，继续保持，压倒对方|主公拿下首杀后，我方离胜利又更近一步了，原有的优势又再次扩大了，局面稳稳的|主公拿下首杀，表现实为精彩，优势进一步扩大了，再一次坚固了我方取得胜利的基础|主公拿下属于自己的第一个人头，我们的团队坚不可摧！|非常好！主公强势拿下首杀，继续扩大团队的优势|主公的操作猛如虎，拿下首杀，延续了队伍的优势|收下首杀！对面被我方打得毫无脾气，稳！|我方实力碾压对面，主公成功拿下属于自己的首杀，这局要胜利不难！|保持压制！主公成功拿下第一个人头，状态很好|主公一点都不怕，轻松拿到首杀，和队友一起打崩对面|拿下首杀，给团队提升了士气，主公实力在线|主公太抢眼了，强势操作拿到属于自己的第一个人头，对面毫无还手之力|凭实力拿下自己的第一个击杀，保持了团队的比分压制，主公太帅了|主公用实力造就了您的首杀，我方的比分优势进一步扩大。|这一波很亮眼，拿下首杀，扩大我方领先优势。|我方优势再次扩大，主公这个首杀来得正是时候。|这个首杀来得振奋人心，扩大优势直指胜利。|这个首杀来得霸气，扩大比分优势让对面感到绝望。|主公拿下首杀，优势在一步步的扩大，您就是队伍的定海神针。|这个首杀来得如此彪悍，团队节奏更是顺风顺水。|这个首杀够抢眼，带领队伍扩大优势，请主公收下我的双膝吧。|您拿下的首杀将队伍优势进一步扩大，这下对面要开始冒冷汗了。|主公这波操作十足亮眼，首杀到手，优势增大，胜利更是不远。|恭喜主公拿下首杀，您的精彩表现，扩大了团队的优势。|主公收下的第一个人头，为团队的优势增添万分。|恭喜主公实力拿下首杀，拉大了双方的比分差距。|稳，拿下自己的第一个人头，主公展现技术的时候开始了。|属于主公的第一个击杀入账，对面当提款机的日子才刚刚开始。|主公也收下首杀了，对面要被我们实力碾压了。|恭喜主公拿下首杀，我方优势继续扩大，对面心态要崩了。|优势下，首杀来得如此的美妙，主公请再接再厉。|站在顺风路上，首杀来了，挡都挡不住。|主公实力拿下首杀，和团队一起打出了完美的局势。" />
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频我方人头比敌方多难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我方人头比敌方多音频/12345" />
+                      <attribute NAME="match_uri" VALUE="057b980ab29dc226dab05e1b76a2dac6"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 我拿到团队第一个人头 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我拿到团队第一个人头" />
+                  <attribute NAME="element" VALUE="team_kill" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="1" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/我拿到团队第一个人头/12345" />
+                      <attribute NAME="match_uri" VALUE="8093d518e329f5776eefefa4f68920fb"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="match_str" VALUE="晴朗的天，喜悦的地,人头开张，万事如意|带领团队打出了一个好的开局|不错哦，团队节奏要起来了|顺利击杀敌方，主公为队伍获得开门红|拿到团队首杀，很涨团队气势|主公拿下团队首杀，开始带领节奏|主公拿到团队首杀，这很重要，激发队友的斗志|队伍首杀很涨信心，主公这波立大功|主公为队伍取得首杀，开启了走向胜利的道路|主公拿到队伍的首杀，举起大旗，带队友稳步前行|主公不愧是队伍中的领头羊，团队首杀在主公手里出现再正常不过|主公为队伍拿到首杀，为团队的取胜之路拉开帷幕|主公获得团队首杀，为队伍开了个好头，赞一个|主公将团队首杀收入囊中，走在队伍前方，吹起进攻的号角|真正的强者永远走在最前方，主公的这个团队首杀彰显了您强者身份|主公实力不减，优先拿到团队首杀|主公拿到了团队首杀，现在全身上下都散发着领袖的气质|主公拿下团队首杀，再接再厉，胜利也不会离主公太远|主公实力拿下团队第一个头，士气大增，表现着实精彩|主公开门红，拿下团队首杀，是个好兆头|拿到团队首杀，主公这波成功激起了团队的斗志|主公成功收下团队第一个人头，为我方开局开了一个好头|主公这个首杀很漂亮，把我方的气势都打出来了|主公为队伍做个了好榜样，率先拿下了首杀，真帅气|主公强势拿下团队第一个人头，用实力打压了敌人的士气|一顿操作猛如虎，主公成功拿下团队首杀，率先把局面打开了|主公斩获了团队首杀，不仅霸气侧漏，还打开了一个好局面|团队一血拿在手，为我方开局做个了好的开头，主公棒棒的|恭喜主公拿下团队首杀，实力有目共睹，继续保持|主公拿下团队首个击杀，激起了队友的斗志，是一个好的开始|凭实力拿下团队首杀，主公玩得太好了|打得非常漂亮，主公强势拿到团队首杀，挫挫对面的锐气|操作猛如虎！主公拿下首杀让团队士气大增|拿下了团队一血，主公的实力在线！|拿下了我方首杀，主公为队伍稳住局势|首杀到手！主公全力带起团队的节奏|拿下团队第一个击杀！主公扛起了队伍进攻的旗帜！|帮助队伍拿下首杀，这局主公状态不错|主公拿下首杀，吹响了进攻的号角，向胜利进发|团队的一血到手，这下我方士气大增！|团队首杀可不是一般人能做到的，这波节奏带得十足给力。|队伍首杀由您拿到，节奏此刻由您掌控。|这个队伍首杀振奋人心，好的开始是成功的一半。|怒夺队伍首杀实在惊艳，主公这下可为队伍立下了汗马功劳。|队伍首杀来自于您，您为队伍打出了一个迎头彩。|一记队伍首杀让您霸气侧漏，此刻您就是队伍的核心。|这一波团队首杀很涨气势，愿主公能乘胜追击，直指胜利。|这个队伍首杀十足抢眼，节奏此刻由您带领。|主公这会拿下队伍首杀，让对面也见识到了主公的实力。|队伍首杀拿得正是时候，稳住军心，节奏不要乱。|恭喜主公拿下我方第一个击杀，请保持您的节奏。|主公率先开张，拿到首杀，实力带飞队伍。|主公成功拿下第一个人头，扛起了队伍进攻的旗帜，继续加油。|这波首杀拿得漂亮，主公为队伍开了一个好头。|主公的这次首杀让团队的士气大涨，让队友看到了胜利的希望。|我方首杀成功到手，这游戏是时候进入我方的节奏了。|主公拿下团队首杀，秀翻全场，主公威武。|主公这波首杀彻底帮团队打开了局面，稳住了节奏。|恭喜主公实力拿下队伍的首杀，您不愧是团队的灵魂人物。|团队首杀拿到手，获得胜利不用愁。" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/我拿到团队第一个人头音频/12345" />
+                      <attribute NAME="match_uri" VALUE="b5ff2cdbb37022330e5ebe47cdf1cb65"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="match_str" VALUE="" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 我是刺客 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我是刺客" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="刺客" />
+                  <!-- 时间已经很久了 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="时间已经很久了" />
+                    <attribute NAME="element" VALUE="game_time" />
+                    <attribute NAME="operator" VALUE="gt" />
+                    <attribute NAME="value" VALUE="360" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/我的第一个人头/我是刺客6分钟才拿/12345" />
+                        <attribute NAME="match_uri" VALUE="726c163f205dccaefdb1d2254b4a317b"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="match_str" VALUE="这局节奏有点难，玩$(hero_name)现在才拿到第一个击杀，后面要雄起|这局节奏难带，记住这次击杀的感觉，就由主公带起后面的节奏吧|主公用的$(hero_name)顺利收下对面的人头，接下来可以表演了|迟来的人头，不过不用怕，我对主公的$(hero_name)还是有信心的|只要给主公的$(hero_name)拿下一个击杀，那么相信主公一定会找回节奏carry全场|主公顺利收下第一个人头，看来主公的$(hero_name)将要主宰峡谷了|主公$(hero_name)的第一次击杀，不怕来得晚，就怕它不来，现在开始，战场由主公一人主导" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/我的第一个人头/我是刺客6分钟才拿音频/12345" />
+                        <attribute NAME="match_uri" VALUE="ad456d80242d88faeb63185c926ea0b9"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="match_str" VALUE="" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+                <!-- 首杀通用 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="75a78069c448b09306560a53fbd28c58"/>
+                    <attribute NAME="score" VALUE="90" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="漂亮，从这个人头开始，王者之路为您开启|$(event_hero_name)心里肯定痛痛的，但我心里爽爽的|拿下首杀，是时候表演真正的技术了|成功拿下第一个人头，开始您的超神之路|对面的$(event_hero_name)没有脾气，因为这是实力单杀|恭喜您收下您的第一个人头，这把看来稳了|成功拿下您的第一个人头，开始您的王者节奏|对面$(event_hero_name)可能被您打得不知所措了|恭喜拿下第一个人头，再接再励|拿下您的第一个人头，对主公来说真是轻而易举啊|主公收下第一个人头，开启了自己的超神之路|主公收下第一个人头，是时候展现真正的技术了|主公拿下首杀，可喜可贺|收下$(event_hero_name)的人头，这个首杀涨了主公士气，灭了对手威风|主公收下第一个人头，此刻开始收割模式|首杀到来，火力全开|收下敌方人头！属于主公的舞台拉开大幕|主公拿到了属于您的第一个人头，看来进入状态了|主公拿到了属于自己的第一个人头，接下来就是主公的主场了|主公拿到个人首杀，可以开始您的表演了|首杀到手，相信主公接下来的峡谷之旅一定会很顺畅|主公实力拿下首杀，真是气势非凡|主公击杀了$(event_hero_name)，完美拿下首杀，实在是秀|主公行云流水般的操作，顺利拿下了首杀，操作相当精彩|主公这个首杀拿的相当威武霸气，照这个状态走，胜利轻松有|首杀拿在手，惊呆了对面$(event_hero_name)朋友|首杀被主公轻松收入囊中，保持好手感，开始您的超神之旅|恭喜主公顺利拿下首杀，替队伍增加了不少士气|主公拿到首杀，手感上佳，看来这把问题不大|主公首杀秀，拿下$(event_hero_name)人头，接下来可以大展身手了|主公首杀拿到手，好戏刚刚上演，期待主公的表演|主公收下第一个人头，气势不可阻挡，是个好的开始|主公拿到首杀了，$(event_hero_name)现在瑟瑟发抖，我们继续向胜利进发！|您在$(event_hero_name)的身上拿到首杀，真的太帅了|主公的首杀让队伍士气大增，一鼓作气打崩对面吧|成功击杀$(event_hero_name)，拿下首杀，请主公继续加油，不能掉以轻心|干得漂亮！主公强势收下第一个人头，打得$(event_hero_name)一点脾气都没有|拿下了属于您的首杀，再接再厉！|主公顺利拿下首杀，全力向敌方水晶发起冲击！|这波节奏不错，成功在$(event_hero_name)身上拿下首杀|$(event_hero_name)为您献上首杀，主公的气场真是强大|属于您的第一个击杀是$(event_hero_name)，刚好可以挫挫他的锐气！|拿下这个人头，此刻开启您的战神之旅。|拿下属于您的第一个人头，现在就是您的show time。|对面的$(event_hero_name)献上人头大礼，您的首杀来得妥妥的。|您的首杀来得够气势，先给对面一点颜色看看。|这个首杀来得干脆利落，带领队伍节奏不是梦。|击杀$(event_hero_name)，拿下属于您的首杀，掌声送给您|属于您的首杀来得正是时候，我方现在士气大涨。|拿下第一个人头，完美击杀突显了您的实力。|这局的超神之旅就是要从拿下$(event_hero_name)的人头开启。|这个首杀足够抢眼，主公打出华丽操作就是信手拈来的事。|漂亮，拿下$(event_hero_name)这个人头后，主公的荣耀之路正式起航。|恭喜主公收下人头，真正的表演现在才开始。|这次阵亡后，敌方$(event_hero_name)的游戏已经结束了。|主公的第一个人头拿的十分漂亮，继续发挥，拿下更多人头吧。|第一次的漂亮击杀，掀开了主公带领节奏的篇章。|游戏的胜利就是从收下第一个人头开始！|终于开张了，主公请尽情发挥您的实力。|主公拿下第一个人头之后，这场游戏开始进入您的节奏了。|恭喜主公收下第一个人头，让在下陪您一起打对面一个落花流水。|成功拿下$(event_hero_name)第一杀，主公终于开始出山了，在下开始替对面感到可怜。" />
+                  </node>
+                </node>
+                <!-- 音频通用 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的第一个击杀1/12345" />
+                    <attribute NAME="match_uri" VALUE="d2ff2ad815166239ca279ea4543e0aac"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="match_str" VALUE="收下第一个人头，允许你膨胀3秒钟" />
+                    <attribute NAME="audio" VALUE="A8" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="audio_play" VALUE="running:-5" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的第一个击杀2/12345" />
+                    <attribute NAME="match_uri" VALUE="8193ff566887092fe132d8224011d63e"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="match_str" VALUE="六六六，感觉起来了" />
+                    <attribute NAME="audio" VALUE="C1" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="audio_play" VALUE="before:2" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/鼓励/击杀/我的第一个击杀3/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="1ecb11a3af96cbabedf9c0c8a601dd6c"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="match_str" VALUE="恭喜拿下第一个人头，再接再励" />
+                    <attribute NAME="audio" VALUE="C23" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="audio_play" VALUE="before:2" />
+                  </node>
+                </node>
+              </node>
+              <!-- 按被击杀者身份分 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="按被击杀身份分" />
+                <!-- 被击杀的是脆皮 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="被击杀者是脆皮" />
+                  <attribute NAME="element" VALUE="event_hero_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="米莱狄|司马懿|伽罗|奕星|裴擒虎|杨玉环|公孙离|女娲|百里玄策|百里守约|大乔|成吉思汗|明世隐|钟馗|虞姬|李元芳|刘备|后羿|孙悟空|橘右京|娜可露露|不知火舞|张良|花木兰|兰陵王|王昭君|韩信|姜子牙|露娜|安琪拉|貂蝉|武则天|狄仁杰|马可波罗|李白|甄姬|周瑜|扁鹊|孙膑|阿轲|高渐离|鲁班七号|孙尚香|嬴政|妲己|墨子|小乔" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="杀了脆皮难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/杀了脆皮/12345" />
+                      <attribute NAME="match_uri" VALUE="f9a005134de8492f7d5b8d6f05dad71c"/>
+                      <attribute NAME="score" VALUE="90" />
+                      <attribute NAME="interval" VALUE="30" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="记住柿子要找软的捏，敌人要找脆的切|击杀脆皮，是一个明智的选择|主公您这切脆皮的手法行云流水，王者水平|一个不留神，对面脆皮就倒在您的膝下了|脆皮，在您的$(hero_name)之下，来一个，倒一个|您的首杀顺利击杀对面的脆皮，心情不错|第一个击杀，击杀了对面的脆皮，对面脆皮发育落下了，这局应该好打|一开始就先击杀了对面脆皮，干的漂亮，压制住了对面脆皮的发育|您的第一个击杀就击倒了对面脆皮，一定程度上限制了对面的发育，干的不错|对面的脆皮真可怜，就这样成为主公的手下败将|主公第一个击杀就拿下了对方重要人物的人头，这局的主角注定是主公的$(hero_name)|您的首杀直接击倒敌方脆皮输出，实在是大快人心，主公的$(hero_name)不简单啊|主公的$(hero_name)首杀，给对面的脆皮上了一课，真是明智之举|小脆皮什么的，主公用$(hero_name)直接就可以将其击杀，让主公顺利收下第一个人头|击杀对面的脆皮，收下属于主公$(hero_name)的第一个人头，接下来将是他的噩梦|主公用$(hero_name)将对面的脆皮击杀，顺利收下第一个人头，真是高明之举|相信刚刚这个首杀对于主公来说只是个开胃菜，一个小脆皮根本满足不了主公|主公的$(hero_name)实力非凡，收下对面脆皮人头，顺利获得首杀|主公先用对面的脆皮试试水，给对手一个下马威|主公的$(hero_name)小露一手就能击杀对面的脆皮，获得首杀，实力可见一斑|主公一声吼，首杀就到手，对面脆皮全身颤抖|主公这个首杀拿得好，击杀了对面脆皮，限制了他的发育，赚了|恭喜主公拿下首杀，击杀的还是对面关键C位，这波很赚|主公这波很明智，击杀对面脆皮，首杀拿得轻而易举|主公的$(hero_name)手法娴熟，击杀脆皮轻轻松松，首杀成功到账，实力镇压对面|主公斩获首杀，成功干扰了对面脆皮的节奏，建立了少许优势|主公的$(hero_name)强势拿下第一个人头，手刃敌方脆皮，磨灭了对面的士气|主公这个$(hero_name)霸气十足，击倒对面脆皮斩获首杀，为队伍增加了不少的士气|主公的$(hero_name)实力在线，击倒对面脆皮，成功让他成为您的手下败将，真是气势非凡|一眨眼的功夫，主公的$(hero_name)惊艳全场，成功击杀对面脆皮，拿下首杀，操作实在亮眼|当看到对面脆皮时，在下就知道，主公这个首杀即将到来了，果不其然，主公的$(hero_name)表现相当精彩|击杀脆皮感觉好，主公首杀没烦恼|首杀到手！在主公面前，对面的脆皮正在瑟瑟发抖！|收割脆皮不手软，主公手中的$(hero_name)成功拿下首杀，实力毋庸置疑|您的$(hero_name)拿下属于自己的第一个人头，延缓了对面的发育|主公玩的$(hero_name)在这波击杀中的表现非常耀眼，拿下首杀，离胜利更近一步|使用$(hero_name)成功击杀对面得脆皮，收获首杀，主公的操作很抢眼|首次击杀得对象，就是对面的脆皮，主公玩的$(hero_name)实力不容小觑|强势收下第一个人头！拥有超强实力的您，操控$(hero_name)去击杀对面的脆皮简直就是轻而易举的事|主公的$(hero_name)的第一个人头就是对面的脆皮，您实力非凡！|对面的脆皮被您操纵的$(hero_name)夺下首杀，此时他正在墙角默默哭泣|对面的脆皮已被您的$(hero_name)所震慑，这个首杀拿得名副其实|主公的操作行云流水！用$(hero_name)顺利拿到属于您的第一个击杀，抑制对面小脆皮的发育，让它接下来的时间不好受。|击杀脆皮，拿下首杀实在振奋人心，队伍节奏由$(hero_name)掌控。|$(hero_name)的首杀是如此抢眼，对面这个小脆皮被您弄得无力回天。|您的首杀够霸气，对面的脆皮此刻正在飙汗。|对面的小脆皮真是不识好歹，敢和主公的$(hero_name)碰面，那就只能乖乖倒在主公面前了，顺便让主公拿到个开门红。|主公用$(hero_name)打出一波强势击杀，顺利拿下属于您的首杀，对面这个脆皮就是您的手下败将。|这个首杀霸气十足，小脆皮从此遇到主公的$(hero_name)都要退避三舍。|主公用$(hero_name)拿到的首杀够给力，顺利击杀对面脆皮，给队友送上了一颗定心丸。|主公用$(hero_name)打出的首杀就是抢眼，对面的小脆皮已经躲回泉水默默哭泣了。|主公麾下的$(hero_name)这个首杀打得气势磅礴，击杀小脆皮这件事对于您来说就是小菜一碟。|恭喜主公用$(hero_name)拿下第一个人头，在您的输出下，对面脆皮瞬间人就没了。|主公的第一次击杀足够亮眼，让对面的脆皮发育大大减缓，您的$(hero_name)有点厉害哦。|主公先拿对面脆皮练练手，真是一个明智之举。|柿子要找软的捏，首杀要从脆皮身上获取。|主公玩$(hero_name)一上来就拿对面脆皮练手，这局他没法玩了。|漂亮，主公用$(hero_name)成功拿下首杀，击杀脆皮真是有很大的成就感。|主公的$(hero_name)太强了，直接让对面脆皮成为您的手下败将。|首杀脆皮的手感就是不一样，主公还请加大力度，胜利之路才迈出第一步。|主公首杀到手，直接打乱了对面脆皮的节奏，您玩的$(hero_name)真是霸气。|主公玩的$(hero_name)很抢眼，首次击杀就给对面的脆皮好好上了一课，为以后的团战争取了巨大的优势。" />
+                    </node>
+                  </node>
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="zhiqiang音频杀了脆皮难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/杀了脆皮音频/12345" />
+                      <attribute NAME="match_uri" VALUE="accf01ab23dbfd5f44e10b532cba679c"/>
+                      <attribute NAME="score" VALUE="91" />
+                      <attribute NAME="interval" VALUE="9999" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="" />
+                    </node>
+                  </node>
+                </node>
+                <!-- 被击杀的是坦克 -->
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="被击杀者是坦克" />
+                  <attribute NAME="element" VALUE="event_hero_name" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="盾山|孙策|梦奇|苏烈|铠|东皇太一|张飞|牛魔|刘邦|程咬金|项羽|白起|钟无艳|刘禅|庄周|廉颇" />
+                  <!-- 我是刺客战士 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是刺客战士" />
+                    <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="刺客|战士" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杀了坦克难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我是刺客战士/杀了坦克/12345" />
+                        <attribute NAME="match_uri" VALUE="d17de55b37c906638358f77082aa8c53"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="别看$(event_hero_name)长得壮，乱拳打死都一样。​还是注意切后排，先跟脆皮说白白|坦克再肉，在主公面前也活不下两个回合|虽然$(event_hero_name)有点肉，但是他的人头还是被您收下了，厉害|主公太强了吧，坦克都能随便击杀，还有什么是主公做不到的|您第一个击杀就将对面的坦克放倒，您的$(hero_name)是真的抢眼|管他是坦克还是脆皮，能拿下第一个人头就行|成功拿下您的第一个人头，继续加油|不就是个坦克，反正也从来没畏惧过" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="zhiqiang音频杀了坦克难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我是刺客战士/杀了坦克音频/12345" />
+                        <attribute NAME="match_uri" VALUE="30b9850d84edd539fc77ef3a42f07df6"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="9999" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="" />
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 我是输出 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="我是输出" />
+                    <attribute NAME="element" VALUE="hero_name" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="米莱狄|伽罗|弈星|杨玉环|女娲|干将莫邪|诸葛亮|张良|王昭君|安琪拉|貂蝉|武则天|甄姬|周瑜|扁鹊|高渐离|嬴政|妲己|小乔|公孙离|百里守约|黄忠|成吉思汗|虞姬|李元芳|后羿|狄仁杰|马可波罗|鲁班七号|孙尚香|裴擒虎|不知火舞" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="杀了坦克难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-鼓励/击杀/我的第一个击杀/我是输出/杀了坦克/12345" />
+                        <attribute NAME="match_uri" VALUE="7ab3554bb8b6011a4c783cbcbeeeec0f"/>
+                        <attribute NAME="score" VALUE="90" />
+                        <attribute NAME="interval" VALUE="30" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="别看$(event_hero_name)长得壮，乱拳打死都一样。​保持距离放风筝，集火输出难求生|身为一个输出，能输出谁就输出谁，坦克也不例外|看来您的输出很高，第一个人头就击杀了对面的坦克|就算$(event_hero_name)是一个出肉装的坦克，但他在您面前终究还是要倒下|不管对面是谁，您终究拿下了属于您的第一个击杀，干得不错|能击杀对面的坦克，很不错，但是注意您的站位不要靠前|真的以为肉了不起吗？也不看看是谁在玩的$(hero_name)|对面$(event_hero_name)再肉，又怎样，还是成为您第一个击杀的猎物，漂亮|对面$(event_hero_name)肯定没想到，您输出这么高|对面$(event_hero_name)这一血送的，作为个坦克太没面子了，还是我的主公太强了" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

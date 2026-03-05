@@ -1,0 +1,382 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="拿红蓝热点策略点" />
+      <attribute NAME="element" VALUE="event" />
+      <attribute NAME="operator" VALUE="eq" />
+      <attribute NAME="value" VALUE="27" />
+      <!-- 时间在25秒后 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="时间在25秒后" />
+        <attribute NAME="element" VALUE="game_time" />
+        <attribute NAME="operator" VALUE="gt" />
+        <attribute NAME="value" VALUE="25" />
+        <!-- 打蓝 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方蓝buff区域" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="我方蓝buff" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="蓝buff血量50%以上" />
+            <attribute NAME="element" VALUE="blue_buff_blood_percent" />
+            <attribute NAME="operator" VALUE="gt" />
+            <attribute NAME="value" VALUE="50" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="玩家是法师或刺客或战士" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="法师|刺客|战士" />
+              <!--新    不判断经济是否最好，改成排除不需要蓝的英雄-->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="排除不需要蓝的人" />
+                <attribute NAME="element" VALUE="hero_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="value" VALUE="司马懿|狂铁|亚瑟|橘右京|花木兰|程咬金|关羽|老夫子|宫本|曹操|吕布|不知火舞|阿珂|芈月" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/拿蓝/我是经济最好的法师刺客战士/12345" />
+                    <attribute NAME="match_uri" VALUE="4c465c375042044c470612d5848f6adb"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="此时如果有蓝BUFF，待会技能狂甩，输出肯定爆炸|打团输出靠主公，有蓝的话，团战里都能多放几个技能|好希望有个蓝BUFF，方便待会消耗对面|主公如果把这个蓝buff拿下，就能将经济优势更加充分体现出来。|蓝buff对于冷却缩减能起到有效的帮助，拿下之后，技能释放起来也顺溜许多。|主公如果拿个蓝，打起来团来的话，想必可以打出可观的伤害。|主公身为团队中经济最高之人，此时拿下这个蓝buff不失为一个好选择。|打团前先拿蓝，等下打团的时候，技能就可以无限地向敌人输出。|蓝buff这种好东西主公可千万不能错过，拿到可大大提高战斗力|如果有个蓝，无论是清兵还是消耗对手都方便了许多了。|经济最高的主公拿下这个蓝buff的话，应该能更好带领队友。|主公如果拿个蓝，等下丢起技能来，就能丝毫不用拘泥。|主公经济全队最高，带个蓝buff就更能发挥自己的作用了|主公带个蓝吧，打团时技能随便用，清兵和消耗敌人更是妥妥的。|蓝buff就等着您收掉了，能拿下的话，打团就能多放几个技能。|如果有蓝在身，妈妈就再也不担心您没技能用了。|您现在的经济在队伍最高，带上蓝buff去carry队友吧。|现在主公的经济在队内最高，去收下蓝buff没人敢有意见。|现在主公的经济傲视全队，蓝buff非您莫属，快开启carry您队友的路途吧。|蓝buff可以帮助主公，实现输出量的最大化。|要是有蓝在手，技能就不怕没得用。|有蓝在手的话，感觉会很舒服。|主公此刻如果带个蓝，配合着您出众的经济，打出一波精彩的carry，肯定不在话下|如果有蓝buff，就不用愁秀着秀着没蓝了|有了蓝以后，主公可以随心所欲地使用技能，战斗力将会得到大大增强|有蓝的感觉真的很舒服，技能放心放|主公经济很高，配上蓝buff之后将会所向披靡|现在主公的经济领跑全队，这个蓝您不拿谁拿|有了蓝buff以后，打团时可以使用技能将敌人秀得头皮发麻|蓝buff带来的冷却减缩可以让主公变得更强，不要犹豫了，快快收下|主公的经济领先全队，所以这个蓝非您莫属，有了buff的加持以后，您将主宰团战|如果拿下蓝buff，带领队友走向胜利的几率就更大了|经济领跑全队的您如果收下这个蓝buff，团队资源利用率就能最大化|主公适合拿蓝，能自己的优势更大地发挥。|主公经济这么好，适合拿蓝，团战时就能疯狂输出，不怕没油啦。|也只有蓝buff才能配得上经济最高的主公了。|现在主公经济最高，如果有蓝buff，就能打出成吨的输出。|主公发育这么好，拿到蓝，狂甩技能，对面没一个能扛得住。|主公现在全队经济最高，如果有蓝，就能更好地输出。|主公如果有蓝，团战就能将经济优势发挥出来。|主公适合看看蓝BUFF，您经济这么好，团战时能增加很多优势。|现在主公经济最好，最配拿蓝。|主公经济全队最好，如果有蓝Buff，团战可以轻松打爆对面。|主公，如果有蓝，你就能变身技能机关枪了。|主公经济最好，拿个蓝的话，想必队友不会跟主公争得。|蓝buff带来的技能冷却缩短能让主公的实力提高一倍。|蓝buff是很重要的野区资源，主公有想法吗。|目前主公经济最高，蓝buff只能您来拿。|主公现在经济最好，如果蓝Buff就能成为全队最强的人了。|如果有蓝buff，就能体会狂甩技能的畅快感哦。|现在主公经济领跑队伍，适合收下蓝Buff，让自己发育之路更畅通。|可口的蓝Buff已经出炉，主公要前往食用吗|现在主公经济最好，有了蓝Buff，就让自己团战如虎添翼。|如果有蓝在身，更能发挥出您的优势。|现在您是队内经济第一，有蓝在手能够更好carry您的队友。|有蓝在手的话，技能不怕没得用。|您现在队内最高经济，需要一个蓝buff发挥出您的优势|要是有蓝buff在手，妈妈就再也不担心您空蓝了。|打团没蓝可是会很尴尬的哦|蓝Buff在身，就不怕会空蓝。|现在是收下蓝buff好时机，蓝Buff能助力您打出输出来。|蓝Buff能减cd，是团战中的一件利器。|蓝BUFF能够减少技能cd，说不定就决定了一场团战的输赢。" />
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是坦克辅助" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="坦克|辅助" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/拿蓝/我是坦克辅助/12345" />
+                    <attribute NAME="match_uri" VALUE="8a6d4a5044b6fa78e02c6990cb1fa91f"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="蓝buff帮忙看一下" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="策略附近没友军" />
+                  <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count_without_me" />
+                  <attribute NAME="operator" VALUE="eq" />
+                  <attribute NAME="value" VALUE="0" />
+                  <attribute NAME="set_element" VALUE="song_nalan_cnt" />
+                  <attribute NAME="set_value" VALUE="$(node_static_count)" />
+                  <!-- 3次提醒 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="3次提醒" />
+                    <attribute NAME="element" VALUE="song_nalan_cnt" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="3" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/拿蓝/3次提醒/12345" />
+                        <attribute NAME="match_uri" VALUE="2326b660d5e1b33867d2aedc27b5c29f"/>
+                        <attribute NAME="score" VALUE="30" />
+                        <attribute NAME="interval" VALUE="360" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="曾经有一个蓝buff摆在面前，你没有珍惜，等到最后被敌人偷掉你才会追悔莫及是吗" />
+                      </node>
+                    </node>
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="ye音频难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-音频/攻略/拿蓝/3次提醒/12345" />
+                        <attribute NAME="match_uri" VALUE="a2757bab0f0dccbc3bbbfcd97b03fdc3"/>
+                        <attribute NAME="score" VALUE="91" />
+                        <attribute NAME="interval" VALUE="360" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="match_str" VALUE="曾经有一个蓝buff摆在面前，你没有珍惜，等到最后被敌人偷掉你才会追悔莫及是吗" />
+                        <attribute NAME="audio" VALUE="A3" />
+                        <attribute NAME="audio_play" VALUE="running:-1" />
+                      </node>
+                    </node>
+                  </node>
+                  <!-- 五次提醒 -->
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="五次提醒" />
+                    <attribute NAME="element" VALUE="song_nalan_cnt" />
+                    <attribute NAME="operator" VALUE="eq" />
+                    <attribute NAME="value" VALUE="5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="难度12345" />
+                      <attribute NAME="element" VALUE="user_diffcult_level" />
+                      <attribute NAME="operator" VALUE="include" />
+                      <attribute NAME="value" VALUE="1|2|3|4|5" />
+                      <node TEXT="cond">
+                        <attribute NAME="name" VALUE="-攻略/拿蓝/5次提醒/12345" />
+                        <attribute NAME="match_uri" VALUE="4748f388fc69ee19b511b66ccec751d6"/>
+                        <attribute NAME="score" VALUE="30" />
+                        <attribute NAME="interval" VALUE="360" />
+                        <attribute NAME="tts_speed" VALUE="1.3" />
+                        <attribute NAME="statistic_operator" VALUE="eq" />
+                        <attribute NAME="statistic_value" VALUE="5" />
+                        <attribute NAME="match_str" VALUE="将蓝buff让给真正需要的英雄" />
+                      </node>
+                    </node>
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 打红 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方红buff区域" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="我方红buff" />
+            <attribute NAME="interval" VALUE="360" />
+            <attribute NAME="score" VALUE="30" />
+            <attribute NAME="sub_cond_mutex" VALUE="1" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="红buff血量50%以上" />
+              <attribute NAME="element" VALUE="red_buff_blood_percent" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="50" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="玩家是射手或刺客或战士" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="射手|刺客|战士" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/拿红/我是射手刺客战士/12345" />
+                    <attribute NAME="match_uri" VALUE="0c0182dcdcc384946321bc3ee27e55e8"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="现在没事，其实可以把红拿了|主公需要红buff减速敌人，这样更容易将对方击败|待会打团如果身上有红buff会好打一些|家里的红BUFF了解一下|我猜你现在可能需要一个红buff|没红buff怎么秀，红还在，主公考虑一下吧|如果需要，就将红buff拿下" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="我的经济最好" />
+                  <attribute NAME="element" VALUE="team_hero_$(heroid)_economic_level" />
+                  <attribute NAME="operator" VALUE="lte" />
+                  <attribute NAME="value" VALUE="2" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="难度12345" />
+                    <attribute NAME="element" VALUE="user_diffcult_level" />
+                    <attribute NAME="operator" VALUE="include" />
+                    <attribute NAME="value" VALUE="1|2|3|4|5" />
+                    <node TEXT="cond">
+                      <attribute NAME="name" VALUE="-攻略/拿红/我是经济最好的射手刺客战士/12345" />
+                      <attribute NAME="match_uri" VALUE="082b6a99ee3ae96472fa220af1cd71b9"/>
+                      <attribute NAME="score" VALUE="30" />
+                      <attribute NAME="interval" VALUE="360" />
+                      <attribute NAME="tts_speed" VALUE="1.3" />
+                      <attribute NAME="match_str" VALUE="发育好的人拿红对团战贡献更大|这局主公$(hero_name)是团战核心，拿个红的话，战力会更强|这局发育得不错，再把红buff一拿，战力会有新的提升" />
+                    </node>
+                  </node>
+                </node>
+              </node>
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我是坦克辅助" />
+                <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="坦克|辅助" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-攻略/拿红/我是坦克辅助/12345" />
+                    <attribute NAME="match_uri" VALUE="ac3b5176148713fa40040cef02a61715"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="多逛逛野区，帮队友守好红buff" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 时间在25秒内 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="时间在一分钟内" />
+        <attribute NAME="element" VALUE="game_time" />
+        <attribute NAME="operator" VALUE="lte" />
+        <attribute NAME="value" VALUE="25" />
+        <!-- 打蓝 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="我方蓝buff区域" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="我方蓝buff" />
+          <!-- 新     增加一些需要蓝的英雄     我是刺客 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我是打野英雄" />
+            <attribute NAME="element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="司马懿|元歌|裴擒虎|百里玄策|孙悟空|娜可露露|兰陵王|韩信|李白|赵云|铠|刘备|露娜|典韦" />
+            <!-- 新      增加我带的是惩戒的判断 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我带的是惩戒" />
+              <attribute NAME="element" VALUE="hero_summoner_id" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="80104" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-指导/拿蓝/开局/我是刺客/12345" />
+                  <attribute NAME="match_uri" VALUE="114aab9a10e2c9cb2772393861d50318"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="360" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="开局先拿蓝|这局从蓝buff开局|打野可以从蓝buff起手|和往常一样，蓝buff起手，先刷上半野区|蓝buff减技能冷却时间，先拿蓝，接下来刷野也快一点。|主公开局先拿蓝，刷野效率也能提高不少。|建议蓝开，拿蓝后技能释放快，加快到四级的步伐。|先从蓝buff野区刷起吧。|先拿蓝，刷野速度提高，加快升到四级的速度。|常规套路，刷野先从蓝buff开始。|先拿蓝，因为拿蓝之后刷野效率也会提高不少，有助于升级速度的加快。|这局我们蓝开，先拿蓝的话能够提高一定的刷野效率。|主公这局先从蓝buff野区入手吧。|开局先拿蓝，这局我们稳着来。|好的开局就从拿蓝buff开始。|开局可以先拿蓝，刷野效率会大大提高。|开局先从上半野区刷起，先拿蓝，提高刷野效率。|开局先拿蓝，技能cd会降低，升到四级也会更快。|这局可以蓝开，争取快速到四级然后帮队友gank一波。|先从蓝buff开局，这样能够快速升到二级。|这局可以在蓝buff身上开启您的征战之旅，|可以先拿下蓝buff，减少技能cd以实现快速刷野。|这局直接从蓝buff处开局，有蓝在身会安心一些。|开局先打蓝，蓝buff加持可以加快刷野速度。|有了蓝buff的冷却减缩加持之后，刷野效率会大大提升哦|开局先拿蓝，增快刷野速率|先开蓝buff，以最快的速度到达四级|这局蓝开，尽早将第一波野怪清掉|从蓝buff开始您的峡谷之旅吧|这局稳一点，蓝开|先收下蓝buff，有利于加快清野节奏|直接把蓝buff拿下，这样既能CD会变短，可以在打野时使用更多的技能|不要犹豫，快把蓝buff打了，先升二级|开局从蓝buff开始，减冷却，快速清野升级|我们来老套路，开局先从上半区拿蓝刷起。|开局刷野先从蓝Buff刷起，能有效提高刷野效率。|开局先拿蓝，刷野不怕技能冷却长。|主公开局可以先去上半区拿蓝，防止敌方进行反野。|蓝Buff能减少技能冷却时间，开局先拿蓝，刷野飞快。|开局先拿蓝，就不会遇到刷野慢的尴尬局面了。|开局先打蓝，不仅能一下升到二级，还能提高刷野效率。|这局的胜利从刷蓝Buff开始。|开局不拿蓝，不是合格的打野。|主公开局先和小布一起剑指蓝Buff。|主公先拿蓝，弥补前期的技能冷却少的缺陷，让刷野更快。|开局先拿蓝，可以提高刷野速度，让自己的等级升得更快。|主公开局可先拿蓝，能让自己前期刷野速度大增。|蓝Buff能让主公开局刷野速度加快，是不可多得的便利。|蓝Buff能提高巨额的冷却缩减加成，主公开局可考虑先打它哦。|有蓝buff在手，就不用怕前期一直用普通攻击刷野啦。|主公可从蓝Buff开始您的征战之路。|从蓝Buff开始刷起，能让主公更快出山去支援。|这局主公可以从蓝Buff处开始刷起。|主公开局先把蓝buff刷了，就不怕技能冷却时间长啦。|开局首先拿蓝，蓝Buff能够减少技能cd，协助您快速刷野。|直接去蓝Buff处把蓝收下，能够提高刷野效率，让您快速升到四级。|开局先去拿蓝，这是部分打野的常规操作。|开局第一件事是拿蓝，独自吃下Buff经验能够直接到二级。|开局先往上半野区赶，优先把蓝buff给收了。|先去拿蓝buff，然后快速刷掉第一波野，争取帮助队友gank一波。|先拿蓝，再迅速清掉第一波野，然后找机会去线上抓人。|先从蓝buff处开启本次峡谷之旅。|想攻破敌方水晶，要从拿下蓝buff开始。|拿蓝是首要任务，这样才能快速到二级。" />
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 打红 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我方红buff区域" />
+            <attribute NAME="element" VALUE="team_strategy_pos_name" />
+            <attribute NAME="operator" VALUE="include" />
+            <attribute NAME="value" VALUE="我方红buff" />
+            <!-- 我是射手 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我是射手" />
+              <attribute NAME="element" VALUE="team_hero_$(heroid)_role" />
+              <attribute NAME="operator" VALUE="include" />
+              <attribute NAME="value" VALUE="射手" />
+              <!-- 我方有要发育的刺客 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方有要发育的刺客" />
+                <attribute NAME="element" VALUE="team_all_hero_name" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="裴擒虎|百里玄策|孙悟空|娜可露露|不知火舞|兰陵王|韩信|李白|阿轲" />
+                <attribute NAME="set_match_to_element" VALUE="match_value" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-指导/拿蓝/开局/射手/队伍有依赖发育的刺客/12345" />
+                    <attribute NAME="match_uri" VALUE="9519e8c8ee630403c570db4c09d1f86e"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="开局帮忙看一下红，第一个红buff最好留给$(match_value)|一红给$(match_value)，最好开局帮忙看一下" />
+                  </node>
+                </node>
+              </node>
+              <!-- 我方没有要发育的刺客 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="我方没有要发育的刺客" />
+                <attribute NAME="element" VALUE="team_all_hero_name" />
+                <attribute NAME="operator" VALUE="not_include" />
+                <attribute NAME="value" VALUE="裴擒虎|百里玄策|孙悟空|娜可露露|不知火舞|兰陵王|韩信|李白|阿轲" />
+                <attribute NAME="set_match_to_element" VALUE="match_value" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-指导/拿蓝/开局/射手/队伍没有依赖发育的刺客/12345" />
+                    <attribute NAME="match_uri" VALUE="d10be5705b224bb7e827adc0c6b2ae92"/>
+                    <attribute NAME="score" VALUE="30" />
+                    <attribute NAME="interval" VALUE="360" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="开局考虑下红buff吗|可以先拿红，再上线。便于前期在线上压制对手。" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+        <!-- 红蓝buff新 -->
+        <!-- 策略位置名字是 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="策略位置名字是我方buff" />
+          <attribute NAME="element" VALUE="team_strategy_pos_name" />
+          <attribute NAME="operator" VALUE="include" />
+          <attribute NAME="value" VALUE="我方红|我方蓝" />
+          <attribute NAME="set_match_to_element" VALUE="match_value" />
+          <!-- 策略附近没有我方英雄 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="策略附近没有我方非我英雄" />
+            <attribute NAME="element" VALUE="team_strategy_pos_nearby_hero_count_without_me" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="value" VALUE="0" />
+            <!-- 策略附近没有敌方英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="策略附近没有敌方英雄" />
+              <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/拿红蓝/没敌人/12345" />
+                  <attribute NAME="match_uri" VALUE="6c2fe144d04ff725cd1b73d8940f2251"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="360" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="$(match_value)buff考虑一下|$(match_value)buff考虑一下|现在$(match_value)buff存活，主公参团前先考虑一下吗？|主公如果拿个$(match_value)buff，打起架来会猛一点。|$(match_value)buff还在，主公，了解一下。|$(match_value)buff可是个好东西，拿了再打团，效果会更好一点。|$(match_value)buff挺有用的，主公考虑一下吧。|$(match_value)buff在野区静静待着，静待着主公。|拿个$(match_value)buff的话，自身战斗力也会提高不少。|$(match_value)buff在野区里静待主公的到来呢，主公千万别让它失望了。|野区里有个$(match_value)buff，机不可失，主公考虑一下吧。|有$(match_value)buff在身会好打一点。|$(match_value)buff看一看，有buff在身会安心一点。|$(match_value)buff看一下，有buff在手，天下您有。|$(match_value)buff正静候您的驯服|$(match_value)buff现在孤零零的，快去陪陪它|现在是拿$(match_value)buff的好机会，走过路过千万不要错过。|$(match_value)buff很寂寞啊，可以去把它给收掉。|$(match_value)buff不看看吗？有buff在身团战也好打。|有$(match_value)buff的时候战斗力会提升|机不可失时不再来，$(match_value)buff不拿可就浪费了|悄咪咪地拿下$(match_value)buff应该可以稳赚一波|这个$(match_value)buff，主公就不用客气了|带上$(match_value)buff再参团，团战会好打很多|不打白不打，$(match_value)buff等你打|看下$(match_value)buff，把握住这个机会|$(match_value)buff的作用很大哦|$(match_value)buff在那里已经恭候多时了|我方$(match_value)buff很宝贵，别让敌人偷走。|我方$(match_value)buff新鲜出炉，主公可以安心前往享用。|主公注意我方$(match_value)buff。|$(match_value)buff从地上冒出来了|如果有$(match_value)buff，主公的实力能更上一层。|$(match_value)buff刷新了，主公不要浪费了这个厉害的buff。|目前我方$(match_value)buff还没有敌人染指哦|可怜的$(match_value)buff正在野区等待主公认领。|$(match_value)buff是个好资源，别让对面抢了。|$(match_value)buff终于来了|主公请注意，$(match_value)buff正等候主公前往领取。|如果拿下$(match_value)buff，可以让自己的输出最大化。|终于到了拿$(match_value)buff的时机了|$(match_value)buff是主公征战战场的一大臂力，不能没有|$(match_value)buff还在，看一看瞧一瞧|$(match_value)buff在等主公采摘$(match_value)buff不拿白不拿，拿了不白拿|$(match_value)buff能拿了的话，舒舒服服|$(match_value)buff还在，主公不拿岂不是浪费资源?|拿了$(match_value)buff再走不迟|$(match_value)buff成熟了哦|$(match_value)buff好了哦|到$(match_value)buff收成的时间了" />
+                </node>
+              </node>
+            </node>
+            <!-- 策略附近有敌方英雄 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="策略附近有敌方英雄" />
+              <attribute NAME="element" VALUE="team_strategy_pos_nearby_opponent_hero_count" />
+              <attribute NAME="operator" VALUE="gt" />
+              <attribute NAME="value" VALUE="0" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345" />
+                <attribute NAME="element" VALUE="user_diffcult_level" />
+                <attribute NAME="operator" VALUE="include" />
+                <attribute NAME="value" VALUE="1|2|3|4|5" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-攻略/拿红蓝/有敌人/12345" />
+                  <attribute NAME="match_uri" VALUE="7818f552af910d2ebf07aad63c61103c"/>
+                  <attribute NAME="score" VALUE="30" />
+                  <attribute NAME="interval" VALUE="360" />
+                  <attribute NAME="tts_speed" VALUE="1.3" />
+                  <attribute NAME="match_str" VALUE="$(team_strategy_pos_nearby_opponent_hero_name)入侵$(match_value)buff,忍不了了|$(team_strategy_pos_nearby_opponent_hero_name)竟然敢入侵$(match_value)buff，太嚣张了吧" />
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>

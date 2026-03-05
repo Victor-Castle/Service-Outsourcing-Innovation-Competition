@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="攻击者" id="0" isTemp="false" />
+    <TemplateObject objectName="target" id="1" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="0.500" loop="false">
+    <Track trackName="BeatBackDuration0" eventType="BeatBackDuration" guid="2c6716b4-5397-4175-983a-89fd0d67d66f" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BeatBackDuration" time="0.000" length="0.500" isDuration="true" guid="4cf83156-21e1-4472-bc2f-bac2e3bac046">
+        <Vector3i name="attackerPos" x="0" y="0" z="0" refParamName="" useRefParam="false" />
+        <TemplateObject name="attackerId" objectName="攻击者" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="distanceLimit" value="0" refParamName="" useRefParam="false" />
+        <int name="chargingDistance" value="0" refParamName="" useRefParam="false" />
+        <int name="initSpeed" value="3000" refParamName="" useRefParam="false" />
+        <int name="hurtAddSpeed" value="20000" refParamName="" useRefParam="false" />
+        <int name="extraSpeedUpperLimit" value="8000" refParamName="" useRefParam="false" />
+        <int name="accelerateSpeed" value="3" refParamName="" useRefParam="false" />
+        <bool name="enableRotate" value="true" refParamName="" useRefParam="false" />
+        <int name="rotationTime" value="0" refParamName="" useRefParam="false" />
+        <Enum name="dirType" value="2" refParamName="" useRefParam="false">
+          <uint name="位置朝向" />
+          <uint name="攻击者朝向" />
+          <uint name="技能朝向" />
+          <uint name="子弹位置朝向" />
+        </Enum>
+        <int name="dirAngle" value="0" refParamName="" useRefParam="false" />
+        <int name="atteDistance" value="0" refParamName="" useRefParam="false" />
+        <Enum name="checkType" value="0" refParamName="" useRefParam="false">
+          <uint name="碰到阻挡" />
+          <uint name="击飞运动结束" />
+          <uint name="击飞结束（包括异常和碰到阻挡）" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="PickFlyDuration0" eventType="PickFlyDuration" guid="33265a50-6e06-4009-93fe-9041a9312330" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PickFlyDuration" time="0.000" length="0.500" isDuration="true" guid="cb58245c-b622-4fcb-a677-033ba8b7ed11">
+        <TemplateObject name="targetId" objectName="target" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="gravity" value="-10" refParamName="" useRefParam="false" />
+        <int name="chargingGravity" value="-10" refParamName="" useRefParam="false" />
+        <int name="hurtGravity" value="10" refParamName="" useRefParam="false" />
+        <int name="extraGravityUpperLimit" value="20" refParamName="" useRefParam="false" />
+        <int name="flyTime" value="300" refParamName="" useRefParam="false" />
+        <int name="chargingFlyTime" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="StopTrack0" eventType="StopTrack" guid="42a65635-057c-4746-b53f-2c5017d7a324" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Condition id="0" guid="2c6716b4-5397-4175-983a-89fd0d67d66f" status="true" />
+      <Event eventName="StopTrack" time="0.000" isDuration="false" guid="068a2f5c-4536-4f26-9ee0-758ab3da3c04">
+        <TrackObject name="trackId" id="0" guid="2c6716b4-5397-4175-983a-89fd0d67d66f" refParamName="" useRefParam="false" />
+        <bool name="alsoStopNotStartedTrack" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

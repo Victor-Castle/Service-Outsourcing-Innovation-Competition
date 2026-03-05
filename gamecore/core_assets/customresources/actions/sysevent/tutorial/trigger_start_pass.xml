@@ -1,0 +1,787 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <TemplateObjectList>
+    <TemplateObject objectName="src" id="0" isTemp="false" />
+    <TemplateObject objectName="atker" id="1" isTemp="false" />
+    <TemplateObject objectName="dest" id="2" isTemp="false" />
+    <TemplateObject objectName="Wall" id="3" isTemp="false" />
+    <TemplateObject objectName="Camera_1" id="4" isTemp="false" />
+    <TemplateObject objectName="Hero" id="5" isTemp="false" />
+    <TemplateObject objectName="Main_Camera" id="6" isTemp="false" />
+    <TemplateObject objectName="Marker" id="7" isTemp="false" />
+    <TemplateObject objectName="Show" id="8" isTemp="false" />
+    <TemplateObject objectName="Camera_2" id="9" isTemp="false" />
+    <TemplateObject objectName="Sky" id="10" isTemp="false" />
+    <TemplateObject objectName="Camera_Red" id="11" isTemp="false" />
+    <TemplateObject objectName="Camera_Blue" id="12" isTemp="false" />
+    <TemplateObject objectName="reborn_blue" id="13" isTemp="false" />
+    <TemplateObject objectName="point_1" id="14" isTemp="false" />
+    <TemplateObject objectName="Point_2" id="15" isTemp="false" />
+    <TemplateObject objectName="Arrow" id="16" isTemp="false" />
+    <TemplateObject objectName="BG" id="17" isTemp="false" />
+  </TemplateObjectList>
+  <RefParamList />
+  <Action tag="" length="33.000" loop="false">
+    <Track trackName="SendGameEventTick0" eventType="SendGameEventTick" guid="a6560531-883a-4657-b152-14387bdc0e45" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SendGameEventTick" time="0.078" isDuration="false" guid="71b16f54-6a2c-4c25-be42-c5da79faf587">
+        <Enum name="eventType" value="4" refParamName="" useRefParam="false">
+          <uint name="游戏结束" />
+          <uint name="战斗结束" />
+          <uint name="准备开战" />
+          <uint name="开战" />
+          <uint name="开战表演完毕" />
+          <uint name="使用技能" />
+        </Enum>
+        <TemplateObject name="eventSrcId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="eventAtkerId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="skillSlotType" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiWidgetSwtichTick1" eventType="BattleUiWidgetSwtichTick" guid="3cc27ac7-cda4-41e2-97c8-58c4a39c43ca" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiWidgetSwtichTick" time="9.549" isDuration="false" guid="335aeb3c-25a0-4bff-8658-1f2cdbd08f81">
+        <bool name="bTurnOn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bAutoAi" value="false" refParamName="" useRefParam="false" />
+        <bool name="bFreeCamera" value="false" refParamName="" useRefParam="false" />
+        <bool name="bSettingMenu" value="true" refParamName="" useRefParam="false" />
+        <bool name="bBattleInfoView" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bResumeBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTrainingExit" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDetailInfo" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleTopRightPanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleSinglePanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleShopBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bMultiCampTime" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TipProcessorTick0" eventType="TipProcessorTick" guid="c3547171-d8a6-4eec-aa96-aff3d4d20ff5" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TipProcessorTick" time="10.820" isDuration="false" guid="ca296544-8219-46cd-b403-1392aff9a791">
+        <int name="GuideTipId" value="20003" refParamName="" useRefParam="false" />
+        <bool name="bPlayTip" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="GuidePathIndicatorTick0" eventType="GuidePathIndicatorTick" guid="bee668c3-6fc7-4c4b-bc6b-62ccd0c4d09b" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GuidePathIndicatorTick" time="10.811" isDuration="false" guid="6b16a876-ecff-46ea-b986-c89bec5512c4">
+        <TemplateObject name="srcId" objectName="src" id="0" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="atkerId" objectName="atker" id="1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="destId" objectName="dest" id="2" isTemp="false" refParamName="" useRefParam="false" />
+        <Vector3 name="TargetPos" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <bool name="bPlay" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility0" eventType="SetVisibility" guid="8a2ae812-5ac9-4f40-8275-f8fba79fd833" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="10.095" isDuration="false" guid="78740e36-3a1a-436a-889d-00178e89d3a3">
+        <TemplateObject name="targetId" objectName="Wall" id="3" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="ShowCommonGuideUIFormTick0" eventType="ShowCommonGuideUIFormTick" guid="bd0285ac-456c-4e15-8e14-6043f3e42b2f" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ShowCommonGuideUIFormTick" time="0.000" isDuration="false" guid="d4d3b90a-cb64-49b2-af96-bc712cbae7d0">
+        <String name="formName" value="UGUI/Form/System/Newbie/Form_Intro" refParamName="" useRefParam="false" />
+        <String name="formTitle" value="" refParamName="" useRefParam="false" />
+        <Array name="contentType" refParamName="" useRefParam="false" type="int">
+          <int value="0" />
+        </Array>
+        <Array name="content" refParamName="" useRefParam="false" type="String">
+          <String value="Form_Intro_1_3_" />
+        </Array>
+        <Array name="PreLoadRes" refParamName="" useRefParam="false" type="String" />
+        <int name="delayShowInteractable" value="3" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="ShowCommonGuideUIFormTick" time="9.534" isDuration="false" guid="6e1bc0d9-cb02-4016-98e2-b06e67ca875c">
+        <String name="formName" value="UGUI/Form/System/Newbie/Form_Gesture" refParamName="" useRefParam="false" />
+        <String name="formTitle" value="" refParamName="" useRefParam="false" />
+        <Array name="contentType" refParamName="" useRefParam="false" type="int" />
+        <Array name="content" refParamName="" useRefParam="false" type="String" />
+        <Array name="PreLoadRes" refParamName="" useRefParam="false" type="String" />
+        <int name="delayShowInteractable" value="7" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility0" eventType="SetVisibility" guid="29574102-efc1-43e5-a707-6d659806ffb1" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="a47705a4-dfcc-4425-ac9e-51ac7d8079cd">
+        <TemplateObject name="targetId" objectName="Sky" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="0.587" isDuration="false" guid="4824441d-d3ee-4cbc-a724-f2bc1bc14f24">
+        <TemplateObject name="targetId" objectName="point_1" id="14" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="2.000" isDuration="false" guid="1255e159-5a77-4e03-9141-37b703efcb71">
+        <TemplateObject name="targetId" objectName="Sky" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="9.559" isDuration="false" guid="e364e31e-69d5-49b0-8821-fca12607fc8d">
+        <TemplateObject name="targetId" objectName="Hero" id="5" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="SwitchCameraDuration0" eventType="SwitchCameraDuration" guid="f5c78f93-24db-460d-be16-aa30d6f41333" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SwitchCameraDuration" time="0.134" length="0.300" isDuration="true" guid="4540b3c6-65be-4404-82e1-44fc128d8f91">
+        <TemplateObject name="cameraId" objectName="Camera_1" id="4" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="10" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="SwitchCameraDuration" time="5.583" length="0.030" isDuration="true" guid="95dcbfb7-7be7-49f7-b3ef-88e1e7c78132">
+        <TemplateObject name="cameraId" objectName="Camera_2" id="9" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="10" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="SwitchCameraDuration" time="9.559" length="0.030" isDuration="true" guid="e73db468-4416-4cc3-9aff-b8b7059e7c93">
+        <TemplateObject name="cameraId" objectName="Main_Camera" id="6" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="cameraId2" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <int name="slerpTick" value="10" refParamName="" useRefParam="false" />
+        <bool name="cutBackOnExit" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="EnableSoldierLineTick0" eventType="EnableSoldierLineTick" guid="a79db099-1b32-42e0-b49b-c314033cefcb" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="EnableSoldierLineTick" time="0.088" isDuration="false" guid="c99539d1-cfc9-4526-b16d-871d7554a4b8">
+        <bool name="bEnable" value="false" refParamName="" useRefParam="false" />
+        <int name="SoldierWaveId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ForbidInputTick0" eventType="ForbidInputTick" guid="4dec12e5-42f9-465c-bfbf-6802e9afbd29" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ForbidInputTick" time="9.559" isDuration="false" guid="49ad7a67-e44d-431a-8aab-5ed6d2c7990e">
+        <bool name="bForbid" value="true" refParamName="" useRefParam="false" />
+        <TemplateObject name="srcId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="strForbidInputFormPath" value="" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="ForbidInputTick1" eventType="ForbidInputTick" guid="82462e65-b72a-44d0-936d-747b282ad0d7" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ForbidInputTick" time="10.698" isDuration="false" guid="14075a4f-ccb1-461d-880f-d0f019e95851">
+        <bool name="bForbid" value="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="srcId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="strForbidInputFormPath" value="" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick0" eventType="PlaySoundTick" guid="bb81d77f-9223-4fed-a797-80352f810044" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="0.006" isDuration="false" guid="91565372-9972-461b-b34f-ad1a4dcbe156">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_newguide_banshu_2" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="PlaySoundTick" time="0.271" isDuration="false" guid="f167a7f8-987b-4d37-b9b5-25f1fad887b1">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_1V1_videosound" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="PlaySoundTick" time="9.558" isDuration="false" guid="05801b24-5977-4822-889d-730a175ac591">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_newguide_1709_5" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="PlaySoundTick" time="10.104" isDuration="false" guid="d6a3a461-77d7-4fcb-8050-409e3a54fc3f">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_1v1_warm_1_911_1" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="PlaySoundTick" time="10.815" isDuration="false" guid="e64eed8c-6f18-49c6-90ee-8f5347db0814">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_1V1_move_1" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TriggerParticleTick0" eventType="TriggerParticleTick" guid="8afc3fe2-d300-48cc-a298-2c72774b10e0" enabled="false" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerParticleTick" time="3.200" isDuration="false" guid="6d88c365-f3ad-4732-b1c7-5ef0a97f58a3">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="objectSpaceId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <TemplateObject name="VirtualAttachBulletId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="resourceName" value="prefab_skill_effects/common_effects/yingxiong_chuchang_spell02" refParamName="" useRefParam="false" />
+        <float name="lifeTime" value="2.000" refParamName="" useRefParam="false" />
+        <String name="bindPointName" value="" refParamName="" useRefParam="false" />
+        <Vector3 name="bindPosOffset" x="-45.860" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <EulerAngle name="bindRotOffset" x="0.000" y="0.000" z="0.000" refParamName="" useRefParam="false" />
+        <Vector3 name="scaling" x="1.000" y="1.000" z="1.000" refParamName="" useRefParam="false" />
+        <bool name="bEnableOptCull" value="true" refParamName="" useRefParam="false" />
+        <bool name="enableLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletPos" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBulletMovingDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBullerPosDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bUseIndicatorDir" value="false" refParamName="" useRefParam="false" />
+        <bool name="bUseIndicatorDirRealTime" value="false" refParamName="" useRefParam="false" />
+        <int name="layer" value="0" refParamName="" useRefParam="false" />
+        <bool name="enableTag" value="false" refParamName="" useRefParam="false" />
+        <String name="tag" value="" refParamName="" useRefParam="false" />
+        <bool name="enableMaxLimit" value="false" refParamName="" useRefParam="false" />
+        <int name="MaxLimit" value="10" refParamName="" useRefParam="false" />
+        <int name="LimitType" value="-1" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeedToParticle" value="true" refParamName="" useRefParam="false" />
+        <int name="extend" value="10" refParamName="" useRefParam="false" />
+        <bool name="bUseSkin" value="false" refParamName="" useRefParam="false" />
+        <int name="particleScaleGrow" value="0" refParamName="" useRefParam="false" />
+        <int name="particleScaleGrowAffectedByEnergy" value="0" refParamName="" useRefParam="false" />
+        <int name="particleHurtType" value="-1" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility1" eventType="SetVisibility" guid="a4492fa4-5dbb-4dc9-bf3c-458a8e1a332a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="a9ad5461-0049-4432-ae89-6ed4f45eaf5b">
+        <TemplateObject name="targetId" objectName="Marker" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="9.559" isDuration="false" guid="9db3e834-425c-4a12-a0b3-67ae10ce0b6b">
+        <TemplateObject name="targetId" objectName="Sky" id="10" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+      <Event eventName="SetVisibility" time="10.816" isDuration="false" guid="d6f3e6f1-1dbf-42e6-8f40-ed60f71f2621">
+        <TemplateObject name="targetId" objectName="Marker" id="7" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="true" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick0" eventType="PlayAnimationTick" guid="ab6f417b-a6cf-4850-aea2-b83cd38516f9" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="0.133" isDuration="false" guid="8354b7d4-5fe3-41da-9694-e62310144b70">
+        <TemplateObject name="targetId" objectName="Show" id="8" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="Tutorial_SJT_01" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="1" refParamName="" useRefParam="false" />
+        <bool name="loop" value="false" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="true" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyReplaceRecordedAgeEventClip" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick0" eventType="SkillHudCtrlTick" guid="88af4d3e-3771-4ba3-994c-d2a63370116a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="9.560" isDuration="false" guid="2756ed95-6c54-49fb-a802-40d22641b535">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="true" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="1" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick1" eventType="SkillHudCtrlTick" guid="c4fb8bcd-7c77-4b2f-8a24-3f3a95360d39" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="9.560" isDuration="false" guid="14a51dad-693b-42ae-9dcb-8545dd7743c5">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="true" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="2" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="NewbieTlogTick0" eventType="NewbieTlogTick" guid="df45d413-f594-4aa0-9af2-782d4a61a99e" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="NewbieTlogTick" time="13.468" isDuration="false" guid="1540bd94-e170-4554-b283-e234ad89cb1d">
+        <int name="iStepId" value="1" refParamName="" useRefParam="false" />
+        <bool name="bIsLastStep" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TipProcessorDura0" eventType="TipProcessorDura" guid="9cfbabd2-4fbc-4b27-b140-461c2cead0a1" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TipProcessorDura" time="5.508" length="3.726" isDuration="true" guid="dd21d167-4890-4e8c-b96d-3e4393dc8f31">
+        <int name="GuideTipId" value="20001" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiSwitcherTick0" eventType="BattleUiSwitcherTick" guid="59b502e8-cba3-4870-9f5e-17d8d20ba077" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiSwitcherTick" time="0.020" isDuration="false" guid="21e7afe7-2e7f-40be-9b49-b40e099301f9">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="BattleUiSwitcherTick" time="9.582" isDuration="false" guid="0b5dee64-e518-4483-b383-c8fd382d9a1c">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="BattleUiSwitcherTick" time="10.054" isDuration="false" guid="03e3805a-1cc9-4782-914c-0faad6ad8950">
+        <bool name="bOpenOrClose" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiSwitcherTick0" eventType="BattleUiSwitcherTick" guid="8bd35a00-312b-4dfe-a771-7c03a3e6451a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiSwitcherTick" time="0.095" isDuration="false" guid="5790d097-7ccc-4008-9ed4-9a355341b787">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="BattleUiSwitcherTick" time="0.466" isDuration="false" guid="c97b70db-8339-4721-873b-569d61af670d">
+        <bool name="bOpenOrClose" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleUi" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeBattleHero" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeFpsForm" value="true" refParamName="" useRefParam="false" />
+        <bool name="bIncludeCancleSkillBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bInclude3DUI" value="false" refParamName="" useRefParam="false" />
+        <bool name="bIncludeMiniMap" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="AddGoldInBattle0" eventType="AddGoldInBattle" guid="f8ad79d2-b536-4db0-bdf4-1a82d69ffd47" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="AddGoldInBattle" time="10.049" isDuration="false" guid="47dfdd95-0d24-4928-a8c3-4ef4a126c11f">
+        <int name="iGoldToAdd" value="300" refParamName="" useRefParam="false" />
+        <bool name="bAddToAI" value="false" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="0" refParamName="" useRefParam="false">
+          <uint name="所有阵营" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="阵营3" />
+          <uint name="阵营4" />
+          <uint name="阵营5" />
+          <uint name="阵营6" />
+          <uint name="阵营7" />
+          <uint name="阵营8" />
+          <uint name="阵营9" />
+          <uint name="阵营10" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="ShowGuideUIFormTick0" eventType="ShowGuideUIFormTick" guid="8297c8b7-5412-491f-b6d4-2792bb072584" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="ShowGuideUIFormTick" time="10.852" isDuration="false" guid="d5392fc6-52ab-4d72-93d1-a270d7f8c8ac">
+        <Enum name="FormType" value="3" refParamName="" useRefParam="false">
+          <uint name="无效占位符呵呵" />
+          <uint name="游戏介绍" />
+          <uint name="手势引导" />
+          <uint name="摇杆引导" />
+          <uint name="第二关开场介绍" />
+          <uint name="暴君警告" />
+          <uint name="暴君提示" />
+          <uint name="暴君提示2" />
+          <uint name="技能轮盘" />
+          <uint name="3号技能轮盘" />
+          <uint name="技能轮盘取消" />
+          <uint name="亚瑟王大招介绍" />
+          <uint name="蓝buff介绍" />
+          <uint name="大龙介绍" />
+          <uint name="草丛提示" />
+          <uint name="回复打断提示" />
+          <uint name="5v5介绍" />
+          <uint name="打野介绍" />
+          <uint name="轮盘介绍" />
+          <uint name="5v5地图介绍" />
+          <uint name="打野地图介绍" />
+          <uint name="打野怪物分布信息" />
+          <uint name="红buff介绍" />
+          <uint name="防御塔目标转换提示" />
+          <uint name="小龙介绍" />
+          <uint name="蓝buff位置介绍" />
+          <uint name="红buff位置介绍" />
+          <uint name="大地图引导" />
+          <uint name="锁定目标模式引导" />
+          <uint name="自定义装备接扫" />
+          <uint name="镜头移动教学" />
+          <uint name="ad大招介绍" />
+          <uint name="ap大招介绍" />
+          <uint name="正在受到塔攻击介绍" />
+          <uint name="箭塔介绍" />
+          <uint name="回血包介绍" />
+          <uint name="中断回城介绍" />
+          <uint name="1v1地图介绍" />
+          <uint name="友军敌人介绍" />
+          <uint name="设置锁敌头像介绍" />
+          <uint name="范围技能训练" />
+          <uint name="方向技能训练" />
+          <uint name="锁敌头像训练" />
+          <uint name="折返跑穿墙" />
+          <uint name="五军地图介绍" />
+          <uint name="五军加星介绍1" />
+          <uint name="五军加星介绍2" />
+          <uint name="五军金币圈介绍" />
+          <uint name="五军结束时间介绍" />
+          <uint name="五军地图介绍2" />
+          <uint name="杨玉环引导关介绍" />
+          <uint name="边境突围介绍" />
+          <uint name="边境突围拖动快捷出售装备" />
+          <uint name="帮助濒死队友" />
+          <uint name="毒圈提示" />
+          <uint name="突围结束介绍" />
+          <uint name="突围物品掉落" />
+          <uint name="突围击杀boss" />
+          <uint name="突围流程图" />
+          <uint name="突围一键售卖" />
+        </Enum>
+        <int name="delayShowInteractable" value="0" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TriggerNewbieEquipTick0" eventType="TriggerNewbieEquipTick" guid="3efa1db9-0bc9-4382-8163-a8e27f24a8c8" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TriggerNewbieEquipTick" time="10.131" isDuration="false" guid="0035996d-810a-4804-8bee-018f6920eeaf">
+        <Enum name="triggerTimeType" value="0" refParamName="" useRefParam="false">
+          <uint name="出门装购买" />
+          <uint name="得到足够金币购买装备" />
+          <uint name="显示或隐藏装备购买" />
+          <uint name="装备商店介绍" />
+        </Enum>
+        <bool name="bHide" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="GuideToggleHeroShowTick0" eventType="GuideToggleHeroShowTick" guid="518c6f2b-bb1b-4d5f-8ff4-a4d6ecccde2e" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GuideToggleHeroShowTick" time="0.000" isDuration="false" guid="690fdaae-4988-4c36-bed3-1193b994bae8">
+        <Enum name="camp" value="1" refParamName="" useRefParam="false">
+          <uint name="裁判位" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+        </Enum>
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+      </Event>
+      <Event eventName="GuideToggleHeroShowTick" time="9.558" isDuration="false" guid="73250ff8-b413-498b-9b02-4d43eab9818d">
+        <Enum name="camp" value="1" refParamName="" useRefParam="false">
+          <uint name="裁判位" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+        </Enum>
+        <bool name="bShow" value="true" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="GuideToggleHeroShowTick0" eventType="GuideToggleHeroShowTick" guid="10187353-2cd0-4d1b-a656-628fba49d758" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="GuideToggleHeroShowTick" time="0.000" isDuration="false" guid="bda28a31-c4f3-42ef-a134-79005e6a9ffb">
+        <Enum name="camp" value="2" refParamName="" useRefParam="false">
+          <uint name="裁判位" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+        </Enum>
+        <bool name="bShow" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TeamMemberBuffTick1" eventType="TeamMemberBuffTick" guid="8823a48c-b8ed-4976-9ea9-60e0729155ae" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TeamMemberBuffTick" time="0.083" isDuration="false" guid="b30288fd-8966-412f-915f-bcf0ff4d3184">
+        <bool name="bPlayer1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer3" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer4" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayer5" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTeammate1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate3" value="true" refParamName="" useRefParam="false" />
+        <int name="BuffID" value="90101" refParamName="" useRefParam="false" />
+        <bool name="bSkipDead" value="true" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="2" refParamName="" useRefParam="false">
+          <uint name="中立" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="所有阵营" />
+        </Enum>
+      </Event>
+      <Event eventName="TeamMemberBuffTick" time="0.244" isDuration="false" guid="8b84f170-dc7d-434e-84d0-637c04bfb6fd">
+        <bool name="bPlayer1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer3" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer4" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayer5" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTeammate1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate3" value="true" refParamName="" useRefParam="false" />
+        <int name="BuffID" value="90122" refParamName="" useRefParam="false" />
+        <bool name="bSkipDead" value="true" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="2" refParamName="" useRefParam="false">
+          <uint name="中立" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="所有阵营" />
+        </Enum>
+      </Event>
+      <Event eventName="TeamMemberBuffTick" time="0.475" isDuration="false" guid="60fb486d-a2ee-455a-b614-fc603445b227">
+        <bool name="bPlayer1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer3" value="true" refParamName="" useRefParam="false" />
+        <bool name="bPlayer4" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayer5" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTeammate1" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate2" value="true" refParamName="" useRefParam="false" />
+        <bool name="bTeammate3" value="true" refParamName="" useRefParam="false" />
+        <int name="BuffID" value="90145" refParamName="" useRefParam="false" />
+        <bool name="bSkipDead" value="true" refParamName="" useRefParam="false" />
+        <Enum name="PlayerCamp" value="1" refParamName="" useRefParam="false">
+          <uint name="中立" />
+          <uint name="阵营1" />
+          <uint name="阵营2" />
+          <uint name="所有阵营" />
+        </Enum>
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick0" eventType="SkillHudCtrlTick" guid="89ff633f-2c8e-4497-b79b-3d7085f2784a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="9.564" isDuration="false" guid="1acf2d10-3fda-482e-b8fb-5dfcba7ba0b8">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="true" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="5" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SkillHudCtrlTick1" eventType="SkillHudCtrlTick" guid="004613be-7933-4295-b637-99498fe02444" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SkillHudCtrlTick" time="9.554" isDuration="false" guid="1faf578a-eb32-4196-a7d0-0d33aa67b60e">
+        <bool name="bSkillSlot" value="true" refParamName="" useRefParam="false" />
+        <bool name="bOpSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlight" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivate" value="false" refParamName="" useRefParam="false" />
+        <bool name="bActivateLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bShow" value="true" refParamName="" useRefParam="false" />
+        <bool name="bShowLearnBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="SlotType" value="7" refParamName="" useRefParam="false">
+          <uint name="普通攻击" />
+          <uint name="技能1" />
+          <uint name="技能2" />
+          <uint name="技能3" />
+          <uint name="技能EX3" />
+          <uint name="恢复技能" />
+          <uint name="天赋技能" />
+          <uint name="回城" />
+          <uint name="普通攻击技能,优先攻击英雄" />
+        </Enum>
+        <bool name="bAllSkillSlots" value="false" refParamName="" useRefParam="false" />
+        <bool name="bNoActivatingOthers" value="false" refParamName="" useRefParam="false" />
+        <bool name="bJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightJoystick" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPlayerShowAnim" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpRestSkillBtn" value="false" refParamName="" useRefParam="false" />
+        <Enum name="restSkillBtnType" value="0" refParamName="" useRefParam="false">
+          <uint name="选择英雄" />
+          <uint name="选择小兵" />
+          <uint name="补刀" />
+          <uint name="攻击防御塔" />
+        </Enum>
+        <bool name="bHideOtherBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bHighlightOterBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bOpEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <int name="enemyHeroAtkBtnIndex" value="0" refParamName="" useRefParam="false" />
+        <bool name="bHighlightEnemyHeroAtkBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bYes" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseGame" value="false" refParamName="" useRefParam="false" />
+        <bool name="bRecordUseTime" value="false" refParamName="" useRefParam="false" />
+        <int name="recordTimeId" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="TipProcessorDura0" eventType="TipProcessorDura" guid="0ebb6988-946e-43bf-ab42-346d67951bd4" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="TipProcessorDura" time="0.181" length="4.600" isDuration="true" guid="73fb8fe7-daa3-4ed2-9e15-83a24491ad5c">
+        <int name="GuideTipId" value="20024" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="SetVisibility1" eventType="SetVisibility" guid="5a01ba03-2b7e-45b4-a77d-3aa372cc1a3d" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="SetVisibility" time="0.000" isDuration="false" guid="20919432-efaf-4f64-881c-d1f7f83efdbd">
+        <TemplateObject name="targetId" objectName="Arrow" id="16" isTemp="false" refParamName="" useRefParam="false" />
+        <bool name="includeCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyCallMonster" value="false" refParamName="" useRefParam="false" />
+        <bool name="enabled" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorMatTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="isTranslucent" value="false" refParamName="" useRefParam="false" />
+        <bool name="setActorLayer" value="false" refParamName="" useRefParam="false" />
+        <bool name="isActorLayer" value="false" refParamName="" useRefParam="false" />
+        <Array name="excludeMeshes" refParamName="" useRefParam="false" type="String" />
+      </Event>
+    </Track>
+    <Track trackName="PlayAnimationTick1" eventType="PlayAnimationTick" guid="8b1f232f-f86a-4b3f-9f25-81523fad148a" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlayAnimationTick" time="7.125" isDuration="false" guid="ff241816-b3b2-43db-a196-9857465c512e">
+        <TemplateObject name="targetId" objectName="BG" id="17" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="clipName" value="XS_In_Star" refParamName="" useRefParam="false" />
+        <float name="crossFadeTime" value="0.000" refParamName="" useRefParam="false" />
+        <float name="playSpeed" value="1.000" refParamName="" useRefParam="false" />
+        <int name="layer" value="1" refParamName="" useRefParam="false" />
+        <bool name="loop" value="false" refParamName="" useRefParam="false" />
+        <bool name="applyActionSpeed" value="false" refParamName="" useRefParam="false" />
+        <bool name="alwaysAnimate" value="true" refParamName="" useRefParam="false" />
+        <bool name="bNoTimeScale" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResetAniComponent" value="false" refParamName="" useRefParam="false" />
+        <bool name="onlyReplaceRecordedAgeEventClip" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="PlaySoundTick0" eventType="PlaySoundTick" guid="3741e098-2ad4-4380-980e-953f10526d24" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="PlaySoundTick" time="4.706" isDuration="false" guid="287e1f36-e09e-48b5-983a-cb396c9174c0">
+        <TemplateObject name="targetId" objectName="None" id="-1" isTemp="false" refParamName="" useRefParam="false" />
+        <String name="eventName" value="Play_YaSeWang_OpenIng" refParamName="" useRefParam="false" />
+        <bool name="bPlayInvisible" value="false" refParamName="" useRefParam="false" />
+        <int name="targeTypeMask" value="0" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+    <Track trackName="BattleUiWidgetSwtichTick2" eventType="BattleUiWidgetSwtichTick" guid="d847e8c2-ea43-4004-8b01-4fbbe86473d5" enabled="true" useRefParam="false" refParamName="" r="0.000" g="0.000" b="0.000" execOnForceStopped="false" execOnActionCompleted="false" stopAfterLastEvent="true">
+      <Event eventName="BattleUiWidgetSwtichTick" time="9.561" isDuration="false" guid="d8fe4458-dcf2-4adb-a8fb-98e7bbf23cc6">
+        <bool name="bTurnOn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bAutoAi" value="false" refParamName="" useRefParam="false" />
+        <bool name="bFreeCamera" value="false" refParamName="" useRefParam="false" />
+        <bool name="bSettingMenu" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleInfoView" value="false" refParamName="" useRefParam="false" />
+        <bool name="bPauseBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bResumeBtn" value="false" refParamName="" useRefParam="false" />
+        <bool name="bTrainingExit" value="false" refParamName="" useRefParam="false" />
+        <bool name="bDetailInfo" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleTopRightPanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleSinglePanel" value="false" refParamName="" useRefParam="false" />
+        <bool name="bBattleShopBtn" value="true" refParamName="" useRefParam="false" />
+        <bool name="bMultiCampTime" value="false" refParamName="" useRefParam="false" />
+      </Event>
+    </Track>
+  </Action>
+</Project>

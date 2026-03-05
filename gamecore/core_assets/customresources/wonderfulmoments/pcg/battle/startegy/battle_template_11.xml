@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0.1">
+  <node TEXT="main_branch">
+    <attribute NAME="name" VALUE="赛中全数据" />
+    <attribute NAME="sub_cond_mutex" VALUE="0" />
+    <!-- 鼓励-我报仇:ready -->
+    <node TEXT="cond">
+      <attribute NAME="name" VALUE="我报仇击杀" />
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="有英雄死亡" />
+        <attribute NAME="element" VALUE="event" />
+        <attribute NAME="operator" VALUE="eq" />
+        <attribute NAME="value" VALUE="5" />
+        <!-- 敌方阵营死亡 -->
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="敌方阵营死亡" />
+          <attribute NAME="element" VALUE="event_camp" />
+          <attribute NAME="operator" VALUE="neq" />
+          <attribute NAME="compare_element" VALUE="hero_camp" />
+          <!-- 我的击杀 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="我击杀的" />
+            <attribute NAME="element" VALUE="event_kill_hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <!-- 我杀掉之前杀我最多的人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="死亡的英雄杀我最多" />
+              <attribute NAME="element" VALUE="who_max_kill_user" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="event_hero_name" />
+              <!-- 这个人杀我三次及以上 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="杀我3次及以上" />
+                <attribute NAME="element" VALUE="who_max_kill_user_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="3" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/击杀/复仇杀/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="aa7a18e3b578d14efdff04976735c3d7"/>
+                    <attribute NAME="score" VALUE="90" />
+                    <attribute NAME="interval" VALUE="30" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="之前被这个$(event_hero_name)杀了$(who_max_kill_user_count)次，这下终于大仇得报|让$(who_max_kill_user)知道，杀主公$(who_max_kill_user_count)次是要付出代价的|大仇已报，不愧是我的王者主公|不是不是不报，时候未到，主公，这击杀，绝了|对面的$(event_hero_name)，终于尝到我主公的厉害了|我主公也是您$(event_hero_name)能杀的吗，厉害了，我的主公|老虎不发威，您当我主公是病猫，解气|不愧是我的主公，给$(event_hero_name)上演了一次精彩的复仇|君子报仇，十年不晚，$(event_hero_name)安静接受您的死亡吧，我英明神武的主公会好好对待您|看看对面的$(event_hero_name)，还敢不敢在嚣张，看我无敌的主公，不打死您|有仇当局报，失去的总要拿回来的|对面的$(event_hero_name)之前很嚣张，现在终于被主公吊起来锤了|对面的$(event_hero_name)运气好杀了主公$(who_max_kill_user_count)次，还真把自己当根葱了，现在还不是乖乖被主公各种杀戮|之前$(event_hero_name)针对了主公$(who_max_kill_user_count)次，现在主公发育起来了，一笔一账都跟他算得一清二楚|主公被对面$(event_hero_name)杀了$(who_max_kill_user_count)次，现在终于复仇了，这种感觉实在是爽|对面$(event_hero_name)杀了主公$(who_max_kill_user_count)次，还真敢膨胀，现在被您直接摁在地上摩擦，毫无反抗之力|主公之前不小心被$(event_hero_name)杀了$(who_max_kill_user_count)次，这小子还挺狂妄，而现在已经落入主公的手掌心中，怎样也逃脱不了您的击杀|敌方$(event_hero_name)gank了主公$(who_max_kill_user_count)次，现在猎人与猎物的角色互换了，如今的他在主公的手上简直如同待宰羔羊|莫欺少年穷！对面$(event_hero_name)抓了主公$(who_max_kill_user_count)次，现在他的生死已经完全被主公掌控，成功将其击杀复仇|敌方$(event_hero_name)不知不觉中已经针对了主公$(who_max_kill_user_count)次，好在您已经起飞，如今想要收拾他就是小菜一碟|主公这波成功复仇了$(event_hero_name)，把之前$(who_max_kill_user_count)次死亡的委屈都一五一十地还给了他|被这个$(event_hero_name)杀了$(who_max_kill_user_count)次，现在终于报仇了。|成功复仇对面的$(event_hero_name)，报仇的感觉就是那么爽。|给对面的$(event_hero_name)杀了$(who_max_kill_user_count)次，现在终于能给他来点教训了，一个字，爽。|对面的$(event_hero_name)以为主公好欺负，这个复仇杀正好消消他的锐气。|$(event_hero_name)这个大胆小人，刚刚竟然如此嚣张，主公这下报仇来得够畅快。|主公刚刚的这个复仇看得在下镇臂高呼，对面的$(event_hero_name)赶紧面壁思过。|对面的$(event_hero_name)刚刚杀了您$(who_max_kill_user_count)次，君子报仇，就是要这么直接。|刚刚不慎给$(event_hero_name)杀了$(who_max_kill_user_count)次，现在主公手感来了，复仇就是那么简单。|成功复仇对面的$(event_hero_name)，看他还敢不敢如此嚣张。|这个$(event_hero_name)杀了您$(who_max_kill_user_count)次，刚刚的这下报仇实在是酣畅淋漓。|被$(event_hero_name)侥幸杀了$(who_max_kill_user_count)次，这波成功复仇真解气|这波主公打得不错，复仇了$(event_hero_name)，挫挫他的锐气|主公这波成功复仇$(event_hero_name)，简直秀得不要不要的|刚才让了一下$(event_hero_name)而已，主公一发力，轻松复仇拿人头|$(event_hero_name)拿了主公$(who_max_kill_user_count)个人头，还真以为主公是病猫，老虎不发威而已，这波发威咬死他|这波非常精彩，一顿超强操作复仇$(event_hero_name)，他在主公身上拿的$(who_max_kill_user_count)个人头，要他还回来！|$(event_hero_name)小人得意还真以为自己天下无敌，这下主公狠狠教训了他一翻|虽然被$(event_hero_name)击杀了$(who_max_kill_user_count)，但主公永不放弃，这波成功复仇证明了自己|$(event_hero_name)能在主公身上拿$(who_max_kill_user_count)次人头，完全是因为运气好而已，瞧，这次没运气了，马上被主公强势击杀|君子报仇，就是这么狠，这下给了$(event_hero_name)一个下马威，看他以后还嚣不嚣张|给了$(event_hero_name)$(who_max_kill_user_count)个人头玩玩，还真的膨胀起来了，主公这次复仇真有气势，打得他满地找牙|$(event_hero_name)在主公还没找到状态的时候拿了$(who_max_kill_user_count)个人头，有什么了不起，现在主公找到了节奏，将他吊打，成功复仇|虽然之前被$(event_hero_name)抓到了$(who_max_kill_user_count)次，但丝毫不影响主公的发挥，现在复仇成功，看他还有多少能耐|对面的$(event_hero_name)抓了主公$(who_max_kill_user_count)次，现在轮到主公了，这次的复仇杀只是个开端，等下一同打爆对面|刚才给了$(event_hero_name)一些甜头，被他击杀$(who_max_kill_user_count)次，现在主公发育起来要他苦不堪言，这波复仇就是给他的警告|复仇的感觉真好，之前$(event_hero_name)十分嚣张，抓了主公$(who_max_kill_user_count)次，现在强势复仇，看他还秀不秀|全凭运气好，$(event_hero_name)才得以击杀主公$(who_max_kill_user_count)次，一旦主公把实力发挥出来，他就会像这波一样，被打得毫无还手之力|刚刚不小心被$(event_hero_name)击杀了$(who_max_kill_user_count)次，现在主公已经找到了节奏，这波复仇就是很好的开始|这波主公发挥出了王者的气概，凭实力复仇$(event_hero_name)，之前被他拿的$(who_max_kill_user_count)的人头完全不伤大雅|复仇成功！被$(event_hero_name)击杀了$(who_max_kill_user_count)次，现在要他一点一点还回来|对面$(event_hero_name)这个大胆刁民刚刚竟敢杀主公，现在就给他一点颜色看看。|对面这个$(event_hero_name)刚刚杀了主公$(who_max_kill_user_count)次，现在就要让他以血洗血。|对面这个$(event_hero_name)刚刚杀了主公$(who_max_kill_user_count)次，冤冤相报何时了，不，了结仇恨就是要趁现在。|对面的$(event_hero_name)刚刚杀了主公$(who_max_kill_user_count)次，虽说君子报仇，十年不晚，但主公就是能立马报仇。|刚刚不小心给$(event_hero_name)杀了主公$(who_max_kill_user_count)次，主公这个复仇杀真是解气，看他之后还敢不敢这么嚣张，真是一个狂妄之徒。|成功复仇对面的$(event_hero_name)，主公报仇，说报就报。|对面的$(event_hero_name)竟敢杀主公$(who_max_kill_user_count)次，这个复仇杀直接让他跪地求饶。|刚刚没找着状态，给对面的$(event_hero_name)杀了$(who_max_kill_user_count)次，现在主公手感来了，势必要把对面的$(event_hero_name)杀得见不到明天的太阳。|刚刚不慎给对面的$(event_hero_name)杀了$(who_max_kill_user_count)次，这波报仇雪耻，来得很痛快。|刚刚状态不佳给对面的$(event_hero_name)杀了$(who_max_kill_user_count)次，现在主公给他好好的上了一课。" />
+                  </node>
+                </node>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="音频通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-音频/鼓励/击杀/复仇杀/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="2302630d4aa266abbc0e8ab1e0cd76a0"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="9999" />
+                    <attribute NAME="tts_speed" VALUE="1.3" />
+                    <attribute NAME="match_str" VALUE="是针对过主公的人" />
+                    <attribute NAME="audio" VALUE="A33" />
+                    <attribute NAME="audio_play" VALUE="running:-3" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+          <!-- 情侣击杀 -->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="情侣击杀的" />
+            <attribute NAME="element" VALUE="event_kill_hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name" />
+            <!-- 我杀掉之前杀我最多的人 -->
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="死亡的英雄杀我最多" />
+              <attribute NAME="element" VALUE="who_max_kill_user" />
+              <attribute NAME="operator" VALUE="eq" />
+              <attribute NAME="compare_element" VALUE="event_hero_name" />
+              <!-- 这个人杀我三次及以上 -->
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="杀我3次及以上" />
+                <attribute NAME="element" VALUE="who_max_kill_user_count" />
+                <attribute NAME="operator" VALUE="gte" />
+                <attribute NAME="value" VALUE="3" />
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="通用难度12345" />
+                  <attribute NAME="element" VALUE="user_diffcult_level" />
+                  <attribute NAME="operator" VALUE="include" />
+                  <attribute NAME="value" VALUE="1|2|3|4|5" />
+                  <node TEXT="cond">
+                    <attribute NAME="name" VALUE="-鼓励/击杀/复仇杀/我情侣复仇的/通用/12345" />
+                    <attribute NAME="match_uri" VALUE="5845de25bbe816d8bdd40d281e0d26a7"/>
+                    <attribute NAME="score" VALUE="91" />
+                    <attribute NAME="interval" VALUE="120" />
+                    <attribute NAME="tts_speed" VALUE="1.4" />
+                    <attribute NAME="match_str" VALUE="报告主公的大快人心的消息，之前被对面这个$(event_hero_name)杀了$(who_max_kill_user_count)次，这次你的$(app_partner_nick_name)解决掉了他，终于大仇得报" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 我马上帮搭档报仇了 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="我马上帮搭档报仇了" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="有人死亡" />
+          <attribute NAME="element" VALUE="event" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档死亡" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="谁杀的" />
+              <attribute NAME="set_element" VALUE="partner_chouren"/>
+              <attribute NAME="set_value" VALUE="$(event_kill_hero_name)"/>
+              <attribute NAME="set_element_timeout" VALUE="10000"/>
+            </node>
+          </node>
+          <!--我给搭档报仇了-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="搭档仇人死亡" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="partner_chouren" />
+            <attribute NAME="operator" VALUE="eq" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="我杀的" />
+              <attribute NAME="element" VALUE="event_kill_hero_name" />
+              <attribute NAME="compare_element" VALUE="hero_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-死亡/搭档先死/我给搭档复仇/12345"/>
+                  <attribute NAME="match_uri" VALUE="c04fabf9c97c91971321e12db8f2d3f4"/>
+                  <attribute NAME="score" VALUE="101"/>
+                  <attribute NAME="interval" VALUE = "30"/>
+                  <attribute NAME="match_str" VALUE="这才我的有情有义的主公，谁叫$(event_hero_name)刚才欺负主公的$(app_partner_nick_name)，知道错了吗，爽翻了"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+      <!-- 搭档马上帮我报仇了 -->
+      <node TEXT="cond">
+        <attribute NAME="name" VALUE="搭档马上帮我报仇了" />
+        <node TEXT="cond">
+          <attribute NAME="name" VALUE="有人死亡" />
+          <attribute NAME="element" VALUE="event" />
+          <attribute NAME="operator" VALUE="eq" />
+          <attribute NAME="value" VALUE="5" />
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="玩家本人死亡" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="hero_name" />
+            <attribute NAME="operator" VALUE="eq" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="谁杀的" />
+              <attribute NAME="set_element" VALUE="my_chouren"/>
+              <attribute NAME="set_value" VALUE="$(event_kill_hero_name)"/>
+              <attribute NAME="set_element_timeout" VALUE="10000"/>
+            </node>
+          </node>
+          <!--搭档给我报仇了-->
+          <node TEXT="cond">
+            <attribute NAME="name" VALUE="仇人死亡" />
+            <attribute NAME="element" VALUE="event_hero_name" />
+            <attribute NAME="compare_element" VALUE="my_chouren" />
+            <attribute NAME="operator" VALUE="eq" />
+            <node TEXT="cond">
+              <attribute NAME="name" VALUE="搭档杀的" />
+              <attribute NAME="element" VALUE="event_kill_hero_name" />
+              <attribute NAME="compare_element" VALUE="team_hero_$(apppartnerid)_name" />
+              <attribute NAME="operator" VALUE="eq" />
+              <node TEXT="cond">
+                <attribute NAME="name" VALUE="难度12345"/>
+                <attribute NAME="element" VALUE="user_diffcult_level"/>
+                <attribute NAME="operator" VALUE="include"/>
+                <attribute NAME="value" VALUE="1|2|3|4|5"/>
+                <node TEXT="cond">
+                  <attribute NAME="name" VALUE="-死亡/我先死/我搭档给我复仇/12345"/>
+                  <attribute NAME="match_uri" VALUE="add70739ddf100bb94655c0133ccf1fe"/>
+                  <attribute NAME="score" VALUE="101"/>
+                  <attribute NAME="interval" VALUE = "30"/>
+                  <attribute NAME="match_str" VALUE="看没看到！看没看到，这才是主公真正的$(app_partner_nick_name)，你$(app_partner_nick_name)马上就帮你报仇了，这次击杀太爽了，不说了，我要去亲一口你的$(app_partner_nick_name)了"/>
+                  <attribute NAME="tts_speed" VALUE="1.3"/>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</map>
